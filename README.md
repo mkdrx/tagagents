@@ -4,6 +4,8 @@ An LLM workflow with parallel workers that audits analytics tracking. It compare
 
 Code checks the facts, LLMs handle the judgment calls.
 
+**[Live demo](https://tagagents.vercel.app/)**
+
 ![The Run tab of the demo](docs/demo.png)
 
 ## How it works
@@ -75,7 +77,7 @@ uv run python -m eval.run_eval --split hard --report-only  # rebuild a results r
 
 ## Demo
 
-The demo replays recorded audits in the browser, with no backend or API key.
+The [live demo](https://tagagents.vercel.app/) replays recorded audits in the browser, with no backend or API key. To run it locally:
 
 ```bash
 cd demo

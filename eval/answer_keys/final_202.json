@@ -1,0 +1,265 @@
+{
+  "dataset": "final_202",
+  "seed": 202,
+  "split": "test",
+  "issues": [
+    {
+      "issue_type": "likely_duplicate",
+      "event_name": "login",
+      "param_name": null,
+      "related_event": "user_signed_in",
+      "event_ids": [],
+      "note": "user_signed_in tracks the same action as login.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "likely_duplicate",
+      "event_name": "refund",
+      "param_name": null,
+      "related_event": "order_refunded",
+      "event_ids": [],
+      "note": "order_refunded tracks the same action as refund.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "unclear_naming",
+      "event_name": "newsletter_signup",
+      "param_name": "field_3",
+      "related_event": null,
+      "event_ids": [],
+      "note": "Was 'placement'.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "unclear_naming",
+      "event_name": "generate_lead",
+      "param_name": "misc",
+      "related_event": null,
+      "event_ids": [],
+      "note": "Was 'form_name'.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "unclear_naming",
+      "event_name": "action_b",
+      "param_name": null,
+      "related_event": null,
+      "event_ids": [],
+      "note": "Was 'remove_from_cart'.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "suspicious_value",
+      "event_name": "purchase",
+      "param_name": "transaction_id",
+      "related_event": null,
+      "event_ids": [
+        "evt_0037",
+        "evt_0156"
+      ],
+      "note": "Valid type but meaningless value: 'N/A'.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "suspicious_value",
+      "event_name": "search",
+      "param_name": "results_count",
+      "related_event": null,
+      "event_ids": [
+        "evt_0048"
+      ],
+      "note": "Valid type but meaningless value: -1.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "suspicious_value",
+      "event_name": "view_item",
+      "param_name": "item_name",
+      "related_event": null,
+      "event_ids": [
+        "evt_0093"
+      ],
+      "note": "Valid type but meaningless value: 'asdf asdf'.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "consent_violation",
+      "event_name": "refund",
+      "param_name": null,
+      "related_event": null,
+      "event_ids": [
+        "evt_0003"
+      ],
+      "note": "Sent with analytics_storage denied.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "consent_violation",
+      "event_name": "purchase",
+      "param_name": "gclid",
+      "related_event": null,
+      "event_ids": [
+        "evt_0217"
+      ],
+      "note": "gclid sent with ad_storage denied.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "missing_parameter",
+      "event_name": "file_download",
+      "param_name": "file_size_kb",
+      "related_event": null,
+      "event_ids": [
+        "evt_0176"
+      ],
+      "note": "Required parameter not sent.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "missing_parameter",
+      "event_name": "consent_update",
+      "param_name": "source",
+      "related_event": null,
+      "event_ids": [
+        "evt_0194"
+      ],
+      "note": "Required parameter not sent.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "missing_parameter",
+      "event_name": "sign_up",
+      "param_name": "marketing_opt_in",
+      "related_event": null,
+      "event_ids": [
+        "evt_0221"
+      ],
+      "note": "Required parameter not sent.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "wrong_type",
+      "event_name": "action_b",
+      "param_name": "quantity",
+      "related_event": null,
+      "event_ids": [
+        "evt_0175",
+        "evt_0232"
+      ],
+      "note": "integer sent as a string.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "wrong_type",
+      "event_name": "purchase",
+      "param_name": "value",
+      "related_event": null,
+      "event_ids": [
+        "evt_0131",
+        "evt_0196"
+      ],
+      "note": "number sent as a string.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "wrong_type",
+      "event_name": "order_refunded",
+      "param_name": "value",
+      "related_event": null,
+      "event_ids": [
+        "evt_0057"
+      ],
+      "note": "number sent as a string.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "invalid_value",
+      "event_name": "share",
+      "param_name": "channel",
+      "related_event": null,
+      "event_ids": [
+        "evt_0053",
+        "evt_0151"
+      ],
+      "note": "Wrong letter case, so the value is not in the allowed list.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "invalid_value",
+      "event_name": "user_signed_in",
+      "param_name": "method",
+      "related_event": null,
+      "event_ids": [
+        "evt_0216"
+      ],
+      "note": "Wrong letter case, so the value is not in the allowed list.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "undocumented_parameter",
+      "event_name": "page_view",
+      "param_name": "ab_variant",
+      "related_event": null,
+      "event_ids": [
+        "evt_0065",
+        "evt_0224"
+      ],
+      "note": "Parameter is not in the plan.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "undocumented_event",
+      "event_name": "wishlist_add",
+      "param_name": null,
+      "related_event": null,
+      "event_ids": [
+        "evt_0102",
+        "evt_0137"
+      ],
+      "note": "Event is not in the plan.",
+      "category": "exact"
+    }
+  ],
+  "decoys": [
+    {
+      "event_name": "add_to_cart",
+      "param_name": "item_name",
+      "event_ids": [
+        "evt_0013"
+      ],
+      "note": "Real product."
+    },
+    {
+      "event_name": "search",
+      "param_name": "search_term",
+      "event_ids": [
+        "evt_0228"
+      ],
+      "note": "Real search."
+    },
+    {
+      "event_name": "add_payment_info",
+      "param_name": "value",
+      "event_ids": [
+        "evt_0149"
+      ],
+      "note": "An integer is a valid number."
+    },
+    {
+      "event_name": "begin_checkout",
+      "param_name": "value",
+      "event_ids": [
+        "evt_0127"
+      ],
+      "note": "Coupon covers the cart."
+    },
+    {
+      "event_name": "consent_update",
+      "param_name": null,
+      "event_ids": [
+        "evt_0110"
+      ],
+      "note": "Allowed without consent."
+    }
+  ]
+}

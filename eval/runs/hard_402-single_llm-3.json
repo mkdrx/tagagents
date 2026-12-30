@@ -1,0 +1,213 @@
+{
+ "system": "single_llm",
+ "dataset": "hard_402",
+ "repeat": 3,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 6.501657199999954,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 19487,
+   "output_tokens": 1614,
+   "seconds": 3.3858419000000595,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 271,
+  "findings": [
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "promo_banner_click",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event promo_banner_click is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0024",
+     "evt_0095"
+    ],
+    "suggested_fix": "Remove the undocumented event or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "generate_lead",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter user_type is not defined for generate_lead in the tracking plan.",
+    "event_ids": [
+     "evt_0102",
+     "evt_0140"
+    ],
+    "suggested_fix": "Remove the parameter user_type or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_delivered",
+    "param_name": "shipping_tier",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Shipping tier EXPRESS is not among the allowed values.",
+    "event_ids": [
+     "evt_0035"
+    ],
+    "suggested_fix": "Send lowercase values matching the allowed list standard, express, or pickup.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Currency gbp is lowercase instead of uppercase.",
+    "event_ids": [
+     "evt_0018"
+    ],
+    "suggested_fix": "Send the currency code in uppercase as defined in the allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_delivered",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value is sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0031",
+     "evt_0173"
+    ],
+    "suggested_fix": "Cast the value parameter to a numeric type before sending.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund_request",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value is sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0173"
+    ],
+    "suggested_fix": "Cast the value parameter to a numeric type before sending.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter marketing_opt_in is sent as a string instead of a boolean.",
+    "event_ids": [
+     "evt_0157",
+     "evt_0240"
+    ],
+    "suggested_fix": "Send marketing_opt_in as a true or false boolean value.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Required parameter currency is missing from purchase events.",
+    "event_ids": [
+     "evt_0144",
+     "evt_0201"
+    ],
+    "suggested_fix": "Include the currency parameter in all purchase events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "refund_request",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Required parameter currency is missing from refund_request events.",
+    "event_ids": [
+     "evt_0069",
+     "evt_0155"
+    ],
+    "suggested_fix": "Include the currency parameter in all refund_request events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Quantity 850000 exceeds reasonable limits for a cart addition.",
+    "event_ids": [
+     "evt_0233"
+    ],
+    "suggested_fix": "Ensure cart quantities do not exceed realistic club or school limits.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "interaction_3",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Event interaction_3 was collected while analytics_storage consent was denied.",
+    "event_ids": [
+     "evt_0013"
+    ],
+    "suggested_fix": "Block interaction_3 from firing when analytics_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent on page_view while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0142"
+    ],
+    "suggested_fix": "Withhold gclid when ad_storage consent is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "sign_in",
+    "param_name": null,
+    "related_event": "login",
+    "severity": "medium",
+    "evidence": "Events sign_in and login represent the same user action under different names.",
+    "event_ids": [],
+    "suggested_fix": "Standardize on either login or sign_in across the entire tracking implementation.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

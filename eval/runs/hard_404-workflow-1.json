@@ -1,0 +1,1780 @@
+{
+ "system": "workflow",
+ "dataset": "hard_404",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 11.124231100000088,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 249,
+   "output_tokens": 9,
+   "seconds": 0.719365899999957,
+   "step": 26
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 943,
+   "output_tokens": 130,
+   "seconds": 1.082307199999832,
+   "step": 24
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 3072,
+   "output_tokens": 279,
+   "seconds": 1.3272068999999647,
+   "step": 28
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 997,
+   "output_tokens": 236,
+   "seconds": 1.3402759999999034,
+   "step": 25
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2640,
+   "output_tokens": 149,
+   "seconds": 1.3538496000001032,
+   "step": 30
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 3013,
+   "output_tokens": 95,
+   "seconds": 1.3579807999999502,
+   "step": 29
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1925,
+   "output_tokens": 246,
+   "seconds": 1.015023299999939,
+   "step": 32
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2174,
+   "output_tokens": 9,
+   "seconds": 0.8396049999996649,
+   "step": 33
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1018,
+   "output_tokens": 9,
+   "seconds": 7.356388100000004,
+   "step": 31
+  },
+  {
+   "purpose": "ImpactOutput",
+   "input_tokens": 1502,
+   "output_tokens": 869,
+   "seconds": 3.7322140999999647,
+   "step": 34
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 256,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "generate_lead",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`generate_lead` was sent without analytics_storage in 1 of 11 `generate_lead` events.",
+    "event_ids": [
+     "evt_0227"
+    ],
+    "suggested_fix": "Block `generate_lead` until analytics_storage is granted.",
+    "business_impact": "There is a legal and regulatory privacy risk of holding lead generation data without valid user consent."
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "order_delivered",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 14 `order_delivered` events.",
+    "event_ids": [
+     "evt_0193"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": "There is a legal and privacy risk of sharing advertising click IDs with ad platforms without required user consent."
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The item_name has the value undefined.",
+    "event_ids": [
+     "evt_0009"
+    ],
+    "suggested_fix": "Ensure the product name variable is properly resolved before firing the add_to_cart event.",
+    "business_impact": "E-commerce product performance reports will group valid items under a corrupt undefined product name."
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`item_count` should be integer but \"3\" was sent in 2 of 11 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0050",
+     "evt_0091"
+    ],
+    "suggested_fix": "Convert `item_count` to integer before sending it.",
+    "business_impact": "Checkout funnel reports may miscalculate average items per basket due to string-formatted quantities."
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "cart_quantity_update",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`price` should be number but \"19.49\" was sent in 1 of 13 `cart_quantity_update` events.",
+    "event_ids": [
+     "evt_0090"
+    ],
+    "suggested_fix": "Convert `price` to number before sending it.",
+    "business_impact": "Cart valuation and revenue forecasting reports will fail to sum string-formatted prices accurately."
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "login",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `method` is missing in 2 of 10 `login` events.",
+    "event_ids": [
+     "evt_0116",
+     "evt_0195"
+    ],
+    "suggested_fix": "Send `method` (string) with every `login` event.",
+    "business_impact": "Authentication method performance reports will undercount specific login providers like Google or Apple."
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "product_search",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`results_count` should be integer but \"59\" was sent in 2 of 11 `product_search` events.",
+    "event_ids": [
+     "evt_0105",
+     "evt_0216"
+    ],
+    "suggested_fix": "Convert `results_count` to integer before sending it.",
+    "business_impact": "Site search effectiveness reports will skew search result depth metrics due to string-typed result counts."
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "refund",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The transaction ID \"POS-00000\" contains all zeros, which does not match a real store order sequence.",
+    "event_ids": [
+     "evt_0103"
+    ],
+    "suggested_fix": "Ensure the order ID generation logic produces valid sequential numbers starting from non-zero values.",
+    "business_impact": "Finance and reconciliation reports will struggle to match placeholder refund transaction IDs against real store records."
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "refund_request",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 2 of 13 `refund_request` events.",
+    "event_ids": [
+     "evt_0094",
+     "evt_0141"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `refund_request` event.",
+    "business_impact": "Refund analysis dashboards will lack currency context, risking misinterpretation of refund volumes across different regions."
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "refund_request",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `reason` is missing in 2 of 13 `refund_request` events.",
+    "event_ids": [
+     "evt_0137",
+     "evt_0152"
+    ],
+    "suggested_fix": "Send `reason` (string) with every `refund_request` event.",
+    "business_impact": "Customer support and product teams will miss crucial categorization data for why users are requesting refunds."
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item_list",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The item_count parameter value 40000 exceeds the maximum of 400 products sold by the shop.",
+    "event_ids": [
+     "evt_0048"
+    ],
+    "suggested_fix": "Correct the item_count calculation to reflect the actual number of products displayed in the list.",
+    "business_impact": "Inventory and merchandise analytics will show impossible list sizes that distort product visibility and impression metrics."
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "add_to_cart",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"gbp\", which is not in the allowed list in 2 of 11 `add_to_cart` events.",
+    "event_ids": [
+     "evt_0007",
+     "evt_0057"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": "Revenue and transaction currency aggregation reports will fail to convert or group lowercase currency codes correctly."
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "interaction_3",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name interaction_3 does not describe what specific action or interaction is taking place.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to a descriptive name such as share_item or content_interaction.",
+    "business_impact": "Event exploration reports will become uninterpretable because interaction_3 hides what user action actually occurred."
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "newsletter_signup",
+    "param_name": "attr_2",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name attr_2 fails to convey that it represents the signup location or placement.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to signup_location or position.",
+    "business_impact": "Marketing channel performance reports will fail to identify which site placement drove newsletter signups due to opaque naming."
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "product_search",
+    "param_name": null,
+    "related_event": "search",
+    "severity": "medium",
+    "evidence": "Events 'product_search' and 'search' both record a user submitting a site search.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate 'product_search' and 'search' into a single standard event.",
+    "business_impact": "Onsite search optimization reports will split search volume between product_search and search, resulting in fragmented keyword analysis."
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "sign_in",
+    "param_name": null,
+    "related_event": "login",
+    "severity": "medium",
+    "evidence": "Events 'sign_in' and 'login' both record an existing user entering their account.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate 'sign_in' and 'login' into a single standard event.",
+    "business_impact": "User acquisition and authentication dashboards will fragment metrics across sign_in and login, leading to inaccurate user session analysis."
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "sign_up",
+    "param_name": "flag_b",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter 'flag_b' does not describe what boolean condition it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to a descriptive name like 'is_subscribed' or 'opted_in'.",
+    "business_impact": "Analysts will misinterpret what user attribute flag_b represents, leading to flawed audience segmentation decisions."
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"usd\", which is not in the allowed list in 2 of 11 `view_item` events.",
+    "event_ids": [
+     "evt_0046",
+     "evt_0112"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": "Product performance and item view reports will drop lowercase currency values during segmentation."
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The item_name is set to placeholder text 'Sample Product Name'.",
+    "event_ids": [
+     "evt_0106"
+    ],
+    "suggested_fix": "Update the tracking implementation to pass the actual product name instead of placeholder text.",
+    "business_impact": "Product catalog analytics will be polluted with placeholder text instead of real product names."
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "wishlist_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`wishlist_add` was collected but is not in the plan in 1 of 1 `wishlist_add` events.",
+    "event_ids": [
+     "evt_0108"
+    ],
+    "suggested_fix": "Add `wishlist_add` to the plan or remove the tag.",
+    "business_impact": "Engagement and conversion path analysis will completely miss wishlist additions until the event is officially added to the tracking plan."
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "sign_in",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`app_version` was sent (for example \"3.2.1\") but is not in the plan in 1 of 12 `sign_in` events.",
+    "event_ids": [
+     "evt_0188"
+    ],
+    "suggested_fix": "Add `app_version` to the plan or stop sending it.",
+    "business_impact": "The app_version parameter will not appear in standard schema reports for sign_in unless the tracking plan is updated."
+   }
+  ],
+  "gaps": []
+ },
+ "trace": {
+  "steps": [
+   {
+    "number": 0,
+    "node": "planner",
+    "task": null,
+    "attempt": 1,
+    "started": 0.0034710999998424086,
+    "ended": 0.004095600000255217,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [
+     {
+      "id": "exact:sign_up",
+      "kind": "exact",
+      "event_names": [
+       "sign_up"
+      ]
+     },
+     {
+      "id": "exact:add_payment_info",
+      "kind": "exact",
+      "event_names": [
+       "add_payment_info"
+      ]
+     },
+     {
+      "id": "exact:sign_in",
+      "kind": "exact",
+      "event_names": [
+       "sign_in"
+      ]
+     },
+     {
+      "id": "exact:generate_lead",
+      "kind": "exact",
+      "event_names": [
+       "generate_lead"
+      ]
+     },
+     {
+      "id": "exact:begin_checkout",
+      "kind": "exact",
+      "event_names": [
+       "begin_checkout"
+      ]
+     },
+     {
+      "id": "exact:add_to_cart",
+      "kind": "exact",
+      "event_names": [
+       "add_to_cart"
+      ]
+     },
+     {
+      "id": "exact:page_view",
+      "kind": "exact",
+      "event_names": [
+       "page_view"
+      ]
+     },
+     {
+      "id": "exact:login",
+      "kind": "exact",
+      "event_names": [
+       "login"
+      ]
+     },
+     {
+      "id": "exact:view_item_list",
+      "kind": "exact",
+      "event_names": [
+       "view_item_list"
+      ]
+     },
+     {
+      "id": "exact:order_delivered",
+      "kind": "exact",
+      "event_names": [
+       "order_delivered"
+      ]
+     },
+     {
+      "id": "exact:interaction_3",
+      "kind": "exact",
+      "event_names": [
+       "interaction_3"
+      ]
+     },
+     {
+      "id": "exact:refund_request",
+      "kind": "exact",
+      "event_names": [
+       "refund_request"
+      ]
+     },
+     {
+      "id": "exact:newsletter_signup",
+      "kind": "exact",
+      "event_names": [
+       "newsletter_signup"
+      ]
+     },
+     {
+      "id": "exact:purchase",
+      "kind": "exact",
+      "event_names": [
+       "purchase"
+      ]
+     },
+     {
+      "id": "exact:view_item",
+      "kind": "exact",
+      "event_names": [
+       "view_item"
+      ]
+     },
+     {
+      "id": "exact:search",
+      "kind": "exact",
+      "event_names": [
+       "search"
+      ]
+     },
+     {
+      "id": "exact:refund",
+      "kind": "exact",
+      "event_names": [
+       "refund"
+      ]
+     },
+     {
+      "id": "exact:file_download",
+      "kind": "exact",
+      "event_names": [
+       "file_download"
+      ]
+     },
+     {
+      "id": "exact:consent_update",
+      "kind": "exact",
+      "event_names": [
+       "consent_update"
+      ]
+     },
+     {
+      "id": "exact:cart_quantity_update",
+      "kind": "exact",
+      "event_names": [
+       "cart_quantity_update"
+      ]
+     },
+     {
+      "id": "exact:product_search",
+      "kind": "exact",
+      "event_names": [
+       "product_search"
+      ]
+     },
+     {
+      "id": "exact:remove_from_cart",
+      "kind": "exact",
+      "event_names": [
+       "remove_from_cart"
+      ]
+     },
+     {
+      "id": "exact:wishlist_add",
+      "kind": "exact",
+      "event_names": [
+       "wishlist_add"
+      ]
+     },
+     {
+      "id": "naming:1",
+      "kind": "naming",
+      "event_names": [
+       "sign_up",
+       "add_payment_info",
+       "sign_in",
+       "generate_lead",
+       "begin_checkout",
+       "add_to_cart",
+       "page_view",
+       "login",
+       "view_item_list",
+       "order_delivered"
+      ]
+     },
+     {
+      "id": "naming:2",
+      "kind": "naming",
+      "event_names": [
+       "interaction_3",
+       "refund_request",
+       "newsletter_signup",
+       "purchase",
+       "view_item",
+       "search",
+       "refund",
+       "file_download",
+       "consent_update",
+       "cart_quantity_update"
+      ]
+     },
+     {
+      "id": "naming:3",
+      "kind": "naming",
+      "event_names": [
+       "product_search",
+       "remove_from_cart"
+      ]
+     },
+     {
+      "id": "values:1",
+      "kind": "values",
+      "event_names": [
+       "sign_up",
+       "add_payment_info",
+       "sign_in",
+       "generate_lead",
+       "begin_checkout"
+      ]
+     },
+     {
+      "id": "values:2",
+      "kind": "values",
+      "event_names": [
+       "add_to_cart",
+       "page_view",
+       "login",
+       "view_item_list",
+       "order_delivered"
+      ]
+     },
+     {
+      "id": "values:3",
+      "kind": "values",
+      "event_names": [
+       "interaction_3",
+       "refund_request",
+       "newsletter_signup",
+       "purchase",
+       "view_item"
+      ]
+     },
+     {
+      "id": "values:4",
+      "kind": "values",
+      "event_names": [
+       "search",
+       "refund",
+       "file_download",
+       "consent_update",
+       "cart_quantity_update"
+      ]
+     },
+     {
+      "id": "values:5",
+      "kind": "values",
+      "event_names": [
+       "product_search",
+       "remove_from_cart"
+      ]
+     },
+     {
+      "id": "duplicates",
+      "kind": "duplicates",
+      "event_names": [
+       "sign_up",
+       "add_payment_info",
+       "sign_in",
+       "generate_lead",
+       "begin_checkout",
+       "add_to_cart",
+       "page_view",
+       "login",
+       "view_item_list",
+       "order_delivered",
+       "interaction_3",
+       "refund_request",
+       "newsletter_signup",
+       "purchase",
+       "view_item",
+       "search",
+       "refund",
+       "file_download",
+       "consent_update",
+       "cart_quantity_update",
+       "product_search",
+       "remove_from_cart"
+      ]
+     }
+    ],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 1,
+    "node": "worker",
+    "task": {
+     "id": "exact:sign_up",
+     "kind": "exact",
+     "event_names": [
+      "sign_up"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.005544600000121136,
+    "ended": 0.005632800000057614,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 2,
+    "node": "worker",
+    "task": {
+     "id": "exact:add_payment_info",
+     "kind": "exact",
+     "event_names": [
+      "add_payment_info"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.005998699999963719,
+    "ended": 0.006146799999896757,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 3,
+    "node": "worker",
+    "task": {
+     "id": "exact:sign_in",
+     "kind": "exact",
+     "event_names": [
+      "sign_in"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.006331300000056217,
+    "ended": 0.006430299999919953,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:sign_in#1",
+      "finding": {
+       "issue_type": "undocumented_parameter",
+       "event_name": "sign_in",
+       "param_name": "app_version",
+       "related_event": null,
+       "severity": "low",
+       "evidence": "`app_version` was sent (for example \"3.2.1\") but is not in the plan in 1 of 12 `sign_in` events.",
+       "event_ids": [
+        "evt_0188"
+       ],
+       "suggested_fix": "Add `app_version` to the plan or stop sending it.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 4,
+    "node": "worker",
+    "task": {
+     "id": "exact:generate_lead",
+     "kind": "exact",
+     "event_names": [
+      "generate_lead"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.006840900000042893,
+    "ended": 0.006939200000033452,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:generate_lead#1",
+      "finding": {
+       "issue_type": "consent_violation",
+       "event_name": "generate_lead",
+       "param_name": null,
+       "related_event": null,
+       "severity": "critical",
+       "evidence": "`generate_lead` was sent without analytics_storage in 1 of 11 `generate_lead` events.",
+       "event_ids": [
+        "evt_0227"
+       ],
+       "suggested_fix": "Block `generate_lead` until analytics_storage is granted.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 5,
+    "node": "worker",
+    "task": {
+     "id": "exact:begin_checkout",
+     "kind": "exact",
+     "event_names": [
+      "begin_checkout"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.007081400000060967,
+    "ended": 0.007205700000213255,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:begin_checkout#1",
+      "finding": {
+       "issue_type": "wrong_type",
+       "event_name": "begin_checkout",
+       "param_name": "item_count",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "`item_count` should be integer but \"3\" was sent in 2 of 11 `begin_checkout` events.",
+       "event_ids": [
+        "evt_0050",
+        "evt_0091"
+       ],
+       "suggested_fix": "Convert `item_count` to integer before sending it.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 6,
+    "node": "worker",
+    "task": {
+     "id": "exact:add_to_cart",
+     "kind": "exact",
+     "event_names": [
+      "add_to_cart"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.007330100000217499,
+    "ended": 0.007470399999874644,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:add_to_cart#1",
+      "finding": {
+       "issue_type": "invalid_value",
+       "event_name": "add_to_cart",
+       "param_name": "currency",
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "`currency` is \"gbp\", which is not in the allowed list in 2 of 11 `add_to_cart` events.",
+       "event_ids": [
+        "evt_0007",
+        "evt_0057"
+       ],
+       "suggested_fix": "Send one of: EUR, USD, GBP.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 7,
+    "node": "worker",
+    "task": {
+     "id": "exact:page_view",
+     "kind": "exact",
+     "event_names": [
+      "page_view"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.007833900000150607,
+    "ended": 0.007917599999927916,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 8,
+    "node": "worker",
+    "task": {
+     "id": "exact:login",
+     "kind": "exact",
+     "event_names": [
+      "login"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.008021000000098866,
+    "ended": 0.00808790000019144,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:login#1",
+      "finding": {
+       "issue_type": "missing_parameter",
+       "event_name": "login",
+       "param_name": "method",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "Required parameter `method` is missing in 2 of 10 `login` events.",
+       "event_ids": [
+        "evt_0116",
+        "evt_0195"
+       ],
+       "suggested_fix": "Send `method` (string) with every `login` event.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 9,
+    "node": "worker",
+    "task": {
+     "id": "exact:view_item_list",
+     "kind": "exact",
+     "event_names": [
+      "view_item_list"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.00820449999991979,
+    "ended": 0.008273500000086642,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 10,
+    "node": "worker",
+    "task": {
+     "id": "exact:order_delivered",
+     "kind": "exact",
+     "event_names": [
+      "order_delivered"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.00860370000009425,
+    "ended": 0.009780100000170933,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:order_delivered#1",
+      "finding": {
+       "issue_type": "consent_violation",
+       "event_name": "order_delivered",
+       "param_name": "gclid",
+       "related_event": null,
+       "severity": "critical",
+       "evidence": "`gclid` was sent without ad_storage in 1 of 14 `order_delivered` events.",
+       "event_ids": [
+        "evt_0193"
+       ],
+       "suggested_fix": "Block `gclid` until ad_storage is granted.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 11,
+    "node": "worker",
+    "task": {
+     "id": "exact:interaction_3",
+     "kind": "exact",
+     "event_names": [
+      "interaction_3"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.008920400000079098,
+    "ended": 0.009072899999864603,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 12,
+    "node": "worker",
+    "task": {
+     "id": "exact:refund_request",
+     "kind": "exact",
+     "event_names": [
+      "refund_request"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.009312600000157545,
+    "ended": 0.009531000000151835,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:refund_request#1",
+      "finding": {
+       "issue_type": "missing_parameter",
+       "event_name": "refund_request",
+       "param_name": "currency",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "Required parameter `currency` is missing in 2 of 13 `refund_request` events.",
+       "event_ids": [
+        "evt_0094",
+        "evt_0141"
+       ],
+       "suggested_fix": "Send `currency` (string) with every `refund_request` event.",
+       "business_impact": null
+      }
+     },
+     {
+      "id": "exact:refund_request#2",
+      "finding": {
+       "issue_type": "missing_parameter",
+       "event_name": "refund_request",
+       "param_name": "reason",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "Required parameter `reason` is missing in 2 of 13 `refund_request` events.",
+       "event_ids": [
+        "evt_0137",
+        "evt_0152"
+       ],
+       "suggested_fix": "Send `reason` (string) with every `refund_request` event.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 13,
+    "node": "worker",
+    "task": {
+     "id": "exact:newsletter_signup",
+     "kind": "exact",
+     "event_names": [
+      "newsletter_signup"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.010315800000171294,
+    "ended": 0.010394200000064302,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 14,
+    "node": "worker",
+    "task": {
+     "id": "exact:purchase",
+     "kind": "exact",
+     "event_names": [
+      "purchase"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.010553500000241911,
+    "ended": 0.01070320000007996,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 15,
+    "node": "worker",
+    "task": {
+     "id": "exact:view_item",
+     "kind": "exact",
+     "event_names": [
+      "view_item"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.010828599999967992,
+    "ended": 0.010967199999868171,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:view_item#1",
+      "finding": {
+       "issue_type": "invalid_value",
+       "event_name": "view_item",
+       "param_name": "currency",
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "`currency` is \"usd\", which is not in the allowed list in 2 of 11 `view_item` events.",
+       "event_ids": [
+        "evt_0046",
+        "evt_0112"
+       ],
+       "suggested_fix": "Send one of: EUR, USD, GBP.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 16,
+    "node": "worker",
+    "task": {
+     "id": "exact:search",
+     "kind": "exact",
+     "event_names": [
+      "search"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.011082200000146258,
+    "ended": 0.01115250000020751,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 17,
+    "node": "worker",
+    "task": {
+     "id": "exact:refund",
+     "kind": "exact",
+     "event_names": [
+      "refund"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.011501400000270223,
+    "ended": 0.011671300000216434,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 18,
+    "node": "worker",
+    "task": {
+     "id": "exact:file_download",
+     "kind": "exact",
+     "event_names": [
+      "file_download"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.011849800000163668,
+    "ended": 0.011949600000207283,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 19,
+    "node": "worker",
+    "task": {
+     "id": "exact:consent_update",
+     "kind": "exact",
+     "event_names": [
+      "consent_update"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.012115800000174204,
+    "ended": 0.012186700000256678,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 20,
+    "node": "worker",
+    "task": {
+     "id": "exact:cart_quantity_update",
+     "kind": "exact",
+     "event_names": [
+      "cart_quantity_update"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.012566899999910675,
+    "ended": 0.012778499999967607,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:cart_quantity_update#1",
+      "finding": {
+       "issue_type": "wrong_type",
+       "event_name": "cart_quantity_update",
+       "param_name": "price",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "`price` should be number but \"19.49\" was sent in 1 of 13 `cart_quantity_update` events.",
+       "event_ids": [
+        "evt_0090"
+       ],
+       "suggested_fix": "Convert `price` to number before sending it.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 21,
+    "node": "worker",
+    "task": {
+     "id": "exact:product_search",
+     "kind": "exact",
+     "event_names": [
+      "product_search"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.012933599999996659,
+    "ended": 0.013044000000263622,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:product_search#1",
+      "finding": {
+       "issue_type": "wrong_type",
+       "event_name": "product_search",
+       "param_name": "results_count",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "`results_count` should be integer but \"59\" was sent in 2 of 11 `product_search` events.",
+       "event_ids": [
+        "evt_0105",
+        "evt_0216"
+       ],
+       "suggested_fix": "Convert `results_count` to integer before sending it.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 22,
+    "node": "worker",
+    "task": {
+     "id": "exact:remove_from_cart",
+     "kind": "exact",
+     "event_names": [
+      "remove_from_cart"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.013205100000050152,
+    "ended": 0.013304800000241812,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 23,
+    "node": "worker",
+    "task": {
+     "id": "exact:wishlist_add",
+     "kind": "exact",
+     "event_names": [
+      "wishlist_add"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.014091500000176893,
+    "ended": 0.014140000000224973,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:wishlist_add#1",
+      "finding": {
+       "issue_type": "undocumented_event",
+       "event_name": "wishlist_add",
+       "param_name": null,
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "`wishlist_add` was collected but is not in the plan in 1 of 1 `wishlist_add` events.",
+       "event_ids": [
+        "evt_0108"
+       ],
+       "suggested_fix": "Add `wishlist_add` to the plan or remove the tag.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 24,
+    "node": "worker",
+    "task": {
+     "id": "naming:1",
+     "kind": "naming",
+     "event_names": [
+      "sign_up",
+      "add_payment_info",
+      "sign_in",
+      "generate_lead",
+      "begin_checkout",
+      "add_to_cart",
+      "page_view",
+      "login",
+      "view_item_list",
+      "order_delivered"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.01433660000020609,
+    "ended": 1.0978227999999035,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "naming:1#1",
+      "finding": {
+       "issue_type": "unclear_naming",
+       "event_name": "sign_up",
+       "param_name": "flag_b",
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "Parameter 'flag_b' does not describe what boolean condition it measures.",
+       "event_ids": [],
+       "suggested_fix": "Rename the parameter to a descriptive name like 'is_subscribed' or 'opted_in'.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 25,
+    "node": "worker",
+    "task": {
+     "id": "naming:2",
+     "kind": "naming",
+     "event_names": [
+      "interaction_3",
+      "refund_request",
+      "newsletter_signup",
+      "purchase",
+      "view_item",
+      "search",
+      "refund",
+      "file_download",
+      "consent_update",
+      "cart_quantity_update"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.017124899999998888,
+    "ended": 1.3584702000002835,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "naming:2#1",
+      "finding": {
+       "issue_type": "unclear_naming",
+       "event_name": "interaction_3",
+       "param_name": null,
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "Event name interaction_3 does not describe what specific action or interaction is taking place.",
+       "event_ids": [],
+       "suggested_fix": "Rename the event to a descriptive name such as share_item or content_interaction.",
+       "business_impact": null
+      }
+     },
+     {
+      "id": "naming:2#2",
+      "finding": {
+       "issue_type": "unclear_naming",
+       "event_name": "newsletter_signup",
+       "param_name": "attr_2",
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "Parameter name attr_2 fails to convey that it represents the signup location or placement.",
+       "event_ids": [],
+       "suggested_fix": "Rename the parameter to signup_location or position.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 26,
+    "node": "worker",
+    "task": {
+     "id": "naming:3",
+     "kind": "naming",
+     "event_names": [
+      "product_search",
+      "remove_from_cart"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.019276600000011967,
+    "ended": 0.7397119000002021,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 27,
+    "node": "worker",
+    "task": {
+     "id": "values:1",
+     "kind": "values",
+     "event_names": [
+      "sign_up",
+      "add_payment_info",
+      "sign_in",
+      "generate_lead",
+      "begin_checkout"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.021720100000038656,
+    "ended": 1.1495960000002015,
+    "throttled": 0.0,
+    "error": "TransientLLMError: Gemini error 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 28,
+    "node": "worker",
+    "task": {
+     "id": "values:2",
+     "kind": "values",
+     "event_names": [
+      "add_to_cart",
+      "page_view",
+      "login",
+      "view_item_list",
+      "order_delivered"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.023991099999875587,
+    "ended": 1.3523623000000953,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "values:2#1",
+      "finding": {
+       "issue_type": "suspicious_value",
+       "event_name": "add_to_cart",
+       "param_name": "item_name",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "The item_name has the value undefined.",
+       "event_ids": [
+        "evt_0009"
+       ],
+       "suggested_fix": "Ensure the product name variable is properly resolved before firing the add_to_cart event.",
+       "business_impact": null
+      }
+     },
+     {
+      "id": "values:2#2",
+      "finding": {
+       "issue_type": "suspicious_value",
+       "event_name": "view_item_list",
+       "param_name": "item_count",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "The item_count parameter value 40000 exceeds the maximum of 400 products sold by the shop.",
+       "event_ids": [
+        "evt_0048"
+       ],
+       "suggested_fix": "Correct the item_count calculation to reflect the actual number of products displayed in the list.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 29,
+    "node": "worker",
+    "task": {
+     "id": "values:3",
+     "kind": "values",
+     "event_names": [
+      "interaction_3",
+      "refund_request",
+      "newsletter_signup",
+      "purchase",
+      "view_item"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.026076699999975972,
+    "ended": 1.3851266000001488,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "values:3#1",
+      "finding": {
+       "issue_type": "suspicious_value",
+       "event_name": "view_item",
+       "param_name": "item_name",
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "The item_name is set to placeholder text 'Sample Product Name'.",
+       "event_ids": [
+        "evt_0106"
+       ],
+       "suggested_fix": "Update the tracking implementation to pass the actual product name instead of placeholder text.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 30,
+    "node": "worker",
+    "task": {
+     "id": "values:4",
+     "kind": "values",
+     "event_names": [
+      "search",
+      "refund",
+      "file_download",
+      "consent_update",
+      "cart_quantity_update"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.028043199999956414,
+    "ended": 1.3843182000000525,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "values:4#1",
+      "finding": {
+       "issue_type": "suspicious_value",
+       "event_name": "refund",
+       "param_name": "transaction_id",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "The transaction ID \"POS-00000\" contains all zeros, which does not match a real store order sequence.",
+       "event_ids": [
+        "evt_0103"
+       ],
+       "suggested_fix": "Ensure the order ID generation logic produces valid sequential numbers starting from non-zero values.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 31,
+    "node": "worker",
+    "task": {
+     "id": "values:5",
+     "kind": "values",
+     "event_names": [
+      "product_search",
+      "remove_from_cart"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.031936100000166334,
+    "ended": 7.389110000000073,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 32,
+    "node": "worker",
+    "task": {
+     "id": "duplicates",
+     "kind": "duplicates",
+     "event_names": [
+      "sign_up",
+      "add_payment_info",
+      "sign_in",
+      "generate_lead",
+      "begin_checkout",
+      "add_to_cart",
+      "page_view",
+      "login",
+      "view_item_list",
+      "order_delivered",
+      "interaction_3",
+      "refund_request",
+      "newsletter_signup",
+      "purchase",
+      "view_item",
+      "search",
+      "refund",
+      "file_download",
+      "consent_update",
+      "cart_quantity_update",
+      "product_search",
+      "remove_from_cart"
+     ]
+    },
+    "attempt": 1,
+    "started": 0.7401079000001118,
+    "ended": 1.7564182999999502,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "duplicates#1",
+      "finding": {
+       "issue_type": "likely_duplicate",
+       "event_name": "sign_in",
+       "param_name": null,
+       "related_event": "login",
+       "severity": "medium",
+       "evidence": "Events 'sign_in' and 'login' both record an existing user entering their account.",
+       "event_ids": [],
+       "suggested_fix": "Consolidate 'sign_in' and 'login' into a single standard event.",
+       "business_impact": null
+      }
+     },
+     {
+      "id": "duplicates#2",
+      "finding": {
+       "issue_type": "likely_duplicate",
+       "event_name": "product_search",
+       "param_name": null,
+       "related_event": "search",
+       "severity": "medium",
+       "evidence": "Events 'product_search' and 'search' both record a user submitting a site search.",
+       "event_ids": [],
+       "suggested_fix": "Consolidate 'product_search' and 'search' into a single standard event.",
+       "business_impact": null
+      }
+     }
+    ],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 33,
+    "node": "worker",
+    "task": {
+     "id": "values:1",
+     "kind": "values",
+     "event_names": [
+      "sign_up",
+      "add_payment_info",
+      "sign_in",
+      "generate_lead",
+      "begin_checkout"
+     ]
+    },
+    "attempt": 2,
+    "started": 3.5177928000002794,
+    "ended": 4.358495100000255,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   },
+   {
+    "number": 34,
+    "node": "impact",
+    "task": null,
+    "attempt": 1,
+    "started": 7.3900901000001795,
+    "ended": 11.123079100000268,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {
+     "exact:sign_in#1": "The app_version parameter will not appear in standard schema reports for sign_in unless the tracking plan is updated.",
+     "exact:generate_lead#1": "There is a legal and regulatory privacy risk of holding lead generation data without valid user consent.",
+     "exact:begin_checkout#1": "Checkout funnel reports may miscalculate average items per basket due to string-formatted quantities.",
+     "exact:add_to_cart#1": "Revenue and transaction currency aggregation reports will fail to convert or group lowercase currency codes correctly.",
+     "exact:login#1": "Authentication method performance reports will undercount specific login providers like Google or Apple.",
+     "exact:order_delivered#1": "There is a legal and privacy risk of sharing advertising click IDs with ad platforms without required user consent.",
+     "exact:refund_request#1": "Refund analysis dashboards will lack currency context, risking misinterpretation of refund volumes across different regions.",
+     "exact:refund_request#2": "Customer support and product teams will miss crucial categorization data for why users are requesting refunds.",
+     "exact:view_item#1": "Product performance and item view reports will drop lowercase currency values during segmentation.",
+     "exact:cart_quantity_update#1": "Cart valuation and revenue forecasting reports will fail to sum string-formatted prices accurately.",
+     "exact:product_search#1": "Site search effectiveness reports will skew search result depth metrics due to string-typed result counts.",
+     "exact:wishlist_add#1": "Engagement and conversion path analysis will completely miss wishlist additions until the event is officially added to the tracking plan.",
+     "naming:1#1": "Analysts will misinterpret what user attribute flag_b represents, leading to flawed audience segmentation decisions.",
+     "naming:2#1": "Event exploration reports will become uninterpretable because interaction_3 hides what user action actually occurred.",
+     "naming:2#2": "Marketing channel performance reports will fail to identify which site placement drove newsletter signups due to opaque naming.",
+     "values:2#1": "E-commerce product performance reports will group valid items under a corrupt undefined product name.",
+     "values:2#2": "Inventory and merchandise analytics will show impossible list sizes that distort product visibility and impression metrics.",
+     "values:3#1": "Product catalog analytics will be polluted with placeholder text instead of real product names.",
+     "values:4#1": "Finance and reconciliation reports will struggle to match placeholder refund transaction IDs against real store records.",
+     "duplicates#1": "User acquisition and authentication dashboards will fragment metrics across sign_in and login, leading to inaccurate user session analysis.",
+     "duplicates#2": "Onsite search optimization reports will split search volume between product_search and search, resulting in fragmented keyword analysis."
+    }
+   },
+   {
+    "number": 35,
+    "node": "report",
+    "task": null,
+    "attempt": 1,
+    "started": 11.123496400000022,
+    "ended": 11.123692499999834,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "impacts": {}
+   }
+  ],
+  "merged": {}
+ },
+ "rejected_by_judge": []
+}

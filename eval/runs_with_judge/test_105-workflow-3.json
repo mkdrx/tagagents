@@ -1,0 +1,341 @@
+{
+ "system": "workflow",
+ "dataset": "test_105",
+ "repeat": 3,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 63.2916623000001,
+ "seconds_throttled": 32.82900000000018,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2666,
+   "output_tokens": 9,
+   "seconds": 1.1100478999996994
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2815,
+   "output_tokens": 9,
+   "seconds": 1.34248290000005
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1406,
+   "output_tokens": 118,
+   "seconds": 1.3571821999998974
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1930,
+   "output_tokens": 138,
+   "seconds": 1.5673240999999507
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 681,
+   "output_tokens": 130,
+   "seconds": 5.737509099999897
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2582,
+   "output_tokens": 273,
+   "seconds": 3.949783899999602
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 859,
+   "output_tokens": 242,
+   "seconds": 8.663031100000353
+  },
+  {
+   "purpose": "JudgeOutput",
+   "input_tokens": 1312,
+   "output_tokens": 330,
+   "seconds": 3.827408099999957
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 229,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "login",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`login` was sent without analytics_storage in 2 of 13 `login` events.",
+    "event_ids": [
+     "evt_0029",
+     "evt_0181"
+    ],
+    "suggested_fix": "Block `login` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 14 `page_view` events.",
+    "event_ids": [
+     "evt_0064"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_payment_info",
+    "param_name": "payment_type",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `payment_type` is missing in 1 of 10 `add_payment_info` events.",
+    "event_ids": [
+     "evt_0046"
+    ],
+    "suggested_fix": "Send `payment_type` (string) with every `add_payment_info` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_completed",
+    "param_name": "is_first_order",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`is_first_order` should be boolean but \"false\" was sent in 2 of 13 `order_completed` events.",
+    "event_ids": [
+     "evt_0024",
+     "evt_0075"
+    ],
+    "suggested_fix": "Convert `is_first_order` to boolean before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_completed",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"140.95\" was sent in 2 of 13 `order_completed` events.",
+    "event_ids": [
+     "evt_0051",
+     "evt_0143"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_path",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The page_path value is the literal string \"null\".",
+    "event_ids": [
+     "evt_0155"
+    ],
+    "suggested_fix": "Fix the tracking implementation to prevent passing the string \"null\" as a page path.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"177.95\" was sent in 2 of 12 `purchase` events.",
+    "event_ids": [
+     "evt_0060",
+     "evt_0185"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `marketing_opt_in` is missing in 1 of 10 `sign_up` events.",
+    "event_ids": [
+     "evt_0222"
+    ],
+    "suggested_fix": "Send `marketing_opt_in` (boolean) with every `sign_up` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "site_search",
+    "param_name": null,
+    "related_event": "search",
+    "severity": "high",
+    "evidence": "Events site_search and search both record user site searches.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate to a single standard search event and remove the duplicate.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "step_x",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `value` is missing in 2 of 13 `step_x` events.",
+    "event_ids": [
+     "evt_0032",
+     "evt_0130"
+    ],
+    "suggested_fix": "Send `value` (number) with every `step_x` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Product price is logged as an impossible negative value \"-1.0\".",
+    "event_ids": [
+     "evt_0132"
+    ],
+    "suggested_fix": "Fix the pricing data layer logic to prevent negative price values from being tracked.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name \"action_b\" does not indicate what specific cart action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something descriptive like remove_from_cart.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`chat_opened` was collected but is not in the plan in 2 of 2 `chat_opened` events.",
+    "event_ids": [
+     "evt_0192",
+     "evt_0208"
+    ],
+    "suggested_fix": "Add `chat_opened` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name \"click_2\" does not describe what action or component is being clicked.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to a more descriptive name such as \"share\" or \"element_click\".",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "newsletter_signup",
+    "param_name": "placement",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`placement` is \"CHECKOUT\", which is not in the allowed list in 1 of 13 `newsletter_signup` events.",
+    "event_ids": [
+     "evt_0179"
+    ],
+    "suggested_fix": "Send one of: footer, popup, checkout.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "step_x",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name \"step_x\" does not describe which checkout or funnel step it represents.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to reflect the specific checkout step, such as begin_checkout or add_shipping_info.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"gbp\", which is not in the allowed list in 2 of 14 `view_item` events.",
+    "event_ids": [
+     "evt_0003",
+     "evt_0015"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Product name is logged as placeholder text \"asdf asdf\".",
+    "event_ids": [
+     "evt_0026",
+     "evt_0094"
+    ],
+    "suggested_fix": "Ensure the product name is correctly populated from the product catalog instead of test input.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "purchase",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`user_type` was sent (for example \"guest\") but is not in the plan in 2 of 12 `purchase` events.",
+    "event_ids": [
+     "evt_0006",
+     "evt_0171"
+    ],
+    "suggested_fix": "Add `user_type` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [
+   {
+    "task_id": "impact",
+    "event_names": [],
+    "attempts": 3,
+    "error": "TransientLLMError: Gemini error 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+   }
+  ],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

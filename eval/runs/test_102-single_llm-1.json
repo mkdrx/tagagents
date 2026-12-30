@@ -1,0 +1,266 @@
+{
+ "system": "single_llm",
+ "dataset": "test_102",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 6.013562500000262,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 16152,
+   "output_tokens": 2192,
+   "seconds": 6.012316999999712
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 234,
+  "findings": [
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event evt_0231 was collected without the required parameter currency.",
+    "event_ids": [
+     "evt_0231"
+    ],
+    "suggested_fix": "Ensure the currency parameter is included in all purchase events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0190 sent marketing_opt_in as a string instead of a boolean.",
+    "event_ids": [
+     "evt_0190"
+    ],
+    "suggested_fix": "Send marketing_opt_in as a boolean value without quotes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "view_item_list",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0217 sent item_count as a string instead of an integer.",
+    "event_ids": [
+     "evt_0217"
+    ],
+    "suggested_fix": "Send item_count as an integer.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "refund",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0036 used the uppercase value 'DAMAGED' which does not match the allowed values.",
+    "event_ids": [
+     "evt_0036"
+    ],
+    "suggested_fix": "Ensure the reason parameter matches the exact lowercase allowed values in the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "add_payment_info",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0078 used lowercase 'usd' for currency instead of uppercase 'USD'.",
+    "event_ids": [
+     "evt_0078"
+    ],
+    "suggested_fix": "Ensure currency values are uppercase ISO 4217 codes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event evt_0092 sent parameter gclid while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0092"
+    ],
+    "suggested_fix": "Prevent collecting and sending gclid when ad_storage consent is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Event evt_0118 included the undocumented parameter ab_variant.",
+    "event_ids": [
+     "evt_0118"
+    ],
+    "suggested_fix": "Remove ab_variant or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "promo_banner_click",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event promo_banner_click was collected but is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0200"
+    ],
+    "suggested_fix": "Add promo_banner_click to the tracking plan or stop collecting it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "file_download",
+    "param_name": "num",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter num on file_download has an unclear name.",
+    "event_ids": [
+     "evt_0014",
+     "evt_0028",
+     "evt_0106",
+     "evt_0111",
+     "evt_0115",
+     "evt_0124",
+     "evt_0129",
+     "evt_0138",
+     "evt_0154",
+     "evt_0165",
+     "evt_0167",
+     "evt_0178",
+     "evt_0210",
+     "evt_0211"
+    ],
+    "suggested_fix": "Rename num to file_size or download_count to clearly describe what it measures.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name action_b does not clearly communicate its purpose.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to a descriptive name like remove_from_cart.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "add_payment_info",
+    "param_name": "pt",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter pt on add_payment_info uses an unclear abbreviation.",
+    "event_ids": [
+     "evt_0017",
+     "evt_0038",
+     "evt_0047",
+     "evt_0078",
+     "evt_0098",
+     "evt_0114",
+     "evt_0139",
+     "evt_0153",
+     "evt_0201",
+     "evt_0213"
+    ],
+    "suggested_fix": "Rename pt to payment_type.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "search",
+    "param_name": null,
+    "related_event": "site_search",
+    "severity": "low",
+    "evidence": "Events search and site_search both capture user site search actions.",
+    "event_ids": [],
+    "suggested_fix": "Deprecate one of the duplicate search events to standardize tracking.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "add_to_cart",
+    "param_name": null,
+    "related_event": "cart_add",
+    "severity": "low",
+    "evidence": "Events add_to_cart and cart_add record the same user action under different names.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate add_to_cart and cart_add into a single event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "search",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event results_count sent an impossible negative value of -1.",
+    "event_ids": [
+     "evt_0108",
+     "evt_0207"
+    ],
+    "suggested_fix": "Ensure results_count only sends positive integers or zero.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0072 sent 'TODO' as the item name placeholder.",
+    "event_ids": [
+     "evt_0072"
+    ],
+    "suggested_fix": "Replace placeholder text with the actual product name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0219 sent test string 'asdf asdf' as the item name.",
+    "event_ids": [
+     "evt_0219"
+    ],
+    "suggested_fix": "Ensure real product names are populated instead of test strings.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

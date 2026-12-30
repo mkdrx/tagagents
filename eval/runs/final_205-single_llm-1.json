@@ -1,0 +1,164 @@
+{
+ "system": "single_llm",
+ "dataset": "final_205",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 9.108429500000057,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 16068,
+   "output_tokens": 706,
+   "seconds": 4.855470999999852
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 235,
+  "findings": [
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_title",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Page title contains leftover placeholder text {{Page Title}}.",
+    "event_ids": [
+     "evt_0007"
+    ],
+    "suggested_fix": "Ensure the tracking tag dynamically reads the actual document title instead of a template string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Currency parameter value gbp is lowercase instead of uppercase.",
+    "event_ids": [
+     "evt_0032"
+    ],
+    "suggested_fix": "Normalize currency codes to uppercase before sending them to analytics.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event chat_opened was collected but is not in the tracking plan.",
+    "event_ids": [],
+    "suggested_fix": "Add chat_opened to the tracking plan or remove it from the implementation.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Item name is set to placeholder text Null Island Map.",
+    "event_ids": [
+     "evt_0040"
+    ],
+    "suggested_fix": "Pass the correct product name associated with the SKU.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "search",
+    "param_name": "search_term",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Search term indicates an error page search for error 404 t-shirt.",
+    "event_ids": [
+     "evt_0121"
+    ],
+    "suggested_fix": "Filter out internal error page queries from search tracking.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Item name contains placeholder text asdf asdf.",
+    "event_ids": [
+     "evt_0062",
+     "evt_0157"
+    ],
+    "suggested_fix": "Ensure the data layer populates the real product name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter marketing_opt_in is sent as string true instead of boolean.",
+    "event_ids": [
+     "evt_0202"
+    ],
+    "suggested_fix": "Pass marketing_opt_in as a boolean value.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Product price is negative at -1.0.",
+    "event_ids": [
+     "evt_0220"
+    ],
+    "suggested_fix": "Ensure product prices are positive numbers.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Quantity parameter is sent as string 3 instead of integer.",
+    "event_ids": [
+     "evt_0223"
+    ],
+    "suggested_fix": "Cast the quantity value to an integer before sending.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Refund value is sent as string 100.95 instead of number.",
+    "event_ids": [
+     "evt_0230"
+    ],
+    "suggested_fix": "Cast the refund value to a numeric type.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

@@ -1,0 +1,253 @@
+{
+ "system": "code_plus_llm",
+ "dataset": "test_104",
+ "repeat": 3,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 2.1336968999999044,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 9584,
+   "output_tokens": 500,
+   "seconds": 2.129924700000174
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 228,
+  "findings": [
+   {
+    "issue_type": "wrong_type",
+    "event_name": "step_x",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"39.95\" was sent in 1 of 14 `step_x` events.",
+    "event_ids": [
+     "evt_0101"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "step_x",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `item_count` is missing in 1 of 14 `step_x` events.",
+    "event_ids": [
+     "evt_0205"
+    ],
+    "suggested_fix": "Send `item_count` (integer) with every `step_x` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "sign_up",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`app_version` was sent (for example \"3.2.1\") but is not in the plan in 1 of 12 `sign_up` events.",
+    "event_ids": [
+     "evt_0055"
+    ],
+    "suggested_fix": "Add `app_version` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "cart_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`cart_add` was sent without analytics_storage in 2 of 10 `cart_add` events.",
+    "event_ids": [
+     "evt_0012",
+     "evt_0056"
+    ],
+    "suggested_fix": "Block `cart_add` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "cart_add",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"1\" was sent in 1 of 10 `cart_add` events.",
+    "event_ids": [
+     "evt_0170"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "newsletter_signup",
+    "param_name": "placement",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`placement` is \"CHECKOUT\", which is not in the allowed list in 2 of 10 `newsletter_signup` events.",
+    "event_ids": [
+     "evt_0154",
+     "evt_0177"
+    ],
+    "suggested_fix": "Send one of: footer, popup, checkout.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 2 of 10 `page_view` events.",
+    "event_ids": [
+     "evt_0042",
+     "evt_0227"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 1 of 14 `view_item` events.",
+    "event_ids": [
+     "evt_0134"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `view_item` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_payment_info",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 1 of 13 `add_payment_info` events.",
+    "event_ids": [
+     "evt_0157"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `add_payment_info` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "login",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`method` is \"GOOGLE\", which is not in the allowed list in 2 of 10 `login` events.",
+    "event_ids": [
+     "evt_0064",
+     "evt_0182"
+    ],
+    "suggested_fix": "Send one of: email, google, apple.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "view_item_list",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`item_count` should be integer but \"9\" was sent in 1 of 10 `view_item_list` events.",
+    "event_ids": [
+     "evt_0208"
+    ],
+    "suggested_fix": "Convert `item_count` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`chat_opened` was collected but is not in the plan in 2 of 2 `chat_opened` events.",
+    "event_ids": [
+     "evt_0164",
+     "evt_0188"
+    ],
+    "suggested_fix": "Add `chat_opened` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "step_x",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The planned event step_x does not clearly indicate what funnel step or action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to reflect the specific checkout step, such as begin_checkout or add_shipping_info.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "The purchase event value of 99999999.99 is an impossible order total.",
+    "event_ids": [
+     "evt_0080"
+    ],
+    "suggested_fix": "Investigate and correct the transaction calculation error for event evt_0080.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The item_name parameter contains the placeholder text TODO.",
+    "event_ids": [
+     "evt_0006",
+     "evt_0184"
+    ],
+    "suggested_fix": "Replace the placeholder text with the actual product name in the tracking implementation.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The item_name parameter contains test string asdf asdf.",
+    "event_ids": [
+     "evt_0068"
+    ],
+    "suggested_fix": "Ensure production tracking code sends valid product names instead of test strings.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

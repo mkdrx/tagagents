@@ -1,0 +1,293 @@
+{
+ "system": "single_llm",
+ "dataset": "test_103",
+ "repeat": 3,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 6.789989699999751,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 15814,
+   "output_tokens": 2317,
+   "seconds": 6.788364600000023
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 234,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent with ad_storage denied.",
+    "event_ids": [
+     "evt_0001",
+     "evt_0095",
+     "evt_0129"
+    ],
+    "suggested_fix": "Ensure gclid is only collected when ad_storage consent is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "generate_lead",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent with ad_storage denied.",
+    "event_ids": [
+     "evt_0127",
+     "evt_0181"
+    ],
+    "suggested_fix": "Ensure gclid is only collected when ad_storage consent is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent with ad_storage denied.",
+    "event_ids": [
+     "evt_0099",
+     "evt_0114"
+    ],
+    "suggested_fix": "Ensure gclid is only collected when ad_storage consent is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "purchase",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent with ad_storage denied.",
+    "event_ids": [
+     "evt_0016",
+     "evt_0077"
+    ],
+    "suggested_fix": "Ensure gclid is only collected when ad_storage consent is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "file_download",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Event file_download was sent with analytics_storage denied.",
+    "event_ids": [
+     "evt_0009",
+     "evt_0054"
+    ],
+    "suggested_fix": "Block file_download entirely when analytics_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Currency eur is lowercase instead of uppercase ISO 4217.",
+    "event_ids": [
+     "evt_0006"
+    ],
+    "suggested_fix": "Send currency in uppercase to match allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_refunded",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Reason WRONG_ITEM is uppercase instead of lowercase.",
+    "event_ids": [
+     "evt_0116"
+    ],
+    "suggested_fix": "Ensure reason values match the allowed lowercase strings.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "order_refunded",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter currency is missing from order_refunded.",
+    "event_ids": [
+     "evt_0070",
+     "evt_0220"
+    ],
+    "suggested_fix": "Include the currency parameter in every order_refunded event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_count is sent as a string instead of an integer.",
+    "event_ids": [
+     "evt_0037"
+    ],
+    "suggested_fix": "Cast item_count to an integer before sending.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter price is sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0117"
+    ],
+    "suggested_fix": "Send price as a numeric value.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter value is sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0179"
+    ],
+    "suggested_fix": "Send value as a numeric type.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "begin_checkout",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter app_version is not defined in the tracking plan for begin_checkout.",
+    "event_ids": [
+     "evt_0041"
+    ],
+    "suggested_fix": "Remove the undocumented app_version parameter or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "video_start",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event video_start was collected but is not present in the tracking plan.",
+    "event_ids": [
+     "evt_0208"
+    ],
+    "suggested_fix": "Register video_start in the tracking plan or stop collecting it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": null,
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Event name click_2 is ambiguous and does not clearly describe what is being clicked.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to a descriptive name such as share_click.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "refund",
+    "param_name": null,
+    "related_event": "order_refunded",
+    "severity": "medium",
+    "evidence": "Events refund and order_refunded appear to record the same user action with identical schemas.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate refund and order_refunded into a single event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "login",
+    "param_name": null,
+    "related_event": "user_signed_in",
+    "severity": "medium",
+    "evidence": "Events login and user_signed_in capture user sign-in actions under different names.",
+    "event_ids": [],
+    "suggested_fix": "Deprecate one of the sign-in events to avoid data duplication.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter transaction_id contains placeholder text N/A.",
+    "event_ids": [
+     "evt_0016"
+    ],
+    "suggested_fix": "Ensure valid transaction identifiers are populated instead of placeholders.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "remove_from_cart",
+    "param_name": "item_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter item_id contains invalid placeholder string NaN.",
+    "event_ids": [
+     "evt_0189"
+    ],
+    "suggested_fix": "Ensure proper product SKUs are passed when items are removed.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_path",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter page_path contains string null instead of a valid URL path.",
+    "event_ids": [
+     "evt_0195",
+     "evt_0224"
+    ],
+    "suggested_fix": "Fix routing logic to prevent null values in page_path.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

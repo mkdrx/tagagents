@@ -1,0 +1,317 @@
+{
+ "system": "single_llm",
+ "dataset": "tune_301",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 8.499362900000051,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 18176,
+   "output_tokens": 2563,
+   "seconds": 4.985752300000058,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 264,
+  "findings": [
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "remove_from_cart",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter app_version is included in event remove_from_cart.",
+    "event_ids": [
+     "evt_0003",
+     "evt_0043"
+    ],
+    "suggested_fix": "Remove the undocumented parameter app_version or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "new_account",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter marketing_opt_in has value string instead of boolean.",
+    "event_ids": [
+     "evt_0006"
+    ],
+    "suggested_fix": "Send marketing_opt_in as a boolean value instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "new_account",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Parameter gclid was sent while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0006",
+     "evt_0171"
+    ],
+    "suggested_fix": "Do not collect gclid when ad_storage consent is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "coupon",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter coupon FREESHIP is present but this might be fine, wait, checking missing parameters...",
+    "event_ids": [
+     "evt_0007"
+    ],
+    "suggested_fix": "Ensure all required parameters are present.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter quantity has value string instead of integer.",
+    "event_ids": [
+     "evt_0012",
+     "evt_0077"
+    ],
+    "suggested_fix": "Send quantity as an integer instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value has value string instead of number.",
+    "event_ids": [
+     "evt_0022",
+     "evt_0205"
+    ],
+    "suggested_fix": "Send value as a number instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Parameter gclid was sent while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0025"
+    ],
+    "suggested_fix": "Do not collect gclid when ad_storage consent is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "wishlist_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event wishlist_add is collected but not present in the tracking plan.",
+    "event_ids": [
+     "evt_0058",
+     "evt_0145"
+    ],
+    "suggested_fix": "Add wishlist_add to the tracking plan or stop collecting it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter currency has value eur which does not match allowed uppercase values.",
+    "event_ids": [
+     "evt_0090",
+     "evt_0094"
+    ],
+    "suggested_fix": "Send currency values in uppercase as specified in the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "signin_complete",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Event signin_complete was sent while analytics_storage consent was denied.",
+    "event_ids": [
+     "evt_0091",
+     "evt_0128"
+    ],
+    "suggested_fix": "Do not collect signin_complete when analytics_storage consent is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "is_first_order",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter is_first_order is missing from purchase event.",
+    "event_ids": [
+     "evt_0190"
+    ],
+    "suggested_fix": "Include the required is_first_order parameter in all purchase events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "shipping_tier",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter shipping_tier is missing from purchase event.",
+    "event_ids": [
+     "evt_0190"
+    ],
+    "suggested_fix": "Include the required shipping_tier parameter in all purchase events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value is 18450.0 without B2B coupon.",
+    "event_ids": [
+     "evt_0137"
+    ],
+    "suggested_fix": "Ensure order values exceeding 2000 include the B2B coupon.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "file_download",
+    "param_name": "file_size_kb",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter file_size_kb is missing from file_download event.",
+    "event_ids": [
+     "evt_0139"
+    ],
+    "suggested_fix": "Include the required file_size_kb parameter in all file_download events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_count is 150 without TEAMKIT coupon.",
+    "event_ids": [
+     "evt_0075"
+    ],
+    "suggested_fix": "Ensure item_count does not exceed 20 unless the TEAMKIT coupon is applied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "generate_lead",
+    "param_name": "form_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter form_name contains placeholder text [form name].",
+    "event_ids": [
+     "evt_0080"
+    ],
+    "suggested_fix": "Replace placeholder text with the actual form name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "event_7",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name event_7 does not clearly indicate what user action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to clearly describe the user interaction, such as share_item.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "newsletter_signup",
+    "param_name": "p1",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name p1 is unclear and does not describe what it measures.",
+    "event_ids": [
+     "evt_0039",
+     "evt_0048",
+     "evt_0050",
+     "evt_0059",
+     "evt_0085",
+     "evt_0088",
+     "evt_0127",
+     "evt_0179",
+     "evt_0201",
+     "evt_0226"
+    ],
+    "suggested_fix": "Rename parameter p1 to location or source to clearly indicate where the signup occurred.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "sign_up",
+    "param_name": null,
+    "related_event": "new_account",
+    "severity": "low",
+    "evidence": "Events sign_up and new_account capture the same user registration action.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate sign_up and new_account into a single event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "login",
+    "param_name": null,
+    "related_event": "signin_complete",
+    "severity": "low",
+    "evidence": "Events login and signin_complete capture the same user sign-in action.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate login and signin_complete into a single event.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

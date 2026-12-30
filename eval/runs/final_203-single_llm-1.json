@@ -1,0 +1,230 @@
+{
+ "system": "single_llm",
+ "dataset": "final_203",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 5.6640450000000016,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 15497,
+   "output_tokens": 1773,
+   "seconds": 5.653510900000008,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 224,
+  "findings": [
+   {
+    "issue_type": "invalid_value",
+    "event_name": "share",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter channel has value 'EMAIL', which is not allowed.",
+    "event_ids": [
+     "evt_0002"
+    ],
+    "suggested_fix": "Send the channel parameter in lowercase matching the allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "registration_complete",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0010"
+    ],
+    "suggested_fix": "Omit the gclid parameter when ad_storage is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_to_cart",
+    "param_name": "item_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter item_id is missing from add_to_cart events.",
+    "event_ids": [
+     "evt_0021",
+     "evt_0134",
+     "evt_0206"
+    ],
+    "suggested_fix": "Include the item_id parameter in all add_to_cart tracking calls.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_title",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter page_title contains placeholder text '{{Page Title}}'.",
+    "event_ids": [
+     "evt_0023",
+     "evt_0196"
+    ],
+    "suggested_fix": "Populate page_title with the actual evaluated document title.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "coupon",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter coupon is missing from the event or has an incorrect configuration.",
+    "event_ids": [
+     "evt_0032"
+    ],
+    "suggested_fix": "Ensure the coupon parameter is correctly populated as a string when present.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter ab_variant is not defined in the tracking plan for page_view.",
+    "event_ids": [
+     "evt_0036",
+     "evt_0037"
+    ],
+    "suggested_fix": "Remove the undocumented ab_variant parameter or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter quantity was sent as a string instead of an integer.",
+    "event_ids": [
+     "evt_0052",
+     "evt_0085"
+    ],
+    "suggested_fix": "Send the quantity parameter as a numeric integer type.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "action_b",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter quantity was sent as a string instead of an integer.",
+    "event_ids": [
+     "evt_0064",
+     "evt_0174"
+    ],
+    "suggested_fix": "Send the quantity parameter as a numeric integer type.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_path",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter page_path has string value 'null' instead of a valid URL path.",
+    "event_ids": [
+     "evt_0127",
+     "evt_0211"
+    ],
+    "suggested_fix": "Ensure page_path correctly reflects the active URL pathname.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_refunded",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter reason has value 'WRONG_ITEM', which violates case-sensitive allowed values.",
+    "event_ids": [
+     "evt_0138"
+    ],
+    "suggested_fix": "Send the reason parameter using lowercase allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "video_start",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event video_start was collected but is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0104"
+    ],
+    "suggested_fix": "Register the video_start event in the tracking plan or stop collecting it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter value was sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0118",
+     "evt_0171"
+    ],
+    "suggested_fix": "Send the value parameter as a numerical type.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "refund",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter transaction_id has suspicious placeholder value 'undefined'.",
+    "event_ids": [
+     "evt_0001",
+     "evt_0208"
+    ],
+    "suggested_fix": "Populate transaction_id with a real transaction identifier.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name action_b does not clearly communicate what user action it represents.",
+    "event_ids": [],
+    "suggested_fix": "Rename action_b to a descriptive name like remove_from_cart.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

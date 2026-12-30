@@ -1,0 +1,269 @@
+{
+ "system": "code_plus_llm",
+ "dataset": "tune_301",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 63.73250310000003,
+ "seconds_throttled": 48.51599999999996,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 10658,
+   "output_tokens": 773,
+   "seconds": 2.7132700000000796,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 264,
+  "findings": [
+   {
+    "issue_type": "wrong_type",
+    "event_name": "new_account",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`marketing_opt_in` should be boolean but \"true\" was sent in 1 of 14 `new_account` events.",
+    "event_ids": [
+     "evt_0006"
+    ],
+    "suggested_fix": "Convert `marketing_opt_in` to boolean before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"151.49\" was sent in 2 of 12 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0022",
+     "evt_0205"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "search_clear",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `results_count` is missing in 2 of 13 `search_clear` events.",
+    "event_ids": [
+     "evt_0014",
+     "evt_0253"
+    ],
+    "suggested_fix": "Send `results_count` (integer) with every `search_clear` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"2\" was sent in 2 of 12 `add_to_cart` events.",
+    "event_ids": [
+     "evt_0012",
+     "evt_0077"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"eur\", which is not in the allowed list in 2 of 13 `purchase` events.",
+    "event_ids": [
+     "evt_0090",
+     "evt_0244"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "is_first_order",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `is_first_order` is missing in 2 of 13 `purchase` events.",
+    "event_ids": [
+     "evt_0190",
+     "evt_0240"
+    ],
+    "suggested_fix": "Send `is_first_order` (boolean) with every `purchase` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "file_download",
+    "param_name": "file_size_kb",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `file_size_kb` is missing in 2 of 12 `file_download` events.",
+    "event_ids": [
+     "evt_0139",
+     "evt_0185"
+    ],
+    "suggested_fix": "Send `file_size_kb` (integer) with every `file_download` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "refund",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"eur\", which is not in the allowed list in 2 of 11 `refund` events.",
+    "event_ids": [
+     "evt_0094",
+     "evt_0154"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 11 `page_view` events.",
+    "event_ids": [
+     "evt_0025"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "signin_complete",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`signin_complete` was sent without analytics_storage in 2 of 12 `signin_complete` events.",
+    "event_ids": [
+     "evt_0091",
+     "evt_0128"
+    ],
+    "suggested_fix": "Block `signin_complete` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "remove_from_cart",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`app_version` was sent (for example \"3.2.1\") but is not in the plan in 2 of 14 `remove_from_cart` events.",
+    "event_ids": [
+     "evt_0003",
+     "evt_0143"
+    ],
+    "suggested_fix": "Add `app_version` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "wishlist_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`wishlist_add` was collected but is not in the plan in 2 of 2 `wishlist_add` events.",
+    "event_ids": [
+     "evt_0058",
+     "evt_0145"
+    ],
+    "suggested_fix": "Add `wishlist_add` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "event_7",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name event_7 does not describe the user action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename event_7 to share to clearly indicate a sharing action.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "newsletter_signup",
+    "param_name": "p1",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter p1 uses an obscure abbreviation that does not explain its purpose.",
+    "event_ids": [],
+    "suggested_fix": "Rename parameter p1 to location or placement to clearly state where the signup occurred.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "consent_update",
+    "param_name": "data_s",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter data_s is abbreviated in a way that obscures what data or source it represents.",
+    "event_ids": [],
+    "suggested_fix": "Rename parameter data_s to source or banner_source for clarity.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "generate_lead",
+    "param_name": "form_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Form name '[form name]' appears to be unreplaced placeholder text rather than a real form name.",
+    "event_ids": [
+     "evt_0080"
+    ],
+    "suggested_fix": "Ensure tracking implementation dynamically inserts the correct form name instead of placeholder text.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Purchase value 18450.0 exceeds the normal business order limit without a valid B2B coupon.",
+    "event_ids": [
+     "evt_0137"
+    ],
+    "suggested_fix": "Validate order total calculations and coupon application logic before triggering the purchase event.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

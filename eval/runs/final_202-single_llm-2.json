@@ -1,0 +1,297 @@
+{
+ "system": "single_llm",
+ "dataset": "final_202",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 15.530138999999508,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 16164,
+   "output_tokens": 2261,
+   "seconds": 9.95085999999992
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 237,
+  "findings": [
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "wishlist_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event wishlist_add was collected but is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0102",
+     "evt_0137"
+    ],
+    "suggested_fix": "Add the wishlist_add event to the tracking plan or remove it from the implementation.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "share",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter channel contains uppercase value COPY_LINK or WHATSAPP which violates case-sensitive allowed values.",
+    "event_ids": [
+     "evt_0053",
+     "evt_0151"
+    ],
+    "suggested_fix": "Ensure channel values match the lowercase allowed values in the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "search",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter results_count has an impossible negative amount of -1.",
+    "event_ids": [
+     "evt_0048"
+    ],
+    "suggested_fix": "Ensure search result counts are non-negative integers.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "user_signed_in",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter method contains uppercase value APPLE which violates case-sensitive allowed values.",
+    "event_ids": [
+     "evt_0216"
+    ],
+    "suggested_fix": "Ensure method values match the lowercase allowed values in the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "action_b",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter quantity is sent as a string instead of an integer.",
+    "event_ids": [
+     "evt_0175",
+     "evt_0232"
+    ],
+    "suggested_fix": "Send quantity as an integer type without quotes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_refunded",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value is sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0057"
+    ],
+    "suggested_fix": "Send value as a number type without quotes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value is sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0131",
+     "evt_0196"
+    ],
+    "suggested_fix": "Send value as a number type without quotes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter transaction_id uses placeholder value N/A.",
+    "event_ids": [
+     "evt_0037",
+     "evt_0156"
+    ],
+    "suggested_fix": "Populate transaction_id with a real unique order identifier.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_name contains placeholder text asdf asdf.",
+    "event_ids": [
+     "evt_0093"
+    ],
+    "suggested_fix": "Send the correct product name in item_name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "file_download",
+    "param_name": "file_size_kb",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter file_size_kb is missing from file_download.",
+    "event_ids": [
+     "evt_0176"
+    ],
+    "suggested_fix": "Include the file_size_kb parameter in all file_download events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter ab_variant is not defined in the tracking plan for page_view.",
+    "event_ids": [
+     "evt_0065",
+     "evt_0224"
+    ],
+    "suggested_fix": "Add ab_variant to the tracking plan or remove it from the page_view implementation.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "purchase",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was collected when ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0037",
+     "evt_0156",
+     "evt_0217"
+    ],
+    "suggested_fix": "Withhold gclid when ad_storage consent is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was collected when ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0160",
+     "evt_0187"
+    ],
+    "suggested_fix": "Withhold gclid when ad_storage consent is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "generate_lead",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was collected when ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0082",
+     "evt_0099",
+     "evt_0212"
+    ],
+    "suggested_fix": "Withhold gclid when ad_storage consent is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was collected when ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0021",
+     "evt_0071",
+     "evt_0122",
+     "evt_0135"
+    ],
+    "suggested_fix": "Withhold gclid when ad_storage consent is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name action_b is non-descriptive.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to clearly describe the user action, such as remove_from_cart.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "newsletter_signup",
+    "param_name": "field_3",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name field_3 does not indicate what it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to location or source.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "generate_lead",
+    "param_name": "misc",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name misc is too vague.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to form_type or lead_category.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "login",
+    "param_name": null,
+    "related_event": "user_signed_in",
+    "severity": "medium",
+    "evidence": "Events login and user_signed_in capture the same user authentication action under different names.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate authentication tracking into a single standard event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

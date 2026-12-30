@@ -1,0 +1,272 @@
+{
+ "system": "single_llm",
+ "dataset": "test_103",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 5.248886900000343,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 15814,
+   "output_tokens": 2093,
+   "seconds": 5.2477718000000095
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 234,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent with ad_storage denied.",
+    "event_ids": [
+     "evt_0001",
+     "evt_0095",
+     "evt_0129"
+    ],
+    "suggested_fix": "Suppress gclid when ad_storage consent is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Currency eur is lowercase instead of uppercase ISO 4217.",
+    "event_ids": [
+     "evt_0006"
+    ],
+    "suggested_fix": "Send currency in uppercase to match allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "file_download",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Event file_download was sent with analytics_storage denied.",
+    "event_ids": [
+     "evt_0009",
+     "evt_0054"
+    ],
+    "suggested_fix": "Block file_download when analytics_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Transaction ID N/A is a placeholder value.",
+    "event_ids": [
+     "evt_0016"
+    ],
+    "suggested_fix": "Send a real unique order ID instead of a placeholder.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent with ad_storage denied.",
+    "event_ids": [
+     "evt_0099"
+    ],
+    "suggested_fix": "Suppress gclid when ad_storage consent is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Item count 6 is sent as a string instead of an integer.",
+    "event_ids": [
+     "evt_0037"
+    ],
+    "suggested_fix": "Cast item_count to an integer before sending.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "begin_checkout",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter app_version is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0041"
+    ],
+    "suggested_fix": "Remove the undocumented parameter or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_refunded",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Reason WRONG_ITEM is uppercase and not in allowed values.",
+    "event_ids": [
+     "evt_0116",
+     "evt_0220"
+    ],
+    "suggested_fix": "Use lowercase allowed values for refund reasons.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Price 24.95 is sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0117"
+    ],
+    "suggested_fix": "Cast price to a number type.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "remove_from_cart",
+    "param_name": "item_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Item ID NaN is an invalid placeholder.",
+    "event_ids": [
+     "evt_0189"
+    ],
+    "suggested_fix": "Ensure valid product SKUs are passed instead of NaN.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Refund value 64.95 is sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0179"
+    ],
+    "suggested_fix": "Cast refund value to a number.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_path",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Page path null is a literal string placeholder.",
+    "event_ids": [
+     "evt_0195",
+     "evt_0224"
+    ],
+    "suggested_fix": "Pass the actual document location path.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "video_start",
+    "param_name": null,
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Event video_start was collected but is not in the plan.",
+    "event_ids": [
+     "evt_0208"
+    ],
+    "suggested_fix": "Add video_start to the tracking plan or remove it from code.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter channel in click_2 is unclear about what is being shared.",
+    "event_ids": [],
+    "suggested_fix": "Rename parameter to share_method or clarify in description.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "file_download",
+    "param_name": "num",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter num is too vague.",
+    "event_ids": [],
+    "suggested_fix": "Rename parameter to download_count or similar.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "view_item_list",
+    "param_name": "info",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter info is too vague for list categorization.",
+    "event_ids": [],
+    "suggested_fix": "Rename parameter to list_name or item_category.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name click_2 is ambiguous and doesn't specify the user action.",
+    "event_ids": [],
+    "suggested_fix": "Rename event to share or social_click.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "refund",
+    "param_name": null,
+    "related_event": "order_refunded",
+    "severity": "medium",
+    "evidence": "Events refund and order_refunded capture the same user action.",
+    "event_ids": [],
+    "suggested_fix": "Deprecate one of the duplicate refund events.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

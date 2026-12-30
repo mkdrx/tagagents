@@ -1,0 +1,198 @@
+{
+ "system": "single_llm",
+ "dataset": "hard_401",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 3.430535299999974,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 19404,
+   "output_tokens": 1321,
+   "seconds": 3.420553999999811,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 270,
+  "findings": [
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name \"chat_opened\" is not present in the tracking plan.",
+    "event_ids": [
+     "evt_0063"
+    ],
+    "suggested_fix": "Add the \"chat_opened\" event to the tracking plan or remove it from implementation.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_delivered",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Currency value \"gbp\" does not match allowed values due to casing.",
+    "event_ids": [
+     "evt_0014"
+    ],
+    "suggested_fix": "Ensure ISO currency codes are capitalized as specified in allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter \"item_count\" is sent as a string instead of an integer.",
+    "event_ids": [
+     "evt_0154",
+     "evt_0223"
+    ],
+    "suggested_fix": "Send \"item_count\" as a numeric integer type.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "cart_quantity_update",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter \"price\" is sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0034"
+    ],
+    "suggested_fix": "Send \"price\" as a numeric value.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter \"price\" is sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0264"
+    ],
+    "suggested_fix": "Send \"price\" as a numeric value.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_payment_info",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter \"currency\" is missing from add_payment_info events.",
+    "event_ids": [
+     "evt_0002",
+     "evt_0028",
+     "evt_0197"
+    ],
+    "suggested_fix": "Include the \"currency\" parameter in all add_payment_info events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "sign_in",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Method value \"EMAIL\" violates allowed values casing.",
+    "event_ids": [
+     "evt_0091"
+    ],
+    "suggested_fix": "Send sign-in methods in lowercase matching the allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "generate_lead",
+    "param_name": "form_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Placeholder text \"{{Form Name}}\" was sent as the form name.",
+    "event_ids": [
+     "evt_0025"
+    ],
+    "suggested_fix": "Replace the placeholder with the actual dynamic form name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "remove_from_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Quantity of 600 or 850 exceeds normal business limits.",
+    "event_ids": [
+     "evt_0049",
+     "evt_0207"
+    ],
+    "suggested_fix": "Check the cart modification logic for quantity calculation bugs.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "cart_quantity_update",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter \"user_type\" is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0163",
+     "evt_0172"
+    ],
+    "suggested_fix": "Remove the undocumented \"user_type\" parameter or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Parameter \"gclid\" was sent when ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0005"
+    ],
+    "suggested_fix": "Withhold gclid when ad_storage consent is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "sign_up",
+    "param_name": null,
+    "related_event": "account_created",
+    "severity": "medium",
+    "evidence": "Events \"sign_up\" and \"account_created\" capture the same user registration action.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate account registration into a single event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

@@ -1,0 +1,193 @@
+{
+ "system": "code_only",
+ "dataset": "hard_401",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 0.0017900999998801126,
+ "seconds_throttled": 0.0,
+ "calls": [],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 270,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "account_created",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 2 of 10 `account_created` events.",
+    "event_ids": [
+     "evt_0050",
+     "evt_0168"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "sign_in",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`method` is \"EMAIL\", which is not in the allowed list in 1 of 10 `sign_in` events.",
+    "event_ids": [
+     "evt_0091"
+    ],
+    "suggested_fix": "Send one of: email, google, apple.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_payment_info",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 2 of 13 `add_payment_info` events.",
+    "event_ids": [
+     "evt_0028",
+     "evt_0197"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `add_payment_info` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`price` should be number but \"89.95\" was sent in 1 of 12 `add_to_cart` events.",
+    "event_ids": [
+     "evt_0264"
+    ],
+    "suggested_fix": "Convert `price` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "cart_quantity_update",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`price` should be number but \"19.49\" was sent in 1 of 11 `cart_quantity_update` events.",
+    "event_ids": [
+     "evt_0034"
+    ],
+    "suggested_fix": "Convert `price` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "cart_quantity_update",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`user_type` was sent (for example \"guest\") but is not in the plan in 2 of 11 `cart_quantity_update` events.",
+    "event_ids": [
+     "evt_0163",
+     "evt_0172"
+    ],
+    "suggested_fix": "Add `user_type` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "cart_quantity_update",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `quantity` is missing in 2 of 11 `cart_quantity_update` events.",
+    "event_ids": [
+     "evt_0165",
+     "evt_0219"
+    ],
+    "suggested_fix": "Send `quantity` (integer) with every `cart_quantity_update` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_delivered",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"gbp\", which is not in the allowed list in 1 of 14 `order_delivered` events.",
+    "event_ids": [
+     "evt_0014"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "refund_request",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`refund_request` was sent without analytics_storage in 2 of 14 `refund_request` events.",
+    "event_ids": [
+     "evt_0035",
+     "evt_0222"
+    ],
+    "suggested_fix": "Block `refund_request` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`item_count` should be integer but \"6\" was sent in 2 of 13 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0154",
+     "evt_0223"
+    ],
+    "suggested_fix": "Convert `item_count` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "shipping_tier",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `shipping_tier` is missing in 1 of 10 `purchase` events.",
+    "event_ids": [
+     "evt_0033"
+    ],
+    "suggested_fix": "Send `shipping_tier` (string) with every `purchase` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`chat_opened` was collected but is not in the plan in 1 of 1 `chat_opened` events.",
+    "event_ids": [
+     "evt_0063"
+    ],
+    "suggested_fix": "Add `chat_opened` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

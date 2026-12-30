@@ -1,0 +1,315 @@
+{
+ "system": "single_llm",
+ "dataset": "test_101",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 11.130689900000107,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 15896,
+   "output_tokens": 1583,
+   "seconds": 7.45972810000012
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 229,
+  "findings": [
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "promo_banner_click",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event promo_banner_click is not defined in the tracking plan.",
+    "event_ids": [],
+    "suggested_fix": "Remove the undocumented event or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "remove_from_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter quantity in event remove_from_cart has type string instead of integer.",
+    "event_ids": [
+     "evt_0031"
+    ],
+    "suggested_fix": "Send quantity as an integer instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_count in event begin_checkout has type string instead of integer.",
+    "event_ids": [
+     "evt_0066"
+    ],
+    "suggested_fix": "Send item_count as an integer instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter price in event add_to_cart has type string instead of number.",
+    "event_ids": [
+     "evt_0142"
+    ],
+    "suggested_fix": "Send price as a number instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "sign_up",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter method in event sign_up uses uppercase EMAIL instead of lowercase allowed values.",
+    "event_ids": [
+     "evt_0021",
+     "evt_0169"
+    ],
+    "suggested_fix": "Ensure sign-up methods match the allowed lowercase values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "purchase",
+    "param_name": "shipping_tier",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter shipping_tier in event purchase uses uppercase EXPRESS instead of lowercase allowed values.",
+    "event_ids": [
+     "evt_0061"
+    ],
+    "suggested_fix": "Ensure shipping tier matches the allowed lowercase values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "generate_lead",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent in event generate_lead while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0055",
+     "evt_0068",
+     "evt_0092",
+     "evt_0151"
+    ],
+    "suggested_fix": "Restrict the gclid parameter so it only fires when ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent in event sign_up while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0114"
+    ],
+    "suggested_fix": "Restrict the gclid parameter so it only fires when ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent in event page_view while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0128"
+    ],
+    "suggested_fix": "Restrict the gclid parameter so it only fires when ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "purchase",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent in event purchase while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0063",
+     "evt_0095",
+     "evt_0123"
+    ],
+    "suggested_fix": "Restrict the gclid parameter so it only fires when ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter user_type in event page_view is not documented in the plan.",
+    "event_ids": [
+     "evt_0076",
+     "evt_0218"
+    ],
+    "suggested_fix": "Remove user_type or add it to the tracking plan definitions.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name click_2 is unclear regarding what specific interaction it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to clearly describe the user action, such as share_click.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "file_download",
+    "param_name": "num",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter num in event file_download has an unclear name.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to something descriptive like download_count.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "view_item_list",
+    "param_name": "info",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter info in event view_item_list is ambiguous.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to a more descriptive name such as list_name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "add_to_cart",
+    "param_name": null,
+    "related_event": "cart_add",
+    "severity": "medium",
+    "evidence": "Events add_to_cart and cart_add record the exact same user action under different names.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate add_to_cart and cart_add into a single standard event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "search",
+    "param_name": null,
+    "related_event": "site_search",
+    "severity": "medium",
+    "evidence": "Events search and site_search record the same search action under different names.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate search and site_search into a single event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter price has an impossible negative value of -1.0.",
+    "event_ids": [
+     "evt_0002",
+     "evt_0145"
+    ],
+    "suggested_fix": "Ensure item prices are non-negative.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value has an unrealistically high order total of 99999999.99.",
+    "event_ids": [
+     "evt_0018"
+    ],
+    "suggested_fix": "Validate order value calculations to prevent placeholder or overflow values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "refund",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter transaction_id contains placeholder text undefined.",
+    "event_ids": [
+     "evt_0047"
+    ],
+    "suggested_fix": "Populate transaction_id with a valid order identifier.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "item_id",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_id uses a test or placeholder SKU value SKU-61935.",
+    "event_ids": [
+     "evt_0168"
+    ],
+    "suggested_fix": "Ensure only valid product SKUs are collected.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "search",
+    "param_name": "search_term",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter search_term contains an error query string error 404 t-shirt.",
+    "event_ids": [
+     "evt_0122"
+    ],
+    "suggested_fix": "Sanitize search terms before tracking.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

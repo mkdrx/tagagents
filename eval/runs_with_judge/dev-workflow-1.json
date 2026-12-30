@@ -1,0 +1,349 @@
+{
+ "system": "workflow",
+ "dataset": "dev",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 15.51601340000002,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2891,
+   "output_tokens": 5,
+   "seconds": 2.2976102000000083
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1330,
+   "output_tokens": 244,
+   "seconds": 2.481432199999972
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2274,
+   "output_tokens": 142,
+   "seconds": 2.7855564999999842
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 812,
+   "output_tokens": 236,
+   "seconds": 4.028061500000149
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 652,
+   "output_tokens": 129,
+   "seconds": 4.156735000000026
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2514,
+   "output_tokens": 140,
+   "seconds": 5.181189799999856
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2044,
+   "output_tokens": 155,
+   "seconds": 9.492754300000115
+  },
+  {
+   "purpose": "JudgeOutput",
+   "input_tokens": 1571,
+   "output_tokens": 376,
+   "seconds": 1.6429262000001472
+  },
+  {
+   "purpose": "ImpactOutput",
+   "input_tokens": 1354,
+   "output_tokens": 766,
+   "seconds": 4.3248464000000695
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 231,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "login",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`login` was sent without analytics_storage in 2 of 10 `login` events.",
+    "event_ids": [
+     "evt_0073",
+     "evt_0143"
+    ],
+    "suggested_fix": "Block `login` until analytics_storage is granted.",
+    "business_impact": "User retention and login funnel analyses will be skewed by unconsented user omissions.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "purchase",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 2 of 13 `purchase` events.",
+    "event_ids": [
+     "evt_0177",
+     "evt_0226"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": "Google Ads ROI and conversion attribution reports become underreported due to missing gclid tracking.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`item_count` should be integer but \"1\" was sent in 1 of 14 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0010"
+    ],
+    "suggested_fix": "Convert `item_count` to integer before sending it.",
+    "business_impact": "Checkout funnel drop-off analysis reports will fail to properly sum item counts.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "begin_checkout",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event evt_0189 has a negative cart value of -49.95.",
+    "event_ids": [
+     "evt_0189"
+    ],
+    "suggested_fix": "Ensure that the checkout value parameter always calculates as a positive monetary amount.",
+    "business_impact": "Revenue and average order value metrics in financial dashboards will be corrupted by negative values.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "event_12",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name event_12 is completely opaque and fails to describe user or system action.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to a descriptive standard like file_download.",
+    "business_impact": "General product usage reporting becomes unmaintainable because analysts cannot identify what user action occurred.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "login",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `method` is missing in 2 of 10 `login` events.",
+    "event_ids": [
+     "evt_0011",
+     "evt_0175"
+    ],
+    "suggested_fix": "Send `method` (string) with every `login` event.",
+    "business_impact": "Authentication method breakdown in user engagement dashboards will show inaccurate provider shares.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "is_first_order",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `is_first_order` is missing in 1 of 13 `purchase` events.",
+    "event_ids": [
+     "evt_0214"
+    ],
+    "suggested_fix": "Send `is_first_order` (boolean) with every `purchase` event.",
+    "business_impact": "Customer lifetime value and new-versus-returning acquisition reports will misclassify customer cohorts.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "remove_from_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"2\" was sent in 2 of 11 `remove_from_cart` events.",
+    "event_ids": [
+     "evt_0049",
+     "evt_0172"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": "E-commerce product performance and removal rate metrics will fail to aggregate correctly in numeric reports.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "search",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`results_count` should be integer but \"58\" was sent in 1 of 13 `search` events.",
+    "event_ids": [
+     "evt_0107"
+    ],
+    "suggested_fix": "Convert `results_count` to integer before sending it.",
+    "business_impact": "Internal site search effectiveness reports will fail to calculate average search results correctly.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "search",
+    "param_name": "search_term",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The search_term parameter contains the placeholder string '[object Object]'.",
+    "event_ids": [
+     "evt_0122"
+    ],
+    "suggested_fix": "Fix the event tracking implementation to pass the actual string value typed by the user instead of a serialized object.",
+    "business_impact": "Internal search keyword analysis reports will be polluted by technical object serialization bugs.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `marketing_opt_in` is missing in 1 of 12 `sign_up` events.",
+    "event_ids": [
+     "evt_0186"
+    ],
+    "suggested_fix": "Send `marketing_opt_in` (boolean) with every `sign_up` event.",
+    "business_impact": "Email marketing consent and subscriber growth campaigns will suffer from incomplete opt-in data.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "add_to_cart",
+    "param_name": "val2",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name val2 does not clearly indicate what it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to something descriptive like secondary_value or remove it if redundant.",
+    "business_impact": "Cart analytics reports become difficult to interpret, leading to misinformed merchandising decisions.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`chat_opened` was collected but is not in the plan in 1 of 1 `chat_opened` events.",
+    "event_ids": [
+     "evt_0114"
+    ],
+    "suggested_fix": "Add `chat_opened` to the plan or remove the tag.",
+    "business_impact": "Customer support engagement metrics will be missing entirely from standard product usage dashboards.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "generate_lead",
+    "param_name": "data1",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter 'data1' has a generic name that does not describe what it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to something descriptive like 'form_type' or 'lead_source'.",
+    "business_impact": "Lead generation conversion reports become ambiguous, hindering marketing ROI evaluation.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "newsletter_signup",
+    "param_name": null,
+    "related_event": "newsletter_subscribe",
+    "severity": "medium",
+    "evidence": "Events newsletter_signup and newsletter_subscribe both record the user subscribing to the newsletter.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate newsletter_signup and newsletter_subscribe into a single event name.",
+    "business_impact": "Newsletter conversion metrics will be split across two events, inflating total subscription counts.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_title",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The page_title value 'undefined' is a literal string placeholder indicating a rendering bug.",
+    "event_ids": [
+     "evt_0141",
+     "evt_0156"
+    ],
+    "suggested_fix": "Fix the front-end code to pass the actual document title instead of the string 'undefined'.",
+    "business_impact": "Site content and SEO performance reports will be cluttered with meaningless placeholder titles.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "product_view",
+    "param_name": null,
+    "related_event": "view_item",
+    "severity": "medium",
+    "evidence": "Events product_view and view_item both record the opening of a product page.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate product_view and view_item into the standard view_item event.",
+    "business_impact": "Product detail page view metrics will be fragmented across duplicate events, distorting engagement rates.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "share",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`channel` is \"COPY_LINK\", which is not in the allowed list in 1 of 10 `share` events.",
+    "event_ids": [
+     "evt_0077"
+    ],
+    "suggested_fix": "Send one of: whatsapp, email, copy_link.",
+    "business_impact": "Content sharing performance dashboards will split channel metrics due to naming format discrepancies.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "sign_up",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`method` is \"GOOGLE\", which is not in the allowed list in 1 of 12 `sign_up` events.",
+    "event_ids": [
+     "evt_0109"
+    ],
+    "suggested_fix": "Send one of: email, google, apple.",
+    "business_impact": "Sign-up acquisition channel reports will fragment due to inconsistent capitalization values.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "login",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`app_version` was sent (for example \"3.2.1\") but is not in the plan in 2 of 10 `login` events.",
+    "event_ids": [
+     "evt_0074",
+     "evt_0078"
+    ],
+    "suggested_fix": "Add `app_version` to the plan or stop sending it.",
+    "business_impact": "App version adoption tracking in analytics reports will fail to capture specific releases.",
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

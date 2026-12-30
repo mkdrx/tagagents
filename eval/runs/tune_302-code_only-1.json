@@ -1,0 +1,196 @@
+{
+ "system": "code_only",
+ "dataset": "tune_302",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 0.0014557000000650078,
+ "seconds_throttled": 0.0,
+ "calls": [],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 268,
+  "findings": [
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "purchase",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`app_version` was sent (for example \"3.2.1\") but is not in the plan in 2 of 11 `purchase` events.",
+    "event_ids": [
+     "evt_0116",
+     "evt_0225"
+    ],
+    "suggested_fix": "Add `app_version` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "view_item_list",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`view_item_list` was sent without analytics_storage in 2 of 11 `view_item_list` events.",
+    "event_ids": [
+     "evt_0061",
+     "evt_0145"
+    ],
+    "suggested_fix": "Block `view_item_list` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 2 of 14 `page_view` events.",
+    "event_ids": [
+     "evt_0088",
+     "evt_0200"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"3\" was sent in 1 of 12 `add_to_cart` events.",
+    "event_ids": [
+     "evt_0123"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_to_cart",
+    "param_name": "item_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `item_id` is missing in 1 of 12 `add_to_cart` events.",
+    "event_ids": [
+     "evt_0254"
+    ],
+    "suggested_fix": "Send `item_id` (string) with every `add_to_cart` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "refund_rejected",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 2 of 14 `refund_rejected` events.",
+    "event_ids": [
+     "evt_0005",
+     "evt_0009"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `refund_rejected` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"eur\", which is not in the allowed list in 2 of 12 `view_item` events.",
+    "event_ids": [
+     "evt_0167",
+     "evt_0253"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "email_verified",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`marketing_opt_in` should be boolean but \"false\" was sent in 2 of 11 `email_verified` events.",
+    "event_ids": [
+     "evt_0068",
+     "evt_0153"
+    ],
+    "suggested_fix": "Convert `marketing_opt_in` to boolean before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "email_verified",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`method` is \"GOOGLE\", which is not in the allowed list in 2 of 11 `email_verified` events.",
+    "event_ids": [
+     "evt_0121",
+     "evt_0223"
+    ],
+    "suggested_fix": "Send one of: email, google, apple.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "signin_complete",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `method` is missing in 2 of 14 `signin_complete` events.",
+    "event_ids": [
+     "evt_0063",
+     "evt_0069"
+    ],
+    "suggested_fix": "Send `method` (string) with every `signin_complete` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "run_search",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`results_count` should be integer but \"30\" was sent in 2 of 10 `run_search` events.",
+    "event_ids": [
+     "evt_0093",
+     "evt_0243"
+    ],
+    "suggested_fix": "Convert `results_count` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`chat_opened` was collected but is not in the plan in 1 of 1 `chat_opened` events.",
+    "event_ids": [
+     "evt_0076"
+    ],
+    "suggested_fix": "Add `chat_opened` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

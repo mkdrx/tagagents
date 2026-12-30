@@ -1,0 +1,669 @@
+{
+  "name": "Outdoor shop",
+  "events": [
+    {
+      "name": "consent_update",
+      "description": "The user saves the cookie banner. Sent regardless of the choice made.",
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string",
+          "description": "Where consent was changed.",
+          "required": true,
+          "allowed_values": [
+            "banner",
+            "settings_page"
+          ],
+          "required_consent": []
+        }
+      ],
+      "required_consent": []
+    },
+    {
+      "name": "purchase",
+      "description": "An order is confirmed and paid.",
+      "parameters": [
+        {
+          "name": "transaction_id",
+          "type": "string",
+          "description": "Unique order ID.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Order total after discounts.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "required": true,
+          "allowed_values": [
+            "EUR",
+            "USD",
+            "GBP"
+          ],
+          "required_consent": []
+        },
+        {
+          "name": "shipping_tier",
+          "type": "string",
+          "description": "Shipping option.",
+          "required": true,
+          "allowed_values": [
+            "standard",
+            "express",
+            "pickup"
+          ],
+          "required_consent": []
+        },
+        {
+          "name": "is_first_order",
+          "type": "boolean",
+          "description": "Whether this is the customer's first order.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "coupon",
+          "type": "string",
+          "description": "Coupon code, if one was applied. Some coupons cover the full order value.",
+          "required": false,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "gclid",
+          "type": "string",
+          "description": "Google Ads click ID. Only sent when ad_storage is granted.",
+          "required": false,
+          "allowed_values": null,
+          "required_consent": [
+            "ad_storage"
+          ]
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "add_to_cart",
+      "description": "The user adds a product to the cart.",
+      "parameters": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "description": "Product SKU.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "item_name",
+          "type": "string",
+          "description": "Product name shown to the user.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "val2",
+          "type": "integer",
+          "description": "Second value.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "description": "Unit price.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "required": true,
+          "allowed_values": [
+            "EUR",
+            "USD",
+            "GBP"
+          ],
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "login",
+      "description": "An existing user signs in.",
+      "parameters": [
+        {
+          "name": "method",
+          "type": "string",
+          "description": "Login method.",
+          "required": true,
+          "allowed_values": [
+            "email",
+            "google",
+            "apple"
+          ],
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "event_12",
+      "description": "Fires on the button.",
+      "parameters": [
+        {
+          "name": "file_name",
+          "type": "string",
+          "description": "File name.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "file_size_kb",
+          "type": "integer",
+          "description": "File size in kilobytes.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "view_item",
+      "description": "A product detail page is shown.",
+      "parameters": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "description": "Product SKU.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "item_name",
+          "type": "string",
+          "description": "Product name shown to the user.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "description": "Unit price.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "required": true,
+          "allowed_values": [
+            "EUR",
+            "USD",
+            "GBP"
+          ],
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "remove_from_cart",
+      "description": "The user removes a product from the cart.",
+      "parameters": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "description": "Product SKU.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "description": "Units removed.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "begin_checkout",
+      "description": "The user starts the checkout.",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Cart total.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "required": true,
+          "allowed_values": [
+            "EUR",
+            "USD",
+            "GBP"
+          ],
+          "required_consent": []
+        },
+        {
+          "name": "item_count",
+          "type": "integer",
+          "description": "Units in the cart.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "coupon",
+          "type": "string",
+          "description": "Coupon code, if one was applied. Some coupons cover the full order value.",
+          "required": false,
+          "allowed_values": null,
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "sign_up",
+      "description": "A new account is created.",
+      "parameters": [
+        {
+          "name": "method",
+          "type": "string",
+          "description": "Sign-up method.",
+          "required": true,
+          "allowed_values": [
+            "email",
+            "google",
+            "apple"
+          ],
+          "required_consent": []
+        },
+        {
+          "name": "marketing_opt_in",
+          "type": "boolean",
+          "description": "Whether the user accepted marketing emails.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "gclid",
+          "type": "string",
+          "description": "Google Ads click ID. Only sent when ad_storage is granted.",
+          "required": false,
+          "allowed_values": null,
+          "required_consent": [
+            "ad_storage"
+          ]
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "newsletter_signup",
+      "description": "The user subscribes to the newsletter.",
+      "parameters": [
+        {
+          "name": "placement",
+          "type": "string",
+          "description": "Where the form was shown.",
+          "required": true,
+          "allowed_values": [
+            "footer",
+            "popup",
+            "checkout"
+          ],
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "newsletter_subscribe",
+      "description": "User joins the newsletter list.",
+      "parameters": [
+        {
+          "name": "placement",
+          "type": "string",
+          "description": "Where the form was shown.",
+          "required": true,
+          "allowed_values": [
+            "footer",
+            "popup",
+            "checkout"
+          ],
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "generate_lead",
+      "description": "The user sends the contact form.",
+      "parameters": [
+        {
+          "name": "data1",
+          "type": "string",
+          "description": "Value from the form.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "gclid",
+          "type": "string",
+          "description": "Google Ads click ID. Only sent when ad_storage is granted.",
+          "required": false,
+          "allowed_values": null,
+          "required_consent": [
+            "ad_storage"
+          ]
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "page_view",
+      "description": "A page finishes loading.",
+      "parameters": [
+        {
+          "name": "page_path",
+          "type": "string",
+          "description": "URL path without query string.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "page_title",
+          "type": "string",
+          "description": "Document title.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "gclid",
+          "type": "string",
+          "description": "Google Ads click ID. Only sent when ad_storage is granted.",
+          "required": false,
+          "allowed_values": null,
+          "required_consent": [
+            "ad_storage"
+          ]
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "share",
+      "description": "The user shares a product link.",
+      "parameters": [
+        {
+          "name": "channel",
+          "type": "string",
+          "description": "Where it was shared.",
+          "required": true,
+          "allowed_values": [
+            "whatsapp",
+            "email",
+            "copy_link"
+          ],
+          "required_consent": []
+        },
+        {
+          "name": "item_id",
+          "type": "string",
+          "description": "Product SKU.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "add_payment_info",
+      "description": "The user submits payment details.",
+      "parameters": [
+        {
+          "name": "payment_type",
+          "type": "string",
+          "description": "Payment method.",
+          "required": true,
+          "allowed_values": [
+            "credit_card",
+            "paypal",
+            "bank_transfer"
+          ],
+          "required_consent": []
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Cart total.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "required": true,
+          "allowed_values": [
+            "EUR",
+            "USD",
+            "GBP"
+          ],
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "product_view",
+      "description": "The product page is opened.",
+      "parameters": [
+        {
+          "name": "item_id",
+          "type": "string",
+          "description": "Product SKU.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "item_name",
+          "type": "string",
+          "description": "Product name shown to the user.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "description": "Unit price.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "required": true,
+          "allowed_values": [
+            "EUR",
+            "USD",
+            "GBP"
+          ],
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "refund",
+      "description": "An order is refunded.",
+      "parameters": [
+        {
+          "name": "transaction_id",
+          "type": "string",
+          "description": "ID of the refunded order.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Refunded amount.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "ISO 4217 currency code.",
+          "required": true,
+          "allowed_values": [
+            "EUR",
+            "USD",
+            "GBP"
+          ],
+          "required_consent": []
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "description": "Refund reason.",
+          "required": true,
+          "allowed_values": [
+            "damaged",
+            "wrong_item",
+            "changed_mind"
+          ],
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "view_item_list",
+      "description": "A category or search results grid is shown.",
+      "parameters": [
+        {
+          "name": "list_name",
+          "type": "string",
+          "description": "Name of the product list.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "item_count",
+          "type": "integer",
+          "description": "Number of products shown.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    },
+    {
+      "name": "search",
+      "description": "The user submits a site search.",
+      "parameters": [
+        {
+          "name": "search_term",
+          "type": "string",
+          "description": "Text the user typed.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        },
+        {
+          "name": "results_count",
+          "type": "integer",
+          "description": "Number of results.",
+          "required": true,
+          "allowed_values": null,
+          "required_consent": []
+        }
+      ],
+      "required_consent": [
+        "analytics_storage"
+      ]
+    }
+  ]
+}

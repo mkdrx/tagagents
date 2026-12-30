@@ -1,0 +1,307 @@
+{
+ "system": "single_llm",
+ "dataset": "hard_402",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 5.837714799999958,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 19487,
+   "output_tokens": 2445,
+   "seconds": 5.835062499999822,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 271,
+  "findings": [
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "promo_banner_click",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event promo_banner_click is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0024",
+     "evt_0095"
+    ],
+    "suggested_fix": "Remove the undocumented event or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "generate_lead",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter user_type is not defined for generate_lead in the tracking plan.",
+    "event_ids": [
+     "evt_0102",
+     "evt_0140"
+    ],
+    "suggested_fix": "Remove the user_type parameter or add it to the tracking plan definition.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_delivered",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value has type string instead of number in event evt_0031.",
+    "event_ids": [
+     "evt_0031"
+    ],
+    "suggested_fix": "Send the value parameter as a numeric type instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter marketing_opt_in has type string instead of boolean.",
+    "event_ids": [
+     "evt_0157",
+     "evt_0240"
+    ],
+    "suggested_fix": "Send marketing_opt_in as a boolean value without quotes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund_request",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value has type string instead of number in event evt_0173.",
+    "event_ids": [
+     "evt_0173"
+    ],
+    "suggested_fix": "Send the value parameter as a number.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_delivered",
+    "param_name": "shipping_tier",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Value EXPRESS is not allowed for shipping_tier.",
+    "event_ids": [
+     "evt_0035"
+    ],
+    "suggested_fix": "Use lowercase allowed values such as express.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Value gbp is not capitalized correctly for currency.",
+    "event_ids": [
+     "evt_0018"
+    ],
+    "suggested_fix": "Send currency in uppercase matching allowed values like GBP.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "interaction_3",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Event interaction_3 was collected while analytics_storage consent was denied.",
+    "event_ids": [
+     "evt_0013"
+    ],
+    "suggested_fix": "Ensure analytics_storage consent is verified before firing interaction_3.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent for page_view while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0135",
+     "evt_0142",
+     "evt_0220"
+    ],
+    "suggested_fix": "Omit gclid when ad_storage consent is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "account_created",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent for account_created while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0007",
+     "evt_0170",
+     "evt_0171"
+    ],
+    "suggested_fix": "Omit gclid when ad_storage consent is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "generate_lead",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent for generate_lead while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0015",
+     "evt_0064",
+     "evt_0137"
+    ],
+    "suggested_fix": "Do not send gclid when ad_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "order_delivered",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent for order_delivered while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0031"
+    ],
+    "suggested_fix": "Omit gclid when ad_storage is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "purchase",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent for purchase while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0194",
+     "evt_0218"
+    ],
+    "suggested_fix": "Omit gclid when ad_storage consent is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Quantity 850000 exceeds reasonable limits for add_to_cart.",
+    "event_ids": [
+     "evt_0233"
+    ],
+    "suggested_fix": "Validate cart quantities to prevent abnormally large numbers.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "refund",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Transaction ID POS-##### contains placeholder characters.",
+    "event_ids": [
+     "evt_0063"
+    ],
+    "suggested_fix": "Pass a valid transaction ID instead of placeholder text.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "sign_in",
+    "param_name": null,
+    "related_event": "login",
+    "severity": "low",
+    "evidence": "Both sign_in and login events track user authentication.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate authentication tracking into a single standard event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "sign_up",
+    "param_name": null,
+    "related_event": "account_created",
+    "severity": "low",
+    "evidence": "Both sign_up and account_created events record user registration.",
+    "event_ids": [],
+    "suggested_fix": "Merge sign_up and account_created into one consistent event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "refund",
+    "param_name": null,
+    "related_event": "refund_request",
+    "severity": "low",
+    "evidence": "Both refund and refund_request track return workflows.",
+    "event_ids": [],
+    "suggested_fix": "Use a single event to track the refund lifecycle.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "consent_update",
+    "param_name": "var_c",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter name var_c is ambiguous about what it represents.",
+    "event_ids": [],
+    "suggested_fix": "Rename var_c to something descriptive like banner_location or source.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "newsletter_signup",
+    "param_name": "attr_2",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter name attr_2 is obscure and uninformative.",
+    "event_ids": [],
+    "suggested_fix": "Rename attr_2 to source or location.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

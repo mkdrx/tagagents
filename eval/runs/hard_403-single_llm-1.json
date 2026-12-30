@@ -1,0 +1,247 @@
+{
+ "system": "single_llm",
+ "dataset": "hard_403",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 7.390270699999974,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 19827,
+   "output_tokens": 1832,
+   "seconds": 4.0147689000000355,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 283,
+  "findings": [
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "wishlist_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event wishlist_add is collected but not present in the tracking plan.",
+    "event_ids": [
+     "evt_0066"
+    ],
+    "suggested_fix": "Remove the event from collection or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter price was sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0003"
+    ],
+    "suggested_fix": "Send price as a numeric type instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "remove_from_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter quantity was sent as a string instead of an integer.",
+    "event_ids": [
+     "evt_0028"
+    ],
+    "suggested_fix": "Send quantity as an integer instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "is_first_order",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter is_first_order was sent as a string instead of a boolean.",
+    "event_ids": [
+     "evt_0128",
+     "evt_0246"
+    ],
+    "suggested_fix": "Send is_first_order as a boolean value.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "add_payment_info",
+    "param_name": "payment_type",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter payment_type contained the invalid value BANK_TRANSFER.",
+    "event_ids": [
+     "evt_0123",
+     "evt_0160"
+    ],
+    "suggested_fix": "Ensure payment_type matches the lowercase allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "refund",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter reason contained the invalid value DAMAGED.",
+    "event_ids": [
+     "evt_0055",
+     "evt_0194"
+    ],
+    "suggested_fix": "Send reason using exact lowercase allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "checkout_success",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "Event checkout_success was collected while analytics_storage was denied.",
+    "event_ids": [
+     "evt_0151",
+     "evt_0264"
+    ],
+    "suggested_fix": "Respect the analytics_storage consent flag before firing checkout_success.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "generate_lead",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter app_version is not defined in the tracking plan for generate_lead.",
+    "event_ids": [
+     "evt_0039"
+    ],
+    "suggested_fix": "Remove the undocumented parameter or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "interaction_3",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name interaction_3 does not clearly indicate what user action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to a descriptive name like share_content.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "newsletter_signup",
+    "param_name": "attr_2",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter attr_2 does not clearly describe its purpose.",
+    "event_ids": [],
+    "suggested_fix": "Rename attr_2 to signup_location or similar descriptive name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "consent_update",
+    "param_name": "var_c",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter var_c is ambiguous and lacks clear meaning.",
+    "event_ids": [],
+    "suggested_fix": "Rename var_c to banner_location or source.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "purchase",
+    "param_name": null,
+    "related_event": "checkout_success",
+    "severity": "low",
+    "evidence": "Events purchase and checkout_success record the same final order completion action.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate purchase and checkout_success into a single event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_payment_info",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value was sent with an unrealistically high amount of 12450.0.",
+    "event_ids": [
+     "evt_0099"
+    ],
+    "suggested_fix": "Check cart total calculation to prevent exorbitant values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter quantity was sent with an unusually high amount of 850.",
+    "event_ids": [
+     "evt_0141"
+    ],
+    "suggested_fix": "Verify if quantities up to 1000 are expected or restrict limits.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "generate_lead",
+    "param_name": "form_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter form_name contains leftover placeholder text {{Form Name}}.",
+    "event_ids": [
+     "evt_0277"
+    ],
+    "suggested_fix": "Ensure tag management variables resolve properly before firing.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "refund",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter transaction_id contains placeholder text POS-#####.",
+    "event_ids": [
+     "evt_0237"
+    ],
+    "suggested_fix": "Pass the actual valid transaction ID instead of placeholders.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

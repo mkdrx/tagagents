@@ -1,0 +1,223 @@
+{
+ "system": "code_plus_llm",
+ "dataset": "final_203",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 70.56501220000018,
+ "seconds_throttled": 47.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 9086,
+   "output_tokens": 228,
+   "seconds": 9.56019329999981
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 224,
+  "findings": [
+   {
+    "issue_type": "invalid_value",
+    "event_name": "share",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`channel` is \"EMAIL\", which is not in the allowed list in 1 of 10 `share` events.",
+    "event_ids": [
+     "evt_0002"
+    ],
+    "suggested_fix": "Send one of: whatsapp, email, copy_link.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`action_b` was sent without analytics_storage in 1 of 14 `action_b` events.",
+    "event_ids": [
+     "evt_0025"
+    ],
+    "suggested_fix": "Block `action_b` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "action_b",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"1\" was sent in 2 of 14 `action_b` events.",
+    "event_ids": [
+     "evt_0064",
+     "evt_0174"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "registration_complete",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 11 `registration_complete` events.",
+    "event_ids": [
+     "evt_0010"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "registration_complete",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `method` is missing in 1 of 11 `registration_complete` events.",
+    "event_ids": [
+     "evt_0054"
+    ],
+    "suggested_fix": "Send `method` (string) with every `registration_complete` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_refunded",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`reason` is \"WRONG_ITEM\", which is not in the allowed list in 1 of 11 `order_refunded` events.",
+    "event_ids": [
+     "evt_0138"
+    ],
+    "suggested_fix": "Send one of: damaged, wrong_item, changed_mind.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`ab_variant` was sent (for example \"B\") but is not in the plan in 2 of 10 `page_view` events.",
+    "event_ids": [
+     "evt_0036",
+     "evt_0037"
+    ],
+    "suggested_fix": "Add `ab_variant` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"112.95\" was sent in 2 of 14 `refund` events.",
+    "event_ids": [
+     "evt_0118",
+     "evt_0171"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "begin_checkout",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 2 of 14 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0032",
+     "evt_0070"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `begin_checkout` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"1\" was sent in 2 of 11 `add_to_cart` events.",
+    "event_ids": [
+     "evt_0052",
+     "evt_0085"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_to_cart",
+    "param_name": "item_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `item_id` is missing in 2 of 11 `add_to_cart` events.",
+    "event_ids": [
+     "evt_0134",
+     "evt_0206"
+    ],
+    "suggested_fix": "Send `item_id` (string) with every `add_to_cart` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "video_start",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`video_start` was collected but is not in the plan in 1 of 1 `video_start` events.",
+    "event_ids": [
+     "evt_0104"
+    ],
+    "suggested_fix": "Add `video_start` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name action_b does not indicate what user action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something descriptive like remove_from_cart.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "refund",
+    "param_name": null,
+    "related_event": "order_refunded",
+    "severity": "medium",
+    "evidence": "Events refund and order_refunded record the same action under different names.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate to a single event name for all refund actions.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

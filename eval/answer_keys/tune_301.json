@@ -1,0 +1,344 @@
+{
+  "dataset": "tune_301",
+  "seed": 301,
+  "split": "tune",
+  "issues": [
+    {
+      "issue_type": "likely_duplicate",
+      "event_name": "sign_up",
+      "param_name": null,
+      "related_event": "new_account",
+      "event_ids": [],
+      "note": "new_account tracks the same action as sign_up.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "likely_duplicate",
+      "event_name": "login",
+      "param_name": null,
+      "related_event": "signin_complete",
+      "event_ids": [],
+      "note": "signin_complete tracks the same action as login.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "unclear_naming",
+      "event_name": "consent_update",
+      "param_name": "data_s",
+      "related_event": null,
+      "event_ids": [],
+      "note": "Was 'source'.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "unclear_naming",
+      "event_name": "newsletter_signup",
+      "param_name": "p1",
+      "related_event": null,
+      "event_ids": [],
+      "note": "Was 'placement'.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "unclear_naming",
+      "event_name": "event_7",
+      "param_name": null,
+      "related_event": null,
+      "event_ids": [],
+      "note": "Was 'share'.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "suspicious_value",
+      "event_name": "purchase",
+      "param_name": "value",
+      "related_event": null,
+      "event_ids": [
+        "evt_0137"
+      ],
+      "note": "Impossible value: 18450.0. Plan: Order total after discounts. At most 2,000, except business orders (coupon B2B).",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "suspicious_value",
+      "event_name": "begin_checkout",
+      "param_name": "item_count",
+      "related_event": null,
+      "event_ids": [
+        "evt_0075"
+      ],
+      "note": "Impossible value: 150. Plan: Units in the cart. At most 20, except team orders (coupon TEAMKIT).",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "suspicious_value",
+      "event_name": "refund",
+      "param_name": "value",
+      "related_event": null,
+      "event_ids": [
+        "evt_0028"
+      ],
+      "note": "Impossible value: -4.95. Plan: Refunded amount. Negative only when reason is changed_mind and the return fee is higher than the refund.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "suspicious_value",
+      "event_name": "generate_lead",
+      "param_name": "form_name",
+      "related_event": null,
+      "event_ids": [
+        "evt_0080"
+      ],
+      "note": "Impossible value: '[form name]'. Plan: Name of the form.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "suspicious_value",
+      "event_name": "add_to_cart",
+      "param_name": "price",
+      "related_event": null,
+      "event_ids": [
+        "evt_0076"
+      ],
+      "note": "Impossible value: 0. Plan: Unit price. Only free gifts, with an item_id starting with GIFT-, cost 0.",
+      "category": "judgment"
+    },
+    {
+      "issue_type": "consent_violation",
+      "event_name": "signin_complete",
+      "param_name": null,
+      "related_event": null,
+      "event_ids": [
+        "evt_0091",
+        "evt_0128"
+      ],
+      "note": "Sent with analytics_storage denied.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "consent_violation",
+      "event_name": "page_view",
+      "param_name": "gclid",
+      "related_event": null,
+      "event_ids": [
+        "evt_0025"
+      ],
+      "note": "gclid sent with ad_storage denied.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "missing_parameter",
+      "event_name": "search_clear",
+      "param_name": "results_count",
+      "related_event": null,
+      "event_ids": [
+        "evt_0014",
+        "evt_0253"
+      ],
+      "note": "Required parameter not sent.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "missing_parameter",
+      "event_name": "file_download",
+      "param_name": "file_size_kb",
+      "related_event": null,
+      "event_ids": [
+        "evt_0139",
+        "evt_0185"
+      ],
+      "note": "Required parameter not sent.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "missing_parameter",
+      "event_name": "purchase",
+      "param_name": "is_first_order",
+      "related_event": null,
+      "event_ids": [
+        "evt_0190",
+        "evt_0240"
+      ],
+      "note": "Required parameter not sent.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "wrong_type",
+      "event_name": "begin_checkout",
+      "param_name": "value",
+      "related_event": null,
+      "event_ids": [
+        "evt_0022",
+        "evt_0205"
+      ],
+      "note": "number sent as a string.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "wrong_type",
+      "event_name": "add_to_cart",
+      "param_name": "quantity",
+      "related_event": null,
+      "event_ids": [
+        "evt_0012",
+        "evt_0077"
+      ],
+      "note": "integer sent as a string.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "wrong_type",
+      "event_name": "new_account",
+      "param_name": "marketing_opt_in",
+      "related_event": null,
+      "event_ids": [
+        "evt_0006"
+      ],
+      "note": "boolean sent as a string.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "invalid_value",
+      "event_name": "refund",
+      "param_name": "currency",
+      "related_event": null,
+      "event_ids": [
+        "evt_0094",
+        "evt_0154"
+      ],
+      "note": "Wrong letter case, so the value is not in the allowed list.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "invalid_value",
+      "event_name": "purchase",
+      "param_name": "currency",
+      "related_event": null,
+      "event_ids": [
+        "evt_0090",
+        "evt_0244"
+      ],
+      "note": "Wrong letter case, so the value is not in the allowed list.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "undocumented_parameter",
+      "event_name": "remove_from_cart",
+      "param_name": "app_version",
+      "related_event": null,
+      "event_ids": [
+        "evt_0003",
+        "evt_0143"
+      ],
+      "note": "Parameter is not in the plan.",
+      "category": "exact"
+    },
+    {
+      "issue_type": "undocumented_event",
+      "event_name": "wishlist_add",
+      "param_name": null,
+      "related_event": null,
+      "event_ids": [
+        "evt_0058",
+        "evt_0145"
+      ],
+      "note": "Event is not in the plan.",
+      "category": "exact"
+    }
+  ],
+  "decoys": [
+    {
+      "event_name": "refund",
+      "param_name": null,
+      "related_event": "refund_rejected",
+      "event_ids": [],
+      "note": "Different actions: The shop turns down a refund. No money is returned."
+    },
+    {
+      "event_name": "file_download",
+      "param_name": null,
+      "related_event": "file_preview",
+      "event_ids": [],
+      "note": "Different actions: The user opens a file in the browser without downloading it."
+    },
+    {
+      "event_name": "search",
+      "param_name": null,
+      "related_event": "search_clear",
+      "event_ids": [],
+      "note": "Different actions: The user empties the search box."
+    },
+    {
+      "event_name": "refund",
+      "param_name": "transaction_id",
+      "event_ids": [
+        "evt_0160"
+      ],
+      "note": "Fine. Plan: ID of the refunded order: ORD- and five digits, or MANUAL- and the date for phone refunds."
+    },
+    {
+      "event_name": "page_view",
+      "param_name": "page_path",
+      "event_ids": [
+        "evt_0102"
+      ],
+      "note": "Fine. Plan: URL path without query string. Brand pages are /brands/ and the brand name."
+    },
+    {
+      "event_name": "view_item_list",
+      "param_name": "list_name",
+      "event_ids": [
+        "evt_0111"
+      ],
+      "note": "Fine. Plan: Name of the product list. The range for beginners is called Default."
+    },
+    {
+      "event_name": "add_to_cart",
+      "param_name": "item_name",
+      "event_ids": [
+        "evt_0215"
+      ],
+      "note": "Fine. Plan: Product name shown to the user."
+    },
+    {
+      "event_name": "view_item_list",
+      "param_name": "item_count",
+      "event_ids": [
+        "evt_0249"
+      ],
+      "note": "Fine. Plan: Number of products shown, at most 48. 999 means the user chose 'show all'."
+    },
+    {
+      "event_name": "view_item",
+      "param_name": "price",
+      "event_ids": [
+        "evt_0209"
+      ],
+      "note": "Fine. Plan: Unit price. Only products marked (Clearance) cost less than 5."
+    },
+    {
+      "event_name": "remove_from_cart",
+      "param_name": "quantity",
+      "event_ids": [
+        "evt_0197"
+      ],
+      "note": "Fine. Plan: Units removed, or -1 when the user empties the whole cart."
+    },
+    {
+      "event_name": "file_download",
+      "param_name": "file_name",
+      "event_ids": [
+        "evt_0109"
+      ],
+      "note": "Fine. Plan: File name."
+    },
+    {
+      "event_name": "search",
+      "param_name": "search_term",
+      "event_ids": [
+        "evt_0044"
+      ],
+      "note": "Fine. Plan: Text exactly as the user typed it, including random words."
+    }
+  ]
+}

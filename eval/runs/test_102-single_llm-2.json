@@ -1,0 +1,287 @@
+{
+ "system": "single_llm",
+ "dataset": "test_102",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 4.841322199999922,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 16152,
+   "output_tokens": 2277,
+   "seconds": 4.840260899999976
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 234,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event sent gclid parameter when ad_storage was denied.",
+    "event_ids": [
+     "evt_0008",
+     "evt_0092"
+    ],
+    "suggested_fix": "Ensure gclid is omitted from sign_up events when ad_storage consent is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event included gclid despite required_consent ad_storage rule.",
+    "event_ids": [
+     "evt_0001",
+     "evt_0097",
+     "evt_0170",
+     "evt_0186"
+    ],
+    "suggested_fix": "Verify that gclid is only collected when ad_storage consent is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "generate_lead",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Generated lead sent gclid parameter while ad_storage was denied.",
+    "event_ids": [
+     "evt_0144",
+     "evt_0160"
+    ],
+    "suggested_fix": "Remove the gclid parameter from generate_lead when ad_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "is_first_order",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter is_first_order received a string instead of a boolean.",
+    "event_ids": [
+     "evt_0002"
+    ],
+    "suggested_fix": "Send is_first_order as a boolean value rather than a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "view_item_list",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_count was passed as a string.",
+    "event_ids": [
+     "evt_0217"
+    ],
+    "suggested_fix": "Pass item_count as an integer instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "refund",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Reason parameter value DAMAGED is uppercase and violates allowed values.",
+    "event_ids": [
+     "evt_0036"
+    ],
+    "suggested_fix": "Ensure the reason parameter matches the lowercase allowed values in the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "add_payment_info",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Currency parameter value usd is lowercase.",
+    "event_ids": [
+     "evt_0078"
+    ],
+    "suggested_fix": "Use uppercase ISO currency codes matching the allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter ab_variant is not defined in the page_view tracking plan.",
+    "event_ids": [
+     "evt_0118"
+    ],
+    "suggested_fix": "Remove ab_variant or add it to the tracking plan specification.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "promo_banner_click",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event promo_banner_click was collected but is not documented.",
+    "event_ids": [
+     "evt_0200"
+    ],
+    "suggested_fix": "Register promo_banner_click in the tracking plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name action_b does not clearly indicate what user action is measured.",
+    "event_ids": [],
+    "suggested_fix": "Rename action_b to a descriptive name like remove_from_cart.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "add_payment_info",
+    "param_name": "pt",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter pt is abbreviated and unclear.",
+    "event_ids": [],
+    "suggested_fix": "Rename parameter pt to payment_type.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "file_download",
+    "param_name": "num",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter num is too vague.",
+    "event_ids": [],
+    "suggested_fix": "Rename parameter num to file_size or download_count.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "search",
+    "param_name": null,
+    "related_event": "site_search",
+    "severity": "medium",
+    "evidence": "Events search and site_search track the exact same user search behavior.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate search and site_search into a single event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "add_to_cart",
+    "param_name": null,
+    "related_event": "cart_add",
+    "severity": "medium",
+    "evidence": "Events add_to_cart and cart_add represent identical cart addition actions.",
+    "event_ids": [],
+    "suggested_fix": "Standardize on either add_to_cart or cart_add throughout the codebase.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter currency is missing from the purchase event.",
+    "event_ids": [
+     "evt_0231"
+    ],
+    "suggested_fix": "Include the currency parameter in all purchase events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "cart_add",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter price is missing from the cart_add event.",
+    "event_ids": [
+     "evt_0232"
+    ],
+    "suggested_fix": "Ensure price is always sent with cart_add events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "search",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter results_count has a negative value of -1.",
+    "event_ids": [
+     "evt_0108",
+     "evt_0207"
+    ],
+    "suggested_fix": "Fix tracking implementation to ensure results_count is zero or positive.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter item_name contains placeholder text TODO.",
+    "event_ids": [
+     "evt_0072"
+    ],
+    "suggested_fix": "Replace the placeholder value with the actual product name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter item_name contains test placeholder text asdf asdf.",
+    "event_ids": [
+     "evt_0219"
+    ],
+    "suggested_fix": "Send the correct product name instead of placeholder text.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

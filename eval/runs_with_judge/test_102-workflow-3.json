@@ -1,0 +1,347 @@
+{
+ "system": "workflow",
+ "dataset": "test_102",
+ "repeat": 3,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 15.897209000000203,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1730,
+   "output_tokens": 9,
+   "seconds": 0.778052800000296
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 3002,
+   "output_tokens": 135,
+   "seconds": 1.0057957999997598
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2625,
+   "output_tokens": 147,
+   "seconds": 1.386649099999886
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 720,
+   "output_tokens": 125,
+   "seconds": 3.885592799999813
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 745,
+   "output_tokens": 248,
+   "seconds": 4.402512200000274
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2550,
+   "output_tokens": 141,
+   "seconds": 4.939249199999722
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1331,
+   "output_tokens": 249,
+   "seconds": 8.419068700000025
+  },
+  {
+   "purpose": "JudgeOutput",
+   "input_tokens": 1477,
+   "output_tokens": 382,
+   "seconds": 5.159803800000191
+  },
+  {
+   "purpose": "ImpactOutput",
+   "input_tokens": 1366,
+   "output_tokens": 518,
+   "seconds": 2.289306199999828
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 234,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`action_b` was sent without analytics_storage in 2 of 13 `action_b` events.",
+    "event_ids": [
+     "evt_0140",
+     "evt_0193"
+    ],
+    "suggested_fix": "Block `action_b` until analytics_storage is granted.",
+    "business_impact": "Regulatory compliance audits fail because user analytics events are captured without required user consent.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 11 `sign_up` events.",
+    "event_ids": [
+     "evt_0092"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": "Paid search ROI reports become inaccurate because the sign_up conversion is missing its gclid attribution data.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name 'action_b' is completely opaque and fails to describe the cart removal action.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to 'remove_from_cart' to follow standard ecommerce tracking conventions.",
+    "business_impact": "Product behavior analysis reports become confusing and error-prone due to opaque event naming.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "add_to_cart",
+    "param_name": null,
+    "related_event": "cart_add",
+    "severity": "high",
+    "evidence": "Events add_to_cart and cart_add both record a product being put in the cart with identical parameters.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate add_to_cart and cart_add into a single standard event name.",
+    "business_impact": "E-commerce funnel reports split cart addition metrics across two redundant events, fragmenting user journeys.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "cart_add",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `price` is missing in 1 of 14 `cart_add` events.",
+    "event_ids": [
+     "evt_0232"
+    ],
+    "suggested_fix": "Send `price` (number) with every `cart_add` event.",
+    "business_impact": "E-commerce revenue and cart analysis reports are distorted by missing item price data.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "newsletter_signup",
+    "param_name": "placement",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `placement` is missing in 2 of 10 `newsletter_signup` events.",
+    "event_ids": [
+     "evt_0037",
+     "evt_0125"
+    ],
+    "suggested_fix": "Send `placement` (string) with every `newsletter_signup` event.",
+    "business_impact": "Marketing attribution reports cannot identify which site placements drive newsletter signups.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "is_first_order",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`is_first_order` should be boolean but \"false\" was sent in 1 of 10 `purchase` events.",
+    "event_ids": [
+     "evt_0002"
+    ],
+    "suggested_fix": "Convert `is_first_order` to boolean before sending it.",
+    "business_impact": "New versus returning customer LTV calculations become skewed when boolean flags are passed as strings.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 1 of 10 `purchase` events.",
+    "event_ids": [
+     "evt_0231"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `purchase` event.",
+    "business_impact": "Revenue dashboards fail to calculate transaction values correctly due to missing currency parameters on purchases.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "search",
+    "param_name": null,
+    "related_event": "site_search",
+    "severity": "high",
+    "evidence": "Events search and site_search both record a site search query with identical parameters.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate search and site_search into a single standard event name.",
+    "business_impact": "Search usage metrics are artificially split across two redundant events, leading to underreported search volume.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`marketing_opt_in` should be boolean but \"false\" was sent in 1 of 11 `sign_up` events.",
+    "event_ids": [
+     "evt_0190"
+    ],
+    "suggested_fix": "Convert `marketing_opt_in` to boolean before sending it.",
+    "business_impact": "Audience segmentation and CRM syncs misclassify users who opted out as opted in due to string boolean parsing errors.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "view_item_list",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`item_count` should be integer but \"39\" was sent in 1 of 12 `view_item_list` events.",
+    "event_ids": [
+     "evt_0217"
+    ],
+    "suggested_fix": "Convert `item_count` to integer before sending it.",
+    "business_impact": "Product list performance reports fail to correctly aggregate item counts due to string formatting instead of integers.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "add_payment_info",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"usd\", which is not in the allowed list in 1 of 10 `add_payment_info` events.",
+    "event_ids": [
+     "evt_0078"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": "Currency conversion and financial reporting aggregate transactions incorrectly due to lowercase currency codes.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "add_payment_info",
+    "param_name": "pt",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name 'pt' is an ambiguous abbreviation that does not clearly communicate what it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to 'payment_type' for clarity.",
+    "business_impact": "Payment method analysis reports are compromised because the abbreviated parameter name is ambiguous.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The item_name value \"TODO\" is a leftover placeholder text.",
+    "event_ids": [
+     "evt_0072"
+    ],
+    "suggested_fix": "Replace the placeholder text TODO with the actual product name.",
+    "business_impact": "Merchandising reports contain placeholder text instead of real product names.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "file_download",
+    "param_name": "num",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name 'num' is vague and does not indicate what number it represents.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to 'file_size' or 'page_count' to clearly describe what it measures.",
+    "business_impact": "Analysts misinterpret file download metrics because the vague parameter name fails to specify what is being counted.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "promo_banner_click",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`promo_banner_click` was collected but is not in the plan in 1 of 1 `promo_banner_click` events.",
+    "event_ids": [
+     "evt_0200"
+    ],
+    "suggested_fix": "Add `promo_banner_click` to the plan or remove the tag.",
+    "business_impact": "Promo banner campaign performance and click-through rates are missing from standard analytics reports.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "refund",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`reason` is \"DAMAGED\", which is not in the allowed list in 2 of 14 `refund` events.",
+    "event_ids": [
+     "evt_0036",
+     "evt_0119"
+    ],
+    "suggested_fix": "Send one of: damaged, wrong_item, changed_mind.",
+    "business_impact": "Customer service and finance dashboards fail to properly categorize and reconcile refund reasons.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "search",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event search contains a negative results_count value of -1.",
+    "event_ids": [
+     "evt_0108",
+     "evt_0207"
+    ],
+    "suggested_fix": "Ensure results_count is logged as a non-negative integer representing the actual search outcome.",
+    "business_impact": "Search performance dashboards display corrupted search result metrics due to negative counts.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0219 contains 'asdf asdf' for item_name.",
+    "event_ids": [
+     "evt_0219"
+    ],
+    "suggested_fix": "Investigate and remove test data or broken placeholder strings from product names.",
+    "business_impact": "Product catalog analytics are polluted with test text strings instead of actual item names.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`ab_variant` was sent (for example \"B\") but is not in the plan in 1 of 14 `page_view` events.",
+    "event_ids": [
+     "evt_0118"
+    ],
+    "suggested_fix": "Add `ab_variant` to the plan or stop sending it.",
+    "business_impact": "A/B testing analysis reports lack reliable variant breakdowns for page views.",
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

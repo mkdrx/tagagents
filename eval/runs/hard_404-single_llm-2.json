@@ -1,0 +1,231 @@
+{
+ "system": "single_llm",
+ "dataset": "hard_404",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 4.064211699999987,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 18628,
+   "output_tokens": 1808,
+   "seconds": 4.061368200000061,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 256,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "order_delivered",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter gclid was sent while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0036"
+    ],
+    "suggested_fix": "Ensure gclid is only collected when ad_storage consent is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter gclid was sent while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0044"
+    ],
+    "suggested_fix": "Ensure gclid is only collected when ad_storage consent is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "add_to_cart",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter currency has value gbp instead of uppercase EUR, USD, or GBP.",
+    "event_ids": [
+     "evt_0007"
+    ],
+    "suggested_fix": "Send currency values in uppercase adhering to the allowed ISO 4217 list.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter currency has lowercase value instead of allowed uppercase values.",
+    "event_ids": [
+     "evt_0046",
+     "evt_0112"
+    ],
+    "suggested_fix": "Ensure currency values are uppercase as specified in the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter item_name has placeholder value undefined.",
+    "event_ids": [
+     "evt_0009"
+    ],
+    "suggested_fix": "Pass the actual product name instead of the string undefined.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter item_count is sent as string instead of integer.",
+    "event_ids": [
+     "evt_0050",
+     "evt_0091"
+    ],
+    "suggested_fix": "Send item_count as a numeric integer value.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "cart_quantity_update",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter price is sent as string instead of number.",
+    "event_ids": [
+     "evt_0090"
+    ],
+    "suggested_fix": "Send price as a numeric value without quotes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item_list",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter item_count has impossible value 40000 given the shop size.",
+    "event_ids": [
+     "evt_0048"
+    ],
+    "suggested_fix": "Correct the item count to reflect the actual number of products displayed.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "sign_in",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter app_version is not defined in the tracking plan for sign_in.",
+    "event_ids": [
+     "evt_0188"
+    ],
+    "suggested_fix": "Remove undocumented parameters or add them to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "wishlist_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event wishlist_add was collected but is not present in the tracking plan.",
+    "event_ids": [
+     "evt_0108"
+    ],
+    "suggested_fix": "Register the wishlist_add event in the tracking plan or stop collecting it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "product_search",
+    "param_name": null,
+    "related_event": "search",
+    "severity": "medium",
+    "evidence": "Events search and product_search record the same user action under different names.",
+    "event_ids": [],
+    "suggested_fix": "Deprecate one of the search events to maintain a single source of truth.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "interaction_3",
+    "param_name": null,
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Event name interaction_3 does not clearly describe what user action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something descriptive like social_share or content_shared.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "sign_in",
+    "param_name": null,
+    "related_event": "login",
+    "severity": "low",
+    "evidence": "Event sign_in duplicates the functionality of login under a different name.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate sign_in and login into a single event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "newsletter_signup",
+    "param_name": "attr_2",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name attr_2 is unclear and does not indicate it represents an attribute or location.",
+    "event_ids": [],
+    "suggested_fix": "Rename attr_2 to location or source for better clarity.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "generate_lead",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event generate_lead was collected while analytics_storage consent was denied.",
+    "event_ids": [
+     "evt_0227"
+    ],
+    "suggested_fix": "Block generate_lead from firing when analytics_storage consent is missing.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

@@ -1,0 +1,148 @@
+{
+ "system": "single_llm",
+ "dataset": "dev",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 3.594881600000008,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 15900,
+   "output_tokens": 1074,
+   "seconds": 3.593984999999975
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 231,
+  "findings": [
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "shipping_tier",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event evt_0214 missing required parameter shipping_tier.",
+    "event_ids": [
+     "evt_0214"
+    ],
+    "suggested_fix": "Include the shipping_tier parameter in the purchase event payload.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_count received as a string instead of an integer.",
+    "event_ids": [
+     "evt_0010"
+    ],
+    "suggested_fix": "Send item_count as an integer without quotes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "share",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter channel contains uppercase value COPY_LINK instead of copy_link.",
+    "event_ids": [
+     "evt_0077"
+    ],
+    "suggested_fix": "Use lowercase allowed values for the channel parameter.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "purchase",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0177"
+    ],
+    "suggested_fix": "Do not include gclid when ad_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "login",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter app_version is not defined in the tracking plan for login.",
+    "event_ids": [
+     "evt_0074",
+     "evt_0078"
+    ],
+    "suggested_fix": "Remove the undocumented app_version parameter or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event chat_opened was collected but is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0114"
+    ],
+    "suggested_fix": "Add chat_opened to the tracking plan or stop collecting it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "event_12",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name event_12 is completely uninformative about what user action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to a descriptive standard name like file_download.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "newsletter_signup",
+    "param_name": null,
+    "related_event": "newsletter_subscribe",
+    "severity": "low",
+    "evidence": "Events newsletter_signup and newsletter_subscribe collect the exact same newsletter opt-in action.",
+    "event_ids": [],
+    "suggested_fix": "Deprecate one of the duplicate newsletter subscription events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "begin_checkout",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value contains a negative amount -49.95.",
+    "event_ids": [
+     "evt_0189"
+    ],
+    "suggested_fix": "Ensure checkout and cart values are always positive numbers.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

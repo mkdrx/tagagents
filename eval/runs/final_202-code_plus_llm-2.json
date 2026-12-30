@@ -1,0 +1,238 @@
+{
+ "system": "code_plus_llm",
+ "dataset": "final_202",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 1.6656986999996661,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 9485,
+   "output_tokens": 341,
+   "seconds": 1.663430600000538
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 237,
+  "findings": [
+   {
+    "issue_type": "invalid_value",
+    "event_name": "user_signed_in",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`method` is \"APPLE\", which is not in the allowed list in 1 of 11 `user_signed_in` events.",
+    "event_ids": [
+     "evt_0216"
+    ],
+    "suggested_fix": "Send one of: email, google, apple.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "action_b",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"4\" was sent in 2 of 11 `action_b` events.",
+    "event_ids": [
+     "evt_0175",
+     "evt_0232"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "file_download",
+    "param_name": "file_size_kb",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `file_size_kb` is missing in 1 of 10 `file_download` events.",
+    "event_ids": [
+     "evt_0176"
+    ],
+    "suggested_fix": "Send `file_size_kb` (integer) with every `file_download` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_refunded",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"111.95\" was sent in 1 of 12 `order_refunded` events.",
+    "event_ids": [
+     "evt_0057"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "consent_update",
+    "param_name": "source",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `source` is missing in 1 of 14 `consent_update` events.",
+    "event_ids": [
+     "evt_0194"
+    ],
+    "suggested_fix": "Send `source` (string) with every `consent_update` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "share",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`channel` is \"COPY_LINK\", which is not in the allowed list in 2 of 14 `share` events.",
+    "event_ids": [
+     "evt_0053",
+     "evt_0151"
+    ],
+    "suggested_fix": "Send one of: whatsapp, email, copy_link.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`ab_variant` was sent (for example \"B\") but is not in the plan in 2 of 11 `page_view` events.",
+    "event_ids": [
+     "evt_0065",
+     "evt_0224"
+    ],
+    "suggested_fix": "Add `ab_variant` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `marketing_opt_in` is missing in 1 of 10 `sign_up` events.",
+    "event_ids": [
+     "evt_0221"
+    ],
+    "suggested_fix": "Send `marketing_opt_in` (boolean) with every `sign_up` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"40.49\" was sent in 2 of 11 `purchase` events.",
+    "event_ids": [
+     "evt_0131",
+     "evt_0196"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "purchase",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 11 `purchase` events.",
+    "event_ids": [
+     "evt_0217"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "refund",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`refund` was sent without analytics_storage in 1 of 14 `refund` events.",
+    "event_ids": [
+     "evt_0003"
+    ],
+    "suggested_fix": "Block `refund` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "wishlist_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`wishlist_add` was collected but is not in the plan in 2 of 2 `wishlist_add` events.",
+    "event_ids": [
+     "evt_0102",
+     "evt_0137"
+    ],
+    "suggested_fix": "Add `wishlist_add` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "search",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0048 recorded -1 for results_count.",
+    "event_ids": [
+     "evt_0048"
+    ],
+    "suggested_fix": "Ensure result counts cannot be negative numbers.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Event evt_0093 recorded 'asdf asdf' for item_name.",
+    "event_ids": [
+     "evt_0093"
+    ],
+    "suggested_fix": "Filter out test inputs from product catalog analytics.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name action_b does not describe the measured user action.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something descriptive like remove_from_cart.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

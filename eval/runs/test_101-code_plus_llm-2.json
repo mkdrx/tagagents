@@ -1,0 +1,273 @@
+{
+ "system": "code_plus_llm",
+ "dataset": "test_101",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 4.611421400000381,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 9402,
+   "output_tokens": 708,
+   "seconds": 4.607679299999745
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 229,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "generate_lead",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 14 `generate_lead` events.",
+    "event_ids": [
+     "evt_0073"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "sign_up",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`method` is \"EMAIL\", which is not in the allowed list in 2 of 11 `sign_up` events.",
+    "event_ids": [
+     "evt_0021",
+     "evt_0169"
+    ],
+    "suggested_fix": "Send one of: email, google, apple.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `marketing_opt_in` is missing in 1 of 11 `sign_up` events.",
+    "event_ids": [
+     "evt_0165"
+    ],
+    "suggested_fix": "Send `marketing_opt_in` (boolean) with every `sign_up` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`user_type` was sent (for example \"guest\") but is not in the plan in 2 of 14 `page_view` events.",
+    "event_ids": [
+     "evt_0076",
+     "evt_0218"
+    ],
+    "suggested_fix": "Add `user_type` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "refund",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`refund` was sent without analytics_storage in 1 of 12 `refund` events.",
+    "event_ids": [
+     "evt_0161"
+    ],
+    "suggested_fix": "Block `refund` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`item_count` should be integer but \"8\" was sent in 1 of 13 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0066"
+    ],
+    "suggested_fix": "Convert `item_count` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `transaction_id` is missing in 1 of 10 `purchase` events.",
+    "event_ids": [
+     "evt_0036"
+    ],
+    "suggested_fix": "Send `transaction_id` (string) with every `purchase` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "purchase",
+    "param_name": "shipping_tier",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`shipping_tier` is \"EXPRESS\", which is not in the allowed list in 1 of 10 `purchase` events.",
+    "event_ids": [
+     "evt_0061"
+    ],
+    "suggested_fix": "Send one of: standard, express, pickup.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "remove_from_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"4\" was sent in 1 of 13 `remove_from_cart` events.",
+    "event_ids": [
+     "evt_0031"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "file_download",
+    "param_name": "file_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `file_name` is missing in 1 of 12 `file_download` events.",
+    "event_ids": [
+     "evt_0127"
+    ],
+    "suggested_fix": "Send `file_name` (string) with every `file_download` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`price` should be number but \"19.49\" was sent in 1 of 13 `add_to_cart` events.",
+    "event_ids": [
+     "evt_0142"
+    ],
+    "suggested_fix": "Convert `price` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "promo_banner_click",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`promo_banner_click` was collected but is not in the plan in 2 of 2 `promo_banner_click` events.",
+    "event_ids": [
+     "evt_0008",
+     "evt_0053"
+    ],
+    "suggested_fix": "Add `promo_banner_click` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name click_2 does not clearly indicate what user interaction it is measuring.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something descriptive like share_click or social_click.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "file_download",
+    "param_name": "num",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter name num is too vague to understand its specific meaning for a file download.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to file_size or download_count.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "search",
+    "param_name": null,
+    "related_event": "site_search",
+    "severity": "high",
+    "evidence": "Both search and site_search record user search queries with results counts.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate into a single search event and remove one from the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "add_to_cart",
+    "param_name": null,
+    "related_event": "cart_add",
+    "severity": "high",
+    "evidence": "Both add_to_cart and cart_add capture the exact same user action of putting a product into the cart.",
+    "event_ids": [],
+    "suggested_fix": "Standardize on add_to_cart and deprecate cart_add.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The price parameter contains negative values such as -1.0.",
+    "event_ids": [
+     "evt_0002",
+     "evt_0145"
+    ],
+    "suggested_fix": "Ensure that product prices are always greater than or equal to zero.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The value parameter contains an unrealistically high order total of 99999999.99.",
+    "event_ids": [
+     "evt_0018"
+    ],
+    "suggested_fix": "Verify order calculation logic to prevent placeholder or overflow amounts.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

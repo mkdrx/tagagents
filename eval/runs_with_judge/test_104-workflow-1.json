@@ -1,0 +1,359 @@
+{
+ "system": "workflow",
+ "dataset": "test_104",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 18.322305800000322,
+ "seconds_throttled": 5.875,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2636,
+   "output_tokens": 9,
+   "seconds": 0.8242424000000028
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1412,
+   "output_tokens": 5,
+   "seconds": 0.8757548000003226
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2703,
+   "output_tokens": 150,
+   "seconds": 1.0830775999997968
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 3194,
+   "output_tokens": 278,
+   "seconds": 1.5062551999999414
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 867,
+   "output_tokens": 245,
+   "seconds": 1.6177883000000293
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1370,
+   "output_tokens": 257,
+   "seconds": 2.121142200000122
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 637,
+   "output_tokens": 138,
+   "seconds": 0.9643536000003223
+  },
+  {
+   "purpose": "JudgeOutput",
+   "input_tokens": 1815,
+   "output_tokens": 402,
+   "seconds": 1.363031299999875
+  },
+  {
+   "purpose": "ImpactOutput",
+   "input_tokens": 1190,
+   "output_tokens": 740,
+   "seconds": 3.5404789999997774
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 228,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "cart_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`cart_add` was sent without analytics_storage in 2 of 10 `cart_add` events.",
+    "event_ids": [
+     "evt_0012",
+     "evt_0056"
+    ],
+    "suggested_fix": "Block `cart_add` until analytics_storage is granted.",
+    "business_impact": "Tracking cart_add without analytics_storage violates privacy consent compliance and risks data loss in core ecommerce reports.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 2 of 10 `page_view` events.",
+    "event_ids": [
+     "evt_0042",
+     "evt_0227"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": "Ad campaign ROI and attribution modeling become incomplete because gclid is collected without ad_storage consent.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_payment_info",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 1 of 13 `add_payment_info` events.",
+    "event_ids": [
+     "evt_0157"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `add_payment_info` event.",
+    "business_impact": "Checkout funnel reports fail to properly aggregate monetary values during add_payment_info because the currency is missing.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "cart_add",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"1\" was sent in 1 of 10 `cart_add` events.",
+    "event_ids": [
+     "evt_0170"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": "Product quantity aggregations in cart performance reports fail or miscount because the quantity parameter is sent as a string.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "step_x",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"39.95\" was sent in 1 of 14 `step_x` events.",
+    "event_ids": [
+     "evt_0101"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": "Revenue and value metrics for step_x become skewed or drop out of aggregations because the numeric value is sent as a string.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "step_x",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `item_count` is missing in 1 of 14 `step_x` events.",
+    "event_ids": [
+     "evt_0205"
+    ],
+    "suggested_fix": "Send `item_count` (integer) with every `step_x` event.",
+    "business_impact": "Funnel drop-off and basket size analysis for step_x become inaccurate due to missing item counts.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 1 of 14 `view_item` events.",
+    "event_ids": [
+     "evt_0134"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `view_item` event.",
+    "business_impact": "Item revenue and pricing analysis for view_item become broken or uninterpretable due to missing currency.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "view_item_list",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`item_count` should be integer but \"9\" was sent in 1 of 10 `view_item_list` events.",
+    "event_ids": [
+     "evt_0208"
+    ],
+    "suggested_fix": "Convert `item_count` to integer before sending it.",
+    "business_impact": "List performance and pagination metrics for view_item_list become inaccurate because item_count is passed as a string.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "cart_add",
+    "param_name": null,
+    "related_event": "add_to_cart",
+    "severity": "medium",
+    "evidence": "Both cart_add and add_to_cart record adding a product to the cart with identical parameters.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate cart_add and add_to_cart into a single event using the standard GA4 name add_to_cart.",
+    "business_impact": "Ecommerce reporting fragments shopping behavior metrics because cart_add and add_to_cart track identical actions redundantly.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`chat_opened` was collected but is not in the plan in 2 of 2 `chat_opened` events.",
+    "event_ids": [
+     "evt_0164",
+     "evt_0188"
+    ],
+    "suggested_fix": "Add `chat_opened` to the plan or remove the tag.",
+    "business_impact": "Engagement analytics lack governance since chat_opened is unmapped in the tracking plan, leading to invisible metrics.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "generate_lead",
+    "param_name": "misc",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name misc is too vague and does not tell an analyst what data it holds.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to describe the specific information being collected, such as form_type or lead_source.",
+    "business_impact": "Lead generation analysis suffers because the vague misc parameter provides no actionable context to analysts.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "login",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`method` is \"GOOGLE\", which is not in the allowed list in 2 of 10 `login` events.",
+    "event_ids": [
+     "evt_0064",
+     "evt_0182"
+    ],
+    "suggested_fix": "Send one of: email, google, apple.",
+    "business_impact": "Authentication method breakdown reports split incorrectly due to unstandardized login method values.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "newsletter_signup",
+    "param_name": "placement",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`placement` is \"CHECKOUT\", which is not in the allowed list in 2 of 10 `newsletter_signup` events.",
+    "event_ids": [
+     "evt_0154",
+     "evt_0177"
+    ],
+    "suggested_fix": "Send one of: footer, popup, checkout.",
+    "business_impact": "Newsletter placement attribution reports split incorrectly due to unstandardized casing or naming in the placement parameter.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "sign_up",
+    "param_name": null,
+    "related_event": "registration_complete",
+    "severity": "medium",
+    "evidence": "Both sign_up and registration_complete record account creation using identical parameters.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate sign_up and registration_complete into a single event.",
+    "business_impact": "User acquisition and conversion reports double-count sign-ups due to overlapping events for registration.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "step_x",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name step_x does not clearly indicate what funnel step or action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something descriptive like checkout_step or specify the exact step number.",
+    "business_impact": "Funnel analysis decisions are delayed or flawed because step_x fails to describe what user action is taking place.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "view_item_list",
+    "param_name": "info",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The parameter 'info' is too vague and does not describe what specific list metadata it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to 'item_list_name' or 'list_id' to clearly indicate what it measures.",
+    "business_impact": "Catalog list analysis becomes guesswork because the info parameter fails to specify what metadata it captures.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "sign_up",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`app_version` was sent (for example \"3.2.1\") but is not in the plan in 1 of 12 `sign_up` events.",
+    "event_ids": [
+     "evt_0055"
+    ],
+    "suggested_fix": "Add `app_version` to the plan or stop sending it.",
+    "business_impact": "Unplanned app_version parameters are ignored or cluttered in custom dimensions, rendering app adoption reports untrustworthy.",
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [
+   {
+    "finding": {
+     "issue_type": "suspicious_value",
+     "event_name": "purchase",
+     "param_name": "value",
+     "related_event": null,
+     "severity": "high",
+     "evidence": "The value parameter has an unrealistically large amount of 99999999.99.",
+     "event_ids": [
+      "evt_0080"
+     ],
+     "suggested_fix": "Investigate the order total calculation logic for event ORD-20010 to ensure realistic values are sent.",
+     "business_impact": null,
+     "status": "confirmed"
+    },
+    "reason": "The tracking plan does not contain sample event payloads, making this a hallucinated issue."
+   },
+   {
+    "finding": {
+     "issue_type": "suspicious_value",
+     "event_name": "add_to_cart",
+     "param_name": "item_name",
+     "related_event": null,
+     "severity": "medium",
+     "evidence": "The item_name value is 'TODO' which is a placeholder.",
+     "event_ids": [
+      "evt_0006",
+      "evt_0184"
+     ],
+     "suggested_fix": "Replace the placeholder text with the actual product name.",
+     "business_impact": null,
+     "status": "confirmed"
+    },
+    "reason": "The tracking plan does not contain sample event payloads, making this a hallucinated issue."
+   },
+   {
+    "finding": {
+     "issue_type": "suspicious_value",
+     "event_name": "view_item",
+     "param_name": "item_name",
+     "related_event": null,
+     "severity": "medium",
+     "evidence": "The item_name value is 'asdf asdf' which appears to be keyboard smashing.",
+     "event_ids": [
+      "evt_0068"
+     ],
+     "suggested_fix": "Update the event payload to send the correct product name for SKU-40763.",
+     "business_impact": null,
+     "status": "confirmed"
+    },
+    "reason": "The tracking plan does not contain sample event payloads, making this a hallucinated issue."
+   }
+  ],
+  "recheck_rounds": 0
+ }
+}

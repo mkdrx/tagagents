@@ -1,0 +1,349 @@
+{
+ "system": "workflow",
+ "dataset": "test_103",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 12.606291300000066,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2503,
+   "output_tokens": 9,
+   "seconds": 1.1388330999998288
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1751,
+   "output_tokens": 142,
+   "seconds": 1.2711286999997355
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 729,
+   "output_tokens": 131,
+   "seconds": 1.470598599999903
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2985,
+   "output_tokens": 154,
+   "seconds": 2.4874055999998745
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 737,
+   "output_tokens": 260,
+   "seconds": 2.505918500000007
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2276,
+   "output_tokens": 139,
+   "seconds": 3.2170341999999437
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1332,
+   "output_tokens": 241,
+   "seconds": 0.8363275000001522
+  },
+  {
+   "purpose": "JudgeOutput",
+   "input_tokens": 1635,
+   "output_tokens": 393,
+   "seconds": 2.5522799000000305
+  },
+  {
+   "purpose": "ImpactOutput",
+   "input_tokens": 1388,
+   "output_tokens": 792,
+   "seconds": 5.140792600000168
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 234,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "file_download",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`file_download` was sent without analytics_storage in 2 of 14 `file_download` events.",
+    "event_ids": [
+     "evt_0009",
+     "evt_0054"
+    ],
+    "suggested_fix": "Block `file_download` until analytics_storage is granted.",
+    "business_impact": "Privacy compliance audits fail because file download tracking fires without user consent for analytics storage.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 2 of 14 `page_view` events.",
+    "event_ids": [
+     "evt_0095",
+     "evt_0129"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": "Attribution and ad campaign performance reports suffer because click identifiers are collected without ad storage consent.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`item_count` should be integer but \"6\" was sent in 1 of 12 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0037"
+    ],
+    "suggested_fix": "Convert `item_count` to integer before sending it.",
+    "business_impact": "Checkout funnel drop-off analysis becomes skewed when item count values are treated as text instead of numeric data.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name 'click_2' uses a vague numeric suffix that does not specify what element is being clicked.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to a descriptive standard like 'share' since the parameters indicate sharing actions.",
+    "business_impact": "Click-tracking analysis becomes ambiguous because numeric suffixes fail to describe the targeted UI elements.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "order_refunded",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 2 of 14 `order_refunded` events.",
+    "event_ids": [
+     "evt_0070",
+     "evt_0220"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `order_refunded` event.",
+    "business_impact": "Refund tracking reports fail to aggregate currency values properly, distorting financial dashboards.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_path",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The page_path parameter has the string value 'null' instead of a valid URL path.",
+    "event_ids": [
+     "evt_0195",
+     "evt_0224"
+    ],
+    "suggested_fix": "Fix the tracking implementation to pass the actual URL path instead of a literal string null.",
+    "business_impact": "Page performance and content engagement reports group valid URLs under literal 'null' path strings.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The transaction_id value \"N/A\" is a placeholder rather than a unique order ID.",
+    "event_ids": [
+     "evt_0016"
+    ],
+    "suggested_fix": "Ensure the system populates a valid, unique order identifier instead of a placeholder.",
+    "business_impact": "Sales reconciliation reports fail to deduplicate transactions when placeholder IDs are used instead of unique values.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"64.95\" was sent in 1 of 12 `refund` events.",
+    "event_ids": [
+     "evt_0179"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": "Financial reconciliation reports become incorrect when refund monetary values are stored as text strings.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "sign_up",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `method` is missing in 1 of 14 `sign_up` events.",
+    "event_ids": [
+     "evt_0028"
+    ],
+    "suggested_fix": "Send `method` (string) with every `sign_up` event.",
+    "business_impact": "User acquisition and registration channel reports cannot determine which signup method succeeded.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `item_name` is missing in 2 of 12 `view_item` events.",
+    "event_ids": [
+     "evt_0100",
+     "evt_0103"
+    ],
+    "suggested_fix": "Send `item_name` (string) with every `view_item` event.",
+    "business_impact": "Product performance reports lose specific item names, making top-viewed merchandise difficult to identify.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`price` should be number but \"24.95\" was sent in 1 of 12 `view_item` events.",
+    "event_ids": [
+     "evt_0117"
+    ],
+    "suggested_fix": "Convert `price` to number before sending it.",
+    "business_impact": "Revenue and product pricing analytics become inaccurate when price values are parsed as strings.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "file_download",
+    "param_name": "num",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter 'num' has a vague definition stating it is 'A number'.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to 'file_size' or 'file_number' to clearly indicate what it measures.",
+    "business_impact": "Data dictionary reviews suffer from vague parameter definitions, leading to misunderstood metrics.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_refunded",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`reason` is \"WRONG_ITEM\", which is not in the allowed list in 1 of 14 `order_refunded` events.",
+    "event_ids": [
+     "evt_0116"
+    ],
+    "suggested_fix": "Send one of: damaged, wrong_item, changed_mind.",
+    "business_impact": "Customer service and return-reason dashboards display unclassified or broken categories for product returns.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "order_refunded",
+    "param_name": null,
+    "related_event": "refund",
+    "severity": "medium",
+    "evidence": "Both order_refunded and refund record the exact same action of an order being refunded.",
+    "event_ids": [],
+    "suggested_fix": "Merge order_refunded and refund into a single standardized refund event.",
+    "business_impact": "Financial reporting is distorted by double-counting refunds across overlapping custom and standard event schemas.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"eur\", which is not in the allowed list in 2 of 10 `purchase` events.",
+    "event_ids": [
+     "evt_0006",
+     "evt_0183"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": "Revenue reports and currency conversion tools break when lowercase currency codes fail standard aggregation.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "remove_from_cart",
+    "param_name": "item_id",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The item_id value is NaN in event evt_0189.",
+    "event_ids": [
+     "evt_0189"
+    ],
+    "suggested_fix": "Ensure valid product SKUs are captured instead of NaN string placeholders.",
+    "business_impact": "Cart abandonment and product performance reports drop valuable data when item identifiers evaluate to NaN.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "user_signed_in",
+    "param_name": null,
+    "related_event": "login",
+    "severity": "medium",
+    "evidence": "Both user_signed_in and login record the exact same user sign-in action.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate user_signed_in and login into the standard login event.",
+    "business_impact": "User authentication metrics become inflated by tracking logins redundantly across multiple similar event names.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "video_start",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`video_start` was collected but is not in the plan in 1 of 1 `video_start` events.",
+    "event_ids": [
+     "evt_0208"
+    ],
+    "suggested_fix": "Add `video_start` to the plan or remove the tag.",
+    "business_impact": "Engagement reporting remains unaffected by unapproved tracking events that simply capture additional user actions.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "view_item_list",
+    "param_name": "info",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter 'info' in event 'view_item_list' is too vague and does not describe what data it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to something more specific such as 'list_name' or 'list_id'.",
+    "business_impact": "Analysts misinterpret custom parameters due to poor naming conventions, leading to incorrect content evaluations.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "begin_checkout",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`app_version` was sent (for example \"3.2.1\") but is not in the plan in 1 of 12 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0041"
+    ],
+    "suggested_fix": "Add `app_version` to the plan or stop sending it.",
+    "business_impact": "E-commerce checkout reports are unaffected since extra application metadata is ignored by standard metrics.",
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

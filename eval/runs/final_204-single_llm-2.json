@@ -1,0 +1,169 @@
+{
+ "system": "single_llm",
+ "dataset": "final_204",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 7.755012499999992,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 15742,
+   "output_tokens": 1226,
+   "seconds": 4.671828099999999,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 233,
+  "findings": [
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "promo_banner_click",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event promo_banner_click is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0008"
+    ],
+    "suggested_fix": "Add promo_banner_click to the tracking plan or remove it from implementation.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter item_count was sent as a string instead of an integer.",
+    "event_ids": [
+     "evt_0013",
+     "evt_0047"
+    ],
+    "suggested_fix": "Send item_count as an integer without quotes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value was sent as a string instead of a number.",
+    "event_ids": [
+     "evt_0043"
+    ],
+    "suggested_fix": "Send value as a numeric type instead of a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "consent_update",
+    "param_name": "source",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter source has value SETTINGS_PAGE which is not in allowed_values.",
+    "event_ids": [
+     "evt_0044"
+    ],
+    "suggested_fix": "Ensure source uses lowercase allowed values matching the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter price has a negative value of -1.0.",
+    "event_ids": [
+     "evt_0063"
+    ],
+    "suggested_fix": "Ensure product prices are positive numbers.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_name has placeholder value asdf asdf.",
+    "event_ids": [
+     "evt_0146"
+    ],
+    "suggested_fix": "Populate item_name with the actual product name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "file_download",
+    "param_name": "file_size_kb",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter file_size_kb was sent as a string instead of an integer.",
+    "event_ids": [
+     "evt_0121"
+    ],
+    "suggested_fix": "Send file_size_kb as an integer.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "file_download",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter user_type is not defined in the tracking plan for file_download.",
+    "event_ids": [
+     "evt_0144",
+     "evt_0191"
+    ],
+    "suggested_fix": "Remove the undocumented parameter user_type or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_to_cart",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter currency is missing from add_to_cart.",
+    "event_ids": [
+     "evt_0181"
+    ],
+    "suggested_fix": "Include the currency parameter in add_to_cart events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "refund",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter transaction_id has suspicious placeholder value undefined.",
+    "event_ids": [
+     "evt_0227"
+    ],
+    "suggested_fix": "Populate transaction_id with a real order identifier.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

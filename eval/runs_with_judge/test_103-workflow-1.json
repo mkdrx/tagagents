@@ -1,0 +1,350 @@
+{
+ "system": "workflow",
+ "dataset": "test_103",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 18.82865260000017,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 737,
+   "output_tokens": 252,
+   "seconds": 1.0196623000001637
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1751,
+   "output_tokens": 142,
+   "seconds": 1.3767222000001311
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1332,
+   "output_tokens": 231,
+   "seconds": 1.4046662000000651
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2985,
+   "output_tokens": 157,
+   "seconds": 1.5489428000000771
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2503,
+   "output_tokens": 9,
+   "seconds": 1.574214799999936
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 729,
+   "output_tokens": 121,
+   "seconds": 1.8470341000002009
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2276,
+   "output_tokens": 148,
+   "seconds": 2.0275258000001486
+  },
+  {
+   "purpose": "JudgeOutput",
+   "input_tokens": 1617,
+   "output_tokens": 367,
+   "seconds": 1.3226068999997551
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 234,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "file_download",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`file_download` was sent without analytics_storage in 2 of 14 `file_download` events.",
+    "event_ids": [
+     "evt_0009",
+     "evt_0054"
+    ],
+    "suggested_fix": "Block `file_download` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 2 of 14 `page_view` events.",
+    "event_ids": [
+     "evt_0095",
+     "evt_0129"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`item_count` should be integer but \"6\" was sent in 1 of 12 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0037"
+    ],
+    "suggested_fix": "Convert `item_count` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name 'click_2' uses an arbitrary number suffix instead of describing the user interaction.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something specific such as 'share_product' based on the channel and item parameters.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "login",
+    "param_name": null,
+    "related_event": "user_signed_in",
+    "severity": "high",
+    "evidence": "Events login and user_signed_in both record a returning user signing in.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate into a single event and deprecate the duplicate.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "order_refunded",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 2 of 14 `order_refunded` events.",
+    "event_ids": [
+     "evt_0070",
+     "evt_0220"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `order_refunded` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_path",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The page_path parameter has the value \"null\" which indicates a broken URL resolution.",
+    "event_ids": [
+     "evt_0195",
+     "evt_0224"
+    ],
+    "suggested_fix": "Fix the front-end tracking implementation to pass the actual URL path instead of the string \"null\".",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The transaction_id value is 'N/A' which is a placeholder rather than a unique order ID.",
+    "event_ids": [
+     "evt_0016"
+    ],
+    "suggested_fix": "Ensure the order confirmation system dynamically populates a valid, unique transaction ID instead of a fallback string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"64.95\" was sent in 1 of 12 `refund` events.",
+    "event_ids": [
+     "evt_0179"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "refund",
+    "param_name": null,
+    "related_event": "order_refunded",
+    "severity": "high",
+    "evidence": "Events refund and order_refunded both record an order being refunded.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate into a single event and deprecate the duplicate.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "sign_up",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `method` is missing in 1 of 14 `sign_up` events.",
+    "event_ids": [
+     "evt_0028"
+    ],
+    "suggested_fix": "Send `method` (string) with every `sign_up` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `item_name` is missing in 2 of 12 `view_item` events.",
+    "event_ids": [
+     "evt_0100",
+     "evt_0103"
+    ],
+    "suggested_fix": "Send `item_name` (string) with every `view_item` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`price` should be number but \"24.95\" was sent in 1 of 12 `view_item` events.",
+    "event_ids": [
+     "evt_0117"
+    ],
+    "suggested_fix": "Convert `price` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "file_download",
+    "param_name": "num",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter num is described vaguely as 'A number'.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to something descriptive like file_size_bytes or page_count.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_refunded",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`reason` is \"WRONG_ITEM\", which is not in the allowed list in 1 of 14 `order_refunded` events.",
+    "event_ids": [
+     "evt_0116"
+    ],
+    "suggested_fix": "Send one of: damaged, wrong_item, changed_mind.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"eur\", which is not in the allowed list in 2 of 10 `purchase` events.",
+    "event_ids": [
+     "evt_0006",
+     "evt_0183"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "remove_from_cart",
+    "param_name": "item_id",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0189 contains NaN as the item_id string value.",
+    "event_ids": [
+     "evt_0189"
+    ],
+    "suggested_fix": "Ensure proper null-checking in the frontend code before sending the item SKU in remove_from_cart.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "video_start",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`video_start` was collected but is not in the plan in 1 of 1 `video_start` events.",
+    "event_ids": [
+     "evt_0208"
+    ],
+    "suggested_fix": "Add `video_start` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "view_item_list",
+    "param_name": "info",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name 'info' is too vague and does not describe what context or data it captures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to something descriptive like 'list_id' or 'list_name'.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "begin_checkout",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`app_version` was sent (for example \"3.2.1\") but is not in the plan in 1 of 12 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0041"
+    ],
+    "suggested_fix": "Add `app_version` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [
+   {
+    "task_id": "impact",
+    "event_names": [],
+    "attempts": 3,
+    "error": "TransientLLMError: Gemini error 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+   }
+  ],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

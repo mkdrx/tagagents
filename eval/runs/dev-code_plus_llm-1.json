@@ -1,0 +1,286 @@
+{
+ "system": "code_plus_llm",
+ "dataset": "dev",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 15.613420000000133,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 9351,
+   "output_tokens": 796,
+   "seconds": 15.610722299999907
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 231,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "purchase",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 2 of 13 `purchase` events.",
+    "event_ids": [
+     "evt_0177",
+     "evt_0226"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "is_first_order",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `is_first_order` is missing in 1 of 13 `purchase` events.",
+    "event_ids": [
+     "evt_0214"
+    ],
+    "suggested_fix": "Send `is_first_order` (boolean) with every `purchase` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "login",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `method` is missing in 2 of 10 `login` events.",
+    "event_ids": [
+     "evt_0011",
+     "evt_0175"
+    ],
+    "suggested_fix": "Send `method` (string) with every `login` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "login",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`login` was sent without analytics_storage in 2 of 10 `login` events.",
+    "event_ids": [
+     "evt_0073",
+     "evt_0143"
+    ],
+    "suggested_fix": "Block `login` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "login",
+    "param_name": "app_version",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`app_version` was sent (for example \"3.2.1\") but is not in the plan in 2 of 10 `login` events.",
+    "event_ids": [
+     "evt_0074",
+     "evt_0078"
+    ],
+    "suggested_fix": "Add `app_version` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "remove_from_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"2\" was sent in 2 of 11 `remove_from_cart` events.",
+    "event_ids": [
+     "evt_0049",
+     "evt_0172"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`item_count` should be integer but \"1\" was sent in 1 of 14 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0010"
+    ],
+    "suggested_fix": "Convert `item_count` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "sign_up",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`method` is \"GOOGLE\", which is not in the allowed list in 1 of 12 `sign_up` events.",
+    "event_ids": [
+     "evt_0109"
+    ],
+    "suggested_fix": "Send one of: email, google, apple.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `marketing_opt_in` is missing in 1 of 12 `sign_up` events.",
+    "event_ids": [
+     "evt_0186"
+    ],
+    "suggested_fix": "Send `marketing_opt_in` (boolean) with every `sign_up` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "share",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`channel` is \"COPY_LINK\", which is not in the allowed list in 1 of 10 `share` events.",
+    "event_ids": [
+     "evt_0077"
+    ],
+    "suggested_fix": "Send one of: whatsapp, email, copy_link.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "search",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`results_count` should be integer but \"58\" was sent in 1 of 13 `search` events.",
+    "event_ids": [
+     "evt_0107"
+    ],
+    "suggested_fix": "Convert `results_count` to integer before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`chat_opened` was collected but is not in the plan in 1 of 1 `chat_opened` events.",
+    "event_ids": [
+     "evt_0114"
+    ],
+    "suggested_fix": "Add `chat_opened` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "event_12",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name event_12 does not indicate what user action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something descriptive like file_download.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "add_to_cart",
+    "param_name": "val2",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter name val2 is unclear and does not clearly specify what it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to quantity to match standard ecommerce tracking.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "generate_lead",
+    "param_name": "data1",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name data1 is ambiguous and does not describe the form type or content.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to form_type or form_name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "view_item",
+    "param_name": null,
+    "related_event": "product_view",
+    "severity": "high",
+    "evidence": "Events view_item and product_view both record product detail page views.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate into a single standard view_item event and remove product_view.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "newsletter_signup",
+    "param_name": null,
+    "related_event": "newsletter_subscribe",
+    "severity": "medium",
+    "evidence": "Events newsletter_signup and newsletter_subscribe record the same user action under different names.",
+    "event_ids": [],
+    "suggested_fix": "Choose one event name, such as newsletter_signup, and deprecate the other.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "begin_checkout",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The checkout value parameter contains a negative amount -49.95.",
+    "event_ids": [
+     "evt_0189"
+    ],
+    "suggested_fix": "Ensure checkout values are always positive numbers.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "search",
+    "param_name": "search_term",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The search_term parameter contains placeholder text [object Object].",
+    "event_ids": [
+     "evt_0122"
+    ],
+    "suggested_fix": "Fix frontend code to prevent serialization objects from being passed as search terms.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

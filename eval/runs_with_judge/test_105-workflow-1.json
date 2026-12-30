@@ -1,0 +1,340 @@
+{
+ "system": "workflow",
+ "dataset": "test_105",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 71.05061999999998,
+ "seconds_throttled": 42.876000000000204,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1406,
+   "output_tokens": 133,
+   "seconds": 1.0564253999996254
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 859,
+   "output_tokens": 249,
+   "seconds": 1.9594701000000896
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 681,
+   "output_tokens": 138,
+   "seconds": 2.3821187999997164
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2582,
+   "output_tokens": 281,
+   "seconds": 3.399987599999804
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1930,
+   "output_tokens": 138,
+   "seconds": 1.9707999000002019
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2815,
+   "output_tokens": 9,
+   "seconds": 6.614439299999958
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2666,
+   "output_tokens": 9,
+   "seconds": 0.9795595999999023
+  },
+  {
+   "purpose": "JudgeOutput",
+   "input_tokens": 1343,
+   "output_tokens": 348,
+   "seconds": 1.6088857999998254
+  },
+  {
+   "purpose": "ImpactOutput",
+   "input_tokens": 1341,
+   "output_tokens": 788,
+   "seconds": 5.826912699999866
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 229,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "login",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`login` was sent without analytics_storage in 2 of 13 `login` events.",
+    "event_ids": [
+     "evt_0029",
+     "evt_0181"
+    ],
+    "suggested_fix": "Block `login` until analytics_storage is granted.",
+    "business_impact": "User authentication attribution fails privacy compliance checks and risks data dropping in strict consent mode setups.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "page_view",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 14 `page_view` events.",
+    "event_ids": [
+     "evt_0064"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": "Paid search campaign attribution will drop conversion paths due to unconsented gclid transmission.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name \"action_b\" does not indicate what specific action or cart operation it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something descriptive like remove_from_cart to clearly indicate the user action.",
+    "business_impact": "Product analysts will misinterpret user engagement data because the generic event name provides no context on user behavior.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_payment_info",
+    "param_name": "payment_type",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `payment_type` is missing in 1 of 10 `add_payment_info` events.",
+    "event_ids": [
+     "evt_0046"
+    ],
+    "suggested_fix": "Send `payment_type` (string) with every `add_payment_info` event.",
+    "business_impact": "The checkout funnel drop-off analysis becomes incomplete because payment method usage cannot be segmented accurately.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_completed",
+    "param_name": "is_first_order",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`is_first_order` should be boolean but \"false\" was sent in 2 of 13 `order_completed` events.",
+    "event_ids": [
+     "evt_0024",
+     "evt_0075"
+    ],
+    "suggested_fix": "Convert `is_first_order` to boolean before sending it.",
+    "business_impact": "Customer lifetime value and new-versus-returning revenue reports will misclassify buyers due to string formatting of boolean flags.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_completed",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"140.95\" was sent in 2 of 13 `order_completed` events.",
+    "event_ids": [
+     "evt_0051",
+     "evt_0143"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": "Total revenue dashboards and ROAS calculations will underreport or fail to aggregate transaction values properly.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"177.95\" was sent in 2 of 12 `purchase` events.",
+    "event_ids": [
+     "evt_0060",
+     "evt_0185"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": "E-commerce revenue metrics and ROAS calculations will break or exclude transactions due to string-encoded values.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `marketing_opt_in` is missing in 1 of 10 `sign_up` events.",
+    "event_ids": [
+     "evt_0222"
+    ],
+    "suggested_fix": "Send `marketing_opt_in` (boolean) with every `sign_up` event.",
+    "business_impact": "Email marketing subscriber growth reports will undercount opt-ins, risking compliance and inaccurate audience sizing.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "site_search",
+    "param_name": null,
+    "related_event": "search",
+    "severity": "high",
+    "evidence": "Events 'site_search' and 'search' both record the user submitting a site search with identical parameters.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate 'site_search' and 'search' into a single standard event name.",
+    "business_impact": "Search query performance reports will suffer from inflated event counts and split user behavior data across duplicate events.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "step_x",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `value` is missing in 2 of 13 `step_x` events.",
+    "event_ids": [
+     "evt_0032",
+     "evt_0130"
+    ],
+    "suggested_fix": "Send `value` (number) with every `step_x` event.",
+    "business_impact": "Funnel step valuation reports will be missing critical financial metrics for optimization decisions.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "step_x",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name \"step_x\" does not describe which checkout or funnel step is being measured.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to reflect the actual funnel step, such as checkout_progress or select_shipping.",
+    "business_impact": "Checkout funnel drop-off reports become unreadable since step progression cannot be mapped to specific pages or actions.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The price parameter contains an impossible negative value of -1.0.",
+    "event_ids": [
+     "evt_0132"
+    ],
+    "suggested_fix": "Update the price extraction logic to ensure prices cannot fall below zero.",
+    "business_impact": "Catalog pricing analytics and margin reports will be distorted by mathematically impossible negative values.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`chat_opened` was collected but is not in the plan in 2 of 2 `chat_opened` events.",
+    "event_ids": [
+     "evt_0192",
+     "evt_0208"
+    ],
+    "suggested_fix": "Add `chat_opened` to the plan or remove the tag.",
+    "business_impact": "Support engagement analytics will lack standardized tracking plans, leading to unmonitored chat performance in standard dashboards.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name \"click_2\" is ambiguous and does not describe what user action or element is being clicked.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to a more descriptive name such as \"share\" or \"element_click\" based on its parameters.",
+    "business_impact": "Click-through rate optimization reports become unactionable because the specific UI element clicked is unknown.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "newsletter_signup",
+    "param_name": "placement",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`placement` is \"CHECKOUT\", which is not in the allowed list in 1 of 13 `newsletter_signup` events.",
+    "event_ids": [
+     "evt_0179"
+    ],
+    "suggested_fix": "Send one of: footer, popup, checkout.",
+    "business_impact": "The newsletter placement report will show fragmented or uncategorized rows due to unexpected casing.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_path",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The page_path parameter has the string value \"null\" instead of a valid URL path.",
+    "event_ids": [
+     "evt_0155"
+    ],
+    "suggested_fix": "Fix the tracking implementation to prevent sending string literal \"null\" as the page path.",
+    "business_impact": "Content and page performance reports will group valid page views under an invalid literal string path.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"gbp\", which is not in the allowed list in 2 of 14 `view_item` events.",
+    "event_ids": [
+     "evt_0003",
+     "evt_0015"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": "Currency conversion and multi-region revenue aggregation reports will fail to parse lowercase currency codes.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The item_name parameter contains the text \"asdf asdf\" instead of a real product name.",
+    "event_ids": [
+     "evt_0026",
+     "evt_0094"
+    ],
+    "suggested_fix": "Fix the product naming logic in the data layer to send the correct product name instead of keyboard mash text.",
+    "business_impact": "Product catalog performance reports will skew item-level popularity metrics with test or junk data strings.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "purchase",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`user_type` was sent (for example \"guest\") but is not in the plan in 2 of 12 `purchase` events.",
+    "event_ids": [
+     "evt_0006",
+     "evt_0171"
+    ],
+    "suggested_fix": "Add `user_type` to the plan or stop sending it.",
+    "business_impact": "Customer segmentation reports will leave undocumented user types out of custom audience builders.",
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

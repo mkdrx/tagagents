@@ -1,0 +1,267 @@
+{
+ "system": "code_plus_llm",
+ "dataset": "hard_402",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 5.900281200000109,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 11823,
+   "output_tokens": 632,
+   "seconds": 1.9212263000001712,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 271,
+  "findings": [
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_delivered",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"32.49\" was sent in 2 of 12 `order_delivered` events.",
+    "event_ids": [
+     "evt_0031",
+     "evt_0267"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_delivered",
+    "param_name": "shipping_tier",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`shipping_tier` is \"EXPRESS\", which is not in the allowed list in 1 of 12 `order_delivered` events.",
+    "event_ids": [
+     "evt_0035"
+    ],
+    "suggested_fix": "Send one of: standard, express, pickup.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "interaction_3",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`interaction_3` was sent without analytics_storage in 1 of 12 `interaction_3` events.",
+    "event_ids": [
+     "evt_0013"
+    ],
+    "suggested_fix": "Block `interaction_3` until analytics_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "sign_in",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `method` is missing in 2 of 11 `sign_in` events.",
+    "event_ids": [
+     "evt_0032",
+     "evt_0045"
+    ],
+    "suggested_fix": "Send `method` (string) with every `sign_in` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "generate_lead",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`user_type` was sent (for example \"guest\") but is not in the plan in 2 of 14 `generate_lead` events.",
+    "event_ids": [
+     "evt_0102",
+     "evt_0140"
+    ],
+    "suggested_fix": "Add `user_type` to the plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "refund_request",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 2 of 12 `refund_request` events.",
+    "event_ids": [
+     "evt_0069",
+     "evt_0155"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `refund_request` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund_request",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"167.49\" was sent in 2 of 12 `refund_request` events.",
+    "event_ids": [
+     "evt_0173",
+     "evt_0224"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`marketing_opt_in` should be boolean but \"true\" was sent in 2 of 13 `sign_up` events.",
+    "event_ids": [
+     "evt_0157",
+     "evt_0240"
+    ],
+    "suggested_fix": "Convert `marketing_opt_in` to boolean before sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 13 `sign_up` events.",
+    "event_ids": [
+     "evt_0222"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`currency` is \"gbp\", which is not in the allowed list in 1 of 10 `view_item` events.",
+    "event_ids": [
+     "evt_0018"
+    ],
+    "suggested_fix": "Send one of: EUR, USD, GBP.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 2 of 10 `purchase` events.",
+    "event_ids": [
+     "evt_0144",
+     "evt_0201"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `purchase` event.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "promo_banner_click",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`promo_banner_click` was collected but is not in the plan in 2 of 2 `promo_banner_click` events.",
+    "event_ids": [
+     "evt_0024",
+     "evt_0095"
+    ],
+    "suggested_fix": "Add `promo_banner_click` to the plan or remove the tag.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "interaction_3",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name interaction_3 is generic and does not describe what specific user action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something descriptive like share_product or social_share.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "consent_update",
+    "param_name": "var_c",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter name var_c is an unclear abbreviation that does not indicate it stores the consent source or banner location.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to consent_source or banner_location.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "newsletter_signup",
+    "param_name": "attr_2",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter name attr_2 is an ambiguous label that fails to explain it represents the signup location.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to signup_location or form_location.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Quantity of 850,000 in event evt_0233 exceeds the maximum school and club order limit of 1,000 units.",
+    "event_ids": [
+     "evt_0233"
+    ],
+    "suggested_fix": "Verify client-side validation for cart quantity inputs to prevent unrealistic values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_payment_info",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Cart value of 12,450.0 in event evt_0269 is an implausibly large amount for standard payment processing.",
+    "event_ids": [
+     "evt_0269"
+    ],
+    "suggested_fix": "Check checkout calculation logic to ensure cart totals reflect correct currency formatting and amounts.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

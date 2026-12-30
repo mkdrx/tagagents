@@ -1,0 +1,210 @@
+{
+ "system": "single_llm",
+ "dataset": "final_204",
+ "repeat": 3,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 9.793915999999967,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 15742,
+   "output_tokens": 1573,
+   "seconds": 9.792636099999982,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 233,
+  "findings": [
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "promo_banner_click",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name promo_banner_click is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0008"
+    ],
+    "suggested_fix": "Remove the undocumented event or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter item_count was sent as string instead of integer.",
+    "event_ids": [
+     "evt_0013",
+     "evt_0047"
+    ],
+    "suggested_fix": "Send item_count as an integer without quotes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "file_download",
+    "param_name": "file_size_kb",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter file_size_kb was sent as string instead of integer.",
+    "event_ids": [
+     "evt_0121"
+    ],
+    "suggested_fix": "Send file_size_kb as a numeric integer.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value was sent as string instead of number.",
+    "event_ids": [
+     "evt_0043"
+    ],
+    "suggested_fix": "Send value as a numeric type rather than a string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "refund",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter reason contained uppercase value DAMAGED instead of allowed lowercase values.",
+    "event_ids": [
+     "evt_0156"
+    ],
+    "suggested_fix": "Ensure reason values match the allowed values in lowercase.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "generate_lead",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0167"
+    ],
+    "suggested_fix": "Withhold gclid when ad_storage consent is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "registration_complete",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was collected despite ad_storage consent being denied.",
+    "event_ids": [
+     "evt_0041",
+     "evt_0206"
+    ],
+    "suggested_fix": "Do not include gclid when ad_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent when ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0060"
+    ],
+    "suggested_fix": "Block gclid collection when ad_storage is not granted.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "file_download",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter user_type is not defined in the plan for file_download.",
+    "event_ids": [
+     "evt_0144",
+     "evt_0191"
+    ],
+    "suggested_fix": "Remove the undocumented parameter or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter price was sent with an impossible negative value of -1.0.",
+    "event_ids": [
+     "evt_0063"
+    ],
+    "suggested_fix": "Ensure unit prices are positive numbers.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_name contained placeholder text asdf asdf.",
+    "event_ids": [
+     "evt_0146"
+    ],
+    "suggested_fix": "Populate item_name with actual product catalog names.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "refund",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter transaction_id was sent with leftover placeholder value undefined.",
+    "event_ids": [
+     "evt_0227"
+    ],
+    "suggested_fix": "Ensure a valid order ID string is populated.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name action_b does not clearly indicate what user action is being measured.",
+    "event_ids": [],
+    "suggested_fix": "Rename event to a descriptive standard like remove_from_cart.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

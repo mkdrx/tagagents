@@ -1,0 +1,262 @@
+{
+ "system": "single_llm",
+ "dataset": "final_201",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 20.811180400000012,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 15830,
+   "output_tokens": 2046,
+   "seconds": 8.289345099999991
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 223,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent with ad_storage denied.",
+    "event_ids": [
+     "evt_0021"
+    ],
+    "suggested_fix": "Do not include gclid when ad_storage consent is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter marketing_opt_in received a string instead of a boolean.",
+    "event_ids": [
+     "evt_0016"
+    ],
+    "suggested_fix": "Send marketing_opt_in as a boolean value.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "login",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter method received uppercase values like GOOGLE or EMAIL.",
+    "event_ids": [
+     "evt_0131",
+     "evt_0162"
+    ],
+    "suggested_fix": "Ensure login method values are lowercase to match allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "wishlist_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event wishlist_add is not present in the tracking plan.",
+    "event_ids": [
+     "evt_0034"
+    ],
+    "suggested_fix": "Add wishlist_add to the tracking plan or remove it from tracking.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "purchase",
+    "param_name": null,
+    "related_event": "order_completed",
+    "severity": "high",
+    "evidence": "Events purchase and order_completed record the same order confirmation action.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate purchase and order_completed into a single event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "add_to_cart",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter item_name received placeholder text TODO.",
+    "event_ids": [
+     "evt_0011",
+     "evt_0057"
+    ],
+    "suggested_fix": "Replace placeholder item names with real product titles.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter currency received lowercase values instead of uppercase ISO codes.",
+    "event_ids": [
+     "evt_0100",
+     "evt_0161"
+    ],
+    "suggested_fix": "Ensure currency values are uppercase.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter price received an impossible negative value of -1.0.",
+    "event_ids": [
+     "evt_0056"
+    ],
+    "suggested_fix": "Ensure item prices are non-negative numbers.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter quantity is missing from add_to_cart events.",
+    "event_ids": [
+     "evt_0097",
+     "evt_0223"
+    ],
+    "suggested_fix": "Always include the quantity parameter in add_to_cart events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "view_item_list",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_count was sent as a string instead of an integer.",
+    "event_ids": [
+     "evt_0144",
+     "evt_0188"
+    ],
+    "suggested_fix": "Send item_count as an integer value.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "view_item_list",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter ab_variant is not defined in the tracking plan for view_item_list.",
+    "event_ids": [
+     "evt_0085",
+     "evt_0094"
+    ],
+    "suggested_fix": "Add ab_variant to the tracking plan or stop sending it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "refund",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter transaction_id received the string undefined instead of a real ID.",
+    "event_ids": [
+     "evt_0111",
+     "evt_0202"
+    ],
+    "suggested_fix": "Ensure valid transaction IDs are passed to refund events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter value received a string instead of a number.",
+    "event_ids": [
+     "evt_0177"
+    ],
+    "suggested_fix": "Send refund values as numeric types.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "order_completed",
+    "param_name": "coupon",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Optional coupon parameter was omitted entirely instead of excluded or populated, though required parameters are present.",
+    "event_ids": [
+     "evt_0086"
+    ],
+    "suggested_fix": "Ensure coupon parameter is included when applicable.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name click_2 is unclear and does not specify what is being clicked.",
+    "event_ids": [],
+    "suggested_fix": "Rename click_2 to a descriptive name like share_click.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "step_x",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name step_x does not indicate which checkout or funnel step it represents.",
+    "event_ids": [],
+    "suggested_fix": "Rename step_x to a specific checkout step name like checkout_progress.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "newsletter_signup",
+    "param_name": "field_3",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name field_3 is unclear and does not describe its purpose.",
+    "event_ids": [],
+    "suggested_fix": "Rename field_3 to location or source.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

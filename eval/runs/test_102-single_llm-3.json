@@ -1,0 +1,24 @@
+{
+ "system": "single_llm",
+ "dataset": "test_102",
+ "repeat": 3,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 14.479255100000046,
+ "seconds_throttled": 0.0,
+ "calls": [],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 234,
+  "findings": [],
+  "gaps": [
+   {
+    "task_id": "single_call",
+    "event_names": [],
+    "attempts": 3,
+    "error": "Gemini error 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+   }
+  ],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

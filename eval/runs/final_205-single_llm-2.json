@@ -1,0 +1,194 @@
+{
+ "system": "single_llm",
+ "dataset": "final_205",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 18.40476480000001,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 16068,
+   "output_tokens": 1462,
+   "seconds": 3.297136999999992,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 235,
+  "findings": [
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "file_download",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Parameter ab_variant is present in the event but not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0148"
+    ],
+    "suggested_fix": "Remove the undocumented parameter ab_variant or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "purchase",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Value 'gbp' does not match the allowed casing in allowed_values ['EUR', 'USD', 'GBP'].",
+    "event_ids": [
+     "evt_0032"
+    ],
+    "suggested_fix": "Send currency values in uppercase matching the allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter marketing_opt_in received a string instead of a boolean.",
+    "event_ids": [
+     "evt_0202"
+    ],
+    "suggested_fix": "Send marketing_opt_in as a boolean value without quotes.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter quantity received a string instead of an integer.",
+    "event_ids": [
+     "evt_0223"
+    ],
+    "suggested_fix": "Send quantity as an integer value.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter value received a string instead of a number.",
+    "event_ids": [
+     "evt_0230"
+    ],
+    "suggested_fix": "Send value as a numeric type.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_title",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter page_title has a placeholder value '{{Page Title}}'.",
+    "event_ids": [
+     "evt_0007"
+    ],
+    "suggested_fix": "Replace the placeholder with the actual dynamic document title.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter item_name contains test placeholder text 'asdf asdf'.",
+    "event_ids": [
+     "evt_0062",
+     "evt_0157"
+    ],
+    "suggested_fix": "Ensure the correct product name is dynamically populated.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter price contains an impossible negative amount -1.0.",
+    "event_ids": [
+     "evt_0220"
+    ],
+    "suggested_fix": "Ensure item prices are non-negative.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event chat_opened is collected but not present in the tracking plan.",
+    "event_ids": [
+     "evt_0037",
+     "evt_0165"
+    ],
+    "suggested_fix": "Add the chat_opened event to the tracking plan or stop collecting it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "file_download",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event file_download was sent while analytics_storage consent was denied.",
+    "event_ids": [
+     "evt_0022",
+     "evt_0215"
+    ],
+    "suggested_fix": "Respect user consent and prevent file_download from firing when analytics_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event name action_b is unclear and does not describe what user action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to clearly describe the cart action being performed.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "refund",
+    "param_name": null,
+    "related_event": "order_refunded",
+    "severity": "low",
+    "evidence": "Events refund and order_refunded record the same user action under different names.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate refund and order_refunded into a single event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}

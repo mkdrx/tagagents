@@ -1,0 +1,349 @@
+{
+ "system": "workflow",
+ "dataset": "final_202",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 32.08293880000019,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2097,
+   "output_tokens": 135,
+   "seconds": 1.2839696000000913
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1330,
+   "output_tokens": 238,
+   "seconds": 1.3403744000002007
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 3062,
+   "output_tokens": 150,
+   "seconds": 1.4336017000000538
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2266,
+   "output_tokens": 9,
+   "seconds": 1.6183178000001135
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2421,
+   "output_tokens": 146,
+   "seconds": 1.6938132999998743
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 627,
+   "output_tokens": 343,
+   "seconds": 4.609895099999903
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 837,
+   "output_tokens": 9,
+   "seconds": 6.928229900000133
+  },
+  {
+   "purpose": "JudgeOutput",
+   "input_tokens": 1745,
+   "output_tokens": 420,
+   "seconds": 8.510643600000094
+  },
+  {
+   "purpose": "ImpactOutput",
+   "input_tokens": 1404,
+   "output_tokens": 855,
+   "seconds": 10.000317600000017
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 237,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "purchase",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 11 `purchase` events.",
+    "event_ids": [
+     "evt_0217"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": "The organization faces severe privacy and legal compliance risks by holding and sharing ad tracking identifiers without required user consent.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "refund",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`refund` was sent without analytics_storage in 1 of 14 `refund` events.",
+    "event_ids": [
+     "evt_0003"
+    ],
+    "suggested_fix": "Block `refund` until analytics_storage is granted.",
+    "business_impact": "The organization faces severe legal and regulatory liabilities by collecting analytics data for refund events without proper user consent.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "action_b",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"4\" was sent in 2 of 11 `action_b` events.",
+    "event_ids": [
+     "evt_0175",
+     "evt_0232"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": "E-commerce and inventory volume calculations fail to aggregate string values correctly, corrupting product performance reports.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name action_b is completely uninformative to an analyst.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to remove_from_cart to accurately reflect the tracked user action.",
+    "business_impact": "Core conversion funnels become uninterpretable because analysts cannot determine what user behavior the generic event name represents.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "consent_update",
+    "param_name": "source",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `source` is missing in 1 of 14 `consent_update` events.",
+    "event_ids": [
+     "evt_0194"
+    ],
+    "suggested_fix": "Send `source` (string) with every `consent_update` event.",
+    "business_impact": "Consent management analytics lose source attribution, making it impossible to audit where privacy preferences were collected.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "file_download",
+    "param_name": "file_size_kb",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `file_size_kb` is missing in 1 of 10 `file_download` events.",
+    "event_ids": [
+     "evt_0176"
+    ],
+    "suggested_fix": "Send `file_size_kb` (integer) with every `file_download` event.",
+    "business_impact": "Resource utilization and site performance reports suffer from incomplete file size data, blinding teams to bandwidth usage trends.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_refunded",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"111.95\" was sent in 1 of 12 `order_refunded` events.",
+    "event_ids": [
+     "evt_0057"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": "Revenue reconciliation and financial reporting become inaccurate because string-formatted values fail proper numerical aggregation.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"40.49\" was sent in 2 of 11 `purchase` events.",
+    "event_ids": [
+     "evt_0131",
+     "evt_0196"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": "Total revenue and average order value metrics become corrupted in financial dashboards due to unparsed string amounts.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "purchase",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The transaction_id value is set to the placeholder string \"N/A\".",
+    "event_ids": [
+     "evt_0037",
+     "evt_0156"
+    ],
+    "suggested_fix": "Ensure the order ID is dynamically populated from the payment gateway instead of sending a placeholder.",
+    "business_impact": "Order deduplication and financial auditing fail because placeholder transaction identifiers prevent accurate mapping of purchases.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "sign_up",
+    "param_name": "marketing_opt_in",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `marketing_opt_in` is missing in 1 of 10 `sign_up` events.",
+    "event_ids": [
+     "evt_0221"
+    ],
+    "suggested_fix": "Send `marketing_opt_in` (boolean) with every `sign_up` event.",
+    "business_impact": "CRM segmentation and email marketing campaigns lose crucial user consent data, risking illegal communication with unsubscribed users.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "generate_lead",
+    "param_name": "misc",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter misc is vague and does not tell an analyst what data it contains.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to a descriptive name or remove it if not needed.",
+    "business_impact": "Lead generation optimization decisions rely on guesswork because vague parameter names conceal the true context of submitted data.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "newsletter_signup",
+    "param_name": "field_3",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter field_3 does not describe what it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to location or signup_location to clearly indicate where the signup occurred.",
+    "business_impact": "Analysts misinterpret or ignore ambiguous form fields, leading to flawed insights in newsletter subscription and audience acquisition reports.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "order_refunded",
+    "param_name": null,
+    "related_event": "refund",
+    "severity": "medium",
+    "evidence": "Both order_refunded and refund record an order being refunded with identical parameters.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate into the standard refund event and remove order_refunded.",
+    "business_impact": "Refund totals are double-counted in financial reporting because parallel tracking streams record the exact same returns twice.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "search",
+    "param_name": "results_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0048 reported a negative results_count of -1.",
+    "event_ids": [
+     "evt_0048"
+    ],
+    "suggested_fix": "Fix the search results counting logic to prevent negative integer values.",
+    "business_impact": "Site search effectiveness metrics become skewed by invalid negative counts, degrading the reliability of UX search optimization reports.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "share",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`channel` is \"COPY_LINK\", which is not in the allowed list in 2 of 14 `share` events.",
+    "event_ids": [
+     "evt_0053",
+     "evt_0151"
+    ],
+    "suggested_fix": "Send one of: whatsapp, email, copy_link.",
+    "business_impact": "Social sharing channel performance reports mischaracterize specific sharing mechanisms due to unauthorized naming conventions.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "user_signed_in",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`method` is \"APPLE\", which is not in the allowed list in 1 of 11 `user_signed_in` events.",
+    "event_ids": [
+     "evt_0216"
+    ],
+    "suggested_fix": "Send one of: email, google, apple.",
+    "business_impact": "Authentication method breakdowns in user acquisition and security reports become skewed and miscategorize Apple logins.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "user_signed_in",
+    "param_name": null,
+    "related_event": "login",
+    "severity": "medium",
+    "evidence": "Both user_signed_in and login record an existing user signing in.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate into the standard login event and remove user_signed_in.",
+    "business_impact": "User authentication metrics are artificially inflated and fragmented across duplicate events, distorting active user growth dashboards.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The item_name value \"asdf asdf\" appears to be test keyboard smashing rather than a real product name.",
+    "event_ids": [
+     "evt_0093"
+    ],
+    "suggested_fix": "Ensure production tracking only sends valid product names corresponding to the item SKU.",
+    "business_impact": "Merchandising and product recommendation algorithms make poor stocking decisions influenced by test data disguised as real product names.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "wishlist_add",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`wishlist_add` was collected but is not in the plan in 2 of 2 `wishlist_add` events.",
+    "event_ids": [
+     "evt_0102",
+     "evt_0137"
+    ],
+    "suggested_fix": "Add `wishlist_add` to the plan or remove the tag.",
+    "business_impact": "Product engagement dashboards ignore unmapped wishlist events, leading to flawed assessments of catalog interest and user intent.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`ab_variant` was sent (for example \"B\") but is not in the plan in 2 of 11 `page_view` events.",
+    "event_ids": [
+     "evt_0065",
+     "evt_0224"
+    ],
+    "suggested_fix": "Add `ab_variant` to the plan or stop sending it.",
+    "business_impact": "A/B testing analysis reports fail to capture variant performance accurately because undocumented parameters are ignored by standard funnels.",
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

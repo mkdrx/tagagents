@@ -1,0 +1,1912 @@
+{
+ "system": "workflow",
+ "dataset": "final_203",
+ "repeat": 2,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 15.218850099999997,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 605,
+   "output_tokens": 239,
+   "seconds": 1.149183999999991,
+   "step": 21
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 899,
+   "output_tokens": 131,
+   "seconds": 1.5866227999999865,
+   "step": 22
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2854,
+   "output_tokens": 287,
+   "seconds": 2.830792299999999,
+   "step": 25
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2652,
+   "output_tokens": 147,
+   "seconds": 2.9196950999999984,
+   "step": 26
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 2103,
+   "output_tokens": 142,
+   "seconds": 4.771492999999992,
+   "step": 23
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1370,
+   "output_tokens": 263,
+   "seconds": 5.272027699999995,
+   "step": 27
+  },
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 1849,
+   "output_tokens": 9,
+   "seconds": 1.4515617999999932,
+   "step": 28
+  },
+  {
+   "purpose": "JudgeOutput",
+   "input_tokens": 1861,
+   "output_tokens": 442,
+   "seconds": 2.4275717000000014,
+   "step": 29
+  },
+  {
+   "purpose": "ImpactOutput",
+   "input_tokens": 1504,
+   "output_tokens": 869,
+   "seconds": 2.8780605000000037,
+   "step": 30
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 224,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`action_b` was sent without analytics_storage in 1 of 14 `action_b` events.",
+    "event_ids": [
+     "evt_0025"
+    ],
+    "suggested_fix": "Block `action_b` until analytics_storage is granted.",
+    "business_impact": "Collecting action_b data without analytics storage creates a direct legal and privacy compliance risk of processing unauthorized user data.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "registration_complete",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "critical",
+    "evidence": "`gclid` was sent without ad_storage in 1 of 11 `registration_complete` events.",
+    "event_ids": [
+     "evt_0010"
+    ],
+    "suggested_fix": "Block `gclid` until ad_storage is granted.",
+    "business_impact": "Transmitting advertising identifiers without ad storage consent introduces legal and regulatory compliance risks regarding user tracking consent.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "action_b",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"1\" was sent in 2 of 14 `action_b` events.",
+    "event_ids": [
+     "evt_0064",
+     "evt_0174"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": "E-commerce quantity metrics in performance dashboards miscalculate item volume and average order values due to string formatting.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name action_b is non-descriptive and obscures what user interaction it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to remove_from_cart to clearly describe the cart action being performed.",
+    "business_impact": "Stakeholders cannot interpret user interaction dashboards because non-descriptive event names obscure core business actions.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "add_to_cart",
+    "param_name": "quantity",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`quantity` should be integer but \"1\" was sent in 2 of 11 `add_to_cart` events.",
+    "event_ids": [
+     "evt_0052",
+     "evt_0085"
+    ],
+    "suggested_fix": "Convert `quantity` to integer before sending it.",
+    "business_impact": "Cart volume metrics become skewed in product performance reports because string quantities break numerical aggregations.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_to_cart",
+    "param_name": "item_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `item_id` is missing in 2 of 11 `add_to_cart` events.",
+    "event_ids": [
+     "evt_0134",
+     "evt_0206"
+    ],
+    "suggested_fix": "Send `item_id` (string) with every `add_to_cart` event.",
+    "business_impact": "Product performance reports lose specific item visibility for cart additions, preventing accurate merchandising analysis.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "begin_checkout",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `currency` is missing in 2 of 14 `begin_checkout` events.",
+    "event_ids": [
+     "evt_0032",
+     "evt_0070"
+    ],
+    "suggested_fix": "Send `currency` (string) with every `begin_checkout` event.",
+    "business_impact": "Checkout drop-off and currency-specific revenue reports fail to aggregate properly, obscuring regional sales performance.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "order_refunded",
+    "param_name": null,
+    "related_event": "refund",
+    "severity": "high",
+    "evidence": "Both order_refunded and refund track returned orders using identical parameters transaction_id, value, currency, and reason.",
+    "event_ids": [],
+    "suggested_fix": "Remove one of the duplicate events and standardize on the GA4 recommended refund event name.",
+    "business_impact": "Refund analytics inflate total return counts by recording duplicate events across redundant tracking schemas.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_title",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event contains a template placeholder string '{{Page Title}}' instead of a real document title.",
+    "event_ids": [
+     "evt_0023",
+     "evt_0196"
+    ],
+    "suggested_fix": "Update the tag management configuration to pull the dynamic page title correctly.",
+    "business_impact": "Content and behavior flow reports group all pages under a literal template placeholder, ruining site section analysis.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "page_view",
+    "param_name": "page_path",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event sends the literal string 'null' instead of a valid URL path.",
+    "event_ids": [
+     "evt_0127",
+     "evt_0211"
+    ],
+    "suggested_fix": "Fix the tracking implementation to prevent passing string 'null' for missing path values.",
+    "business_impact": "Page path reports aggregate traffic under a literal null value, obscuring the actual top-performing landing pages.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "refund",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "`value` should be number but \"112.95\" was sent in 2 of 14 `refund` events.",
+    "event_ids": [
+     "evt_0118",
+     "evt_0171"
+    ],
+    "suggested_fix": "Convert `value` to number before sending it.",
+    "business_impact": "Financial revenue reporting miscalculates total refunds and distorts net revenue metrics due to string-encoded monetary values.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "refund",
+    "param_name": "transaction_id",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "The transaction_id parameter contains the placeholder string \"undefined\".",
+    "event_ids": [
+     "evt_0001",
+     "evt_0208"
+    ],
+    "suggested_fix": "Ensure the transaction ID is correctly populated with the real order identifier instead of \"undefined\".",
+    "business_impact": "Revenue reconciliation reports fail to match refunds with original purchases because placeholder transaction IDs are invalid.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "registration_complete",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Required parameter `method` is missing in 1 of 11 `registration_complete` events.",
+    "event_ids": [
+     "evt_0054"
+    ],
+    "suggested_fix": "Send `method` (string) with every `registration_complete` event.",
+    "business_impact": "Registration method reports become incomplete, hindering the accurate evaluation of acquisition channel effectiveness.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "sign_up",
+    "param_name": null,
+    "related_event": "registration_complete",
+    "severity": "high",
+    "evidence": "Both sign_up and registration_complete track account creation with identical parameters method, marketing_opt_in, and gclid.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate these into a single event, preferably using the standard GA4 event name sign_up.",
+    "business_impact": "Conversion dashboards double-count user sign-ups because duplicate registration events inflate acquisition metrics.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "add_payment_info",
+    "param_name": "pt",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter name 'pt' is an ambiguous abbreviation that fails to clearly indicate what it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to 'payment_type' to clearly describe the payment method being measured.",
+    "business_impact": "Payment analytics reports become uninterpretable due to cryptic abbreviations that hide specific transaction details.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "generate_lead",
+    "param_name": "misc",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Parameter misc is completely vague and does not indicate what specific information it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the parameter to something descriptive like form_location or lead_source.",
+    "business_impact": "Lead generation analysis suffers from ambiguous parameter definitions, leading to misinterpretations of user intent.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_refunded",
+    "param_name": "reason",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`reason` is \"WRONG_ITEM\", which is not in the allowed list in 1 of 11 `order_refunded` events.",
+    "event_ids": [
+     "evt_0138"
+    ],
+    "suggested_fix": "Send one of: damaged, wrong_item, changed_mind.",
+    "business_impact": "Refund reason analytics group return justifications incorrectly, preventing accurate product quality trend reporting.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "share",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`channel` is \"EMAIL\", which is not in the allowed list in 1 of 10 `share` events.",
+    "event_ids": [
+     "evt_0002"
+    ],
+    "suggested_fix": "Send one of: whatsapp, email, copy_link.",
+    "business_impact": "The share channel report splits email performance into separate invalid and valid rows, skewing campaign attribution.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "share",
+    "param_name": "channel",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "The channel value 'EMAIL' uses uppercase letters instead of matching the allowed lowercase tracking plan value 'email'.",
+    "event_ids": [
+     "evt_0002"
+    ],
+    "suggested_fix": "Ensure the tracking implementation sends the channel parameter in lowercase to match the defined schema.",
+    "business_impact": "Share channel reports split email performance metrics into duplicate rows caused by uppercase casing discrepancies.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "video_start",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "`video_start` was collected but is not in the plan in 1 of 1 `video_start` events.",
+    "event_ids": [
+     "evt_0104"
+    ],
+    "suggested_fix": "Add `video_start` to the plan or remove the tag.",
+    "business_impact": "Video engagement dashboards fail to surface unauthorized metrics until they are officially mapped into the tracking plan.",
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "page_view",
+    "param_name": "ab_variant",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "`ab_variant` was sent (for example \"B\") but is not in the plan in 2 of 10 `page_view` events.",
+    "event_ids": [
+     "evt_0036",
+     "evt_0037"
+    ],
+    "suggested_fix": "Add `ab_variant` to the plan or stop sending it.",
+    "business_impact": "A/B testing reports lack standardized tracking integration, making experiment performance evaluation difficult for analysts.",
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": {
+  "steps": [
+   {
+    "number": 0,
+    "node": "planner",
+    "task": null,
+    "attempt": 1,
+    "started": 0.0063501999999999725,
+    "ended": 0.006756800000005114,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [
+     {
+      "id": "exact:view_item_list",
+      "kind": "exact",
+      "event_names": [
+       "view_item_list"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:share",
+      "kind": "exact",
+      "event_names": [
+       "share"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:consent_update",
+      "kind": "exact",
+      "event_names": [
+       "consent_update"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:generate_lead",
+      "kind": "exact",
+      "event_names": [
+       "generate_lead"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:view_item",
+      "kind": "exact",
+      "event_names": [
+       "view_item"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:newsletter_signup",
+      "kind": "exact",
+      "event_names": [
+       "newsletter_signup"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:action_b",
+      "kind": "exact",
+      "event_names": [
+       "action_b"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:search",
+      "kind": "exact",
+      "event_names": [
+       "search"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:sign_up",
+      "kind": "exact",
+      "event_names": [
+       "sign_up"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:login",
+      "kind": "exact",
+      "event_names": [
+       "login"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:file_download",
+      "kind": "exact",
+      "event_names": [
+       "file_download"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:registration_complete",
+      "kind": "exact",
+      "event_names": [
+       "registration_complete"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:purchase",
+      "kind": "exact",
+      "event_names": [
+       "purchase"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:order_refunded",
+      "kind": "exact",
+      "event_names": [
+       "order_refunded"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:page_view",
+      "kind": "exact",
+      "event_names": [
+       "page_view"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:add_payment_info",
+      "kind": "exact",
+      "event_names": [
+       "add_payment_info"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:refund",
+      "kind": "exact",
+      "event_names": [
+       "refund"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:begin_checkout",
+      "kind": "exact",
+      "event_names": [
+       "begin_checkout"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:add_to_cart",
+      "kind": "exact",
+      "event_names": [
+       "add_to_cart"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "exact:video_start",
+      "kind": "exact",
+      "event_names": [
+       "video_start"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "naming:1",
+      "kind": "naming",
+      "event_names": [
+       "view_item_list",
+       "share",
+       "consent_update",
+       "generate_lead",
+       "view_item",
+       "newsletter_signup",
+       "action_b",
+       "search",
+       "sign_up",
+       "login"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "naming:2",
+      "kind": "naming",
+      "event_names": [
+       "file_download",
+       "registration_complete",
+       "purchase",
+       "order_refunded",
+       "page_view",
+       "add_payment_info",
+       "refund",
+       "begin_checkout",
+       "add_to_cart"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "values:1",
+      "kind": "values",
+      "event_names": [
+       "view_item_list",
+       "share",
+       "consent_update",
+       "generate_lead",
+       "view_item"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "values:2",
+      "kind": "values",
+      "event_names": [
+       "newsletter_signup",
+       "action_b",
+       "search",
+       "sign_up",
+       "login"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "values:3",
+      "kind": "values",
+      "event_names": [
+       "file_download",
+       "registration_complete",
+       "purchase",
+       "order_refunded",
+       "page_view"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "values:4",
+      "kind": "values",
+      "event_names": [
+       "add_payment_info",
+       "refund",
+       "begin_checkout",
+       "add_to_cart"
+      ],
+      "candidate": null,
+      "question": ""
+     },
+     {
+      "id": "duplicates",
+      "kind": "duplicates",
+      "event_names": [
+       "view_item_list",
+       "share",
+       "consent_update",
+       "generate_lead",
+       "view_item",
+       "newsletter_signup",
+       "action_b",
+       "search",
+       "sign_up",
+       "login",
+       "file_download",
+       "registration_complete",
+       "purchase",
+       "order_refunded",
+       "page_view",
+       "add_payment_info",
+       "refund",
+       "begin_checkout",
+       "add_to_cart"
+      ],
+      "candidate": null,
+      "question": ""
+     }
+    ],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 1,
+    "node": "worker",
+    "task": {
+     "id": "exact:view_item_list",
+     "kind": "exact",
+     "event_names": [
+      "view_item_list"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.008696400000005156,
+    "ended": 0.008775400000004652,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 2,
+    "node": "worker",
+    "task": {
+     "id": "exact:share",
+     "kind": "exact",
+     "event_names": [
+      "share"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.009106600000009735,
+    "ended": 0.009208400000005668,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:share#1",
+      "finding": {
+       "issue_type": "invalid_value",
+       "event_name": "share",
+       "param_name": "channel",
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "`channel` is \"EMAIL\", which is not in the allowed list in 1 of 10 `share` events.",
+       "event_ids": [
+        "evt_0002"
+       ],
+       "suggested_fix": "Send one of: whatsapp, email, copy_link.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 3,
+    "node": "worker",
+    "task": {
+     "id": "exact:consent_update",
+     "kind": "exact",
+     "event_names": [
+      "consent_update"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.009341100000000324,
+    "ended": 0.00939069999999731,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 4,
+    "node": "worker",
+    "task": {
+     "id": "exact:generate_lead",
+     "kind": "exact",
+     "event_names": [
+      "generate_lead"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.009679900000008956,
+    "ended": 0.009737100000009491,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 5,
+    "node": "worker",
+    "task": {
+     "id": "exact:view_item",
+     "kind": "exact",
+     "event_names": [
+      "view_item"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.009851100000005886,
+    "ended": 0.009962799999996719,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 6,
+    "node": "worker",
+    "task": {
+     "id": "exact:newsletter_signup",
+     "kind": "exact",
+     "event_names": [
+      "newsletter_signup"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.010069400000006112,
+    "ended": 0.01011650000000941,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 7,
+    "node": "worker",
+    "task": {
+     "id": "exact:action_b",
+     "kind": "exact",
+     "event_names": [
+      "action_b"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.010354200000008973,
+    "ended": 0.010445700000005331,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:action_b#1",
+      "finding": {
+       "issue_type": "consent_violation",
+       "event_name": "action_b",
+       "param_name": null,
+       "related_event": null,
+       "severity": "critical",
+       "evidence": "`action_b` was sent without analytics_storage in 1 of 14 `action_b` events.",
+       "event_ids": [
+        "evt_0025"
+       ],
+       "suggested_fix": "Block `action_b` until analytics_storage is granted.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "exact:action_b#2",
+      "finding": {
+       "issue_type": "wrong_type",
+       "event_name": "action_b",
+       "param_name": "quantity",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "`quantity` should be integer but \"1\" was sent in 2 of 14 `action_b` events.",
+       "event_ids": [
+        "evt_0064",
+        "evt_0174"
+       ],
+       "suggested_fix": "Convert `quantity` to integer before sending it.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 8,
+    "node": "worker",
+    "task": {
+     "id": "exact:search",
+     "kind": "exact",
+     "event_names": [
+      "search"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.01053890000000024,
+    "ended": 0.010587900000004424,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 9,
+    "node": "worker",
+    "task": {
+     "id": "exact:sign_up",
+     "kind": "exact",
+     "event_names": [
+      "sign_up"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.010673199999999383,
+    "ended": 0.010739299999997343,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 10,
+    "node": "worker",
+    "task": {
+     "id": "exact:login",
+     "kind": "exact",
+     "event_names": [
+      "login"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.010994800000005966,
+    "ended": 0.011046700000008514,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 11,
+    "node": "worker",
+    "task": {
+     "id": "exact:file_download",
+     "kind": "exact",
+     "event_names": [
+      "file_download"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.011135800000005247,
+    "ended": 0.011194700000004332,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 12,
+    "node": "worker",
+    "task": {
+     "id": "exact:registration_complete",
+     "kind": "exact",
+     "event_names": [
+      "registration_complete"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.01127999999999929,
+    "ended": 0.011359900000002199,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:registration_complete#1",
+      "finding": {
+       "issue_type": "consent_violation",
+       "event_name": "registration_complete",
+       "param_name": "gclid",
+       "related_event": null,
+       "severity": "critical",
+       "evidence": "`gclid` was sent without ad_storage in 1 of 11 `registration_complete` events.",
+       "event_ids": [
+        "evt_0010"
+       ],
+       "suggested_fix": "Block `gclid` until ad_storage is granted.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "exact:registration_complete#2",
+      "finding": {
+       "issue_type": "missing_parameter",
+       "event_name": "registration_complete",
+       "param_name": "method",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "Required parameter `method` is missing in 1 of 11 `registration_complete` events.",
+       "event_ids": [
+        "evt_0054"
+       ],
+       "suggested_fix": "Send `method` (string) with every `registration_complete` event.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 13,
+    "node": "worker",
+    "task": {
+     "id": "exact:purchase",
+     "kind": "exact",
+     "event_names": [
+      "purchase"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.011599200000006249,
+    "ended": 0.011706500000002507,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 14,
+    "node": "worker",
+    "task": {
+     "id": "exact:order_refunded",
+     "kind": "exact",
+     "event_names": [
+      "order_refunded"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.011812599999998952,
+    "ended": 0.011909599999995635,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:order_refunded#1",
+      "finding": {
+       "issue_type": "invalid_value",
+       "event_name": "order_refunded",
+       "param_name": "reason",
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "`reason` is \"WRONG_ITEM\", which is not in the allowed list in 1 of 11 `order_refunded` events.",
+       "event_ids": [
+        "evt_0138"
+       ],
+       "suggested_fix": "Send one of: damaged, wrong_item, changed_mind.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 15,
+    "node": "worker",
+    "task": {
+     "id": "exact:page_view",
+     "kind": "exact",
+     "event_names": [
+      "page_view"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.012011799999996242,
+    "ended": 0.012079999999997426,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:page_view#1",
+      "finding": {
+       "issue_type": "undocumented_parameter",
+       "event_name": "page_view",
+       "param_name": "ab_variant",
+       "related_event": null,
+       "severity": "low",
+       "evidence": "`ab_variant` was sent (for example \"B\") but is not in the plan in 2 of 10 `page_view` events.",
+       "event_ids": [
+        "evt_0036",
+        "evt_0037"
+       ],
+       "suggested_fix": "Add `ab_variant` to the plan or stop sending it.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 16,
+    "node": "worker",
+    "task": {
+     "id": "exact:add_payment_info",
+     "kind": "exact",
+     "event_names": [
+      "add_payment_info"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.012313700000007088,
+    "ended": 0.012382900000005748,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 17,
+    "node": "worker",
+    "task": {
+     "id": "exact:refund",
+     "kind": "exact",
+     "event_names": [
+      "refund"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.012477500000002806,
+    "ended": 0.012588899999997238,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:refund#1",
+      "finding": {
+       "issue_type": "wrong_type",
+       "event_name": "refund",
+       "param_name": "value",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "`value` should be number but \"112.95\" was sent in 2 of 14 `refund` events.",
+       "event_ids": [
+        "evt_0118",
+        "evt_0171"
+       ],
+       "suggested_fix": "Convert `value` to number before sending it.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 18,
+    "node": "worker",
+    "task": {
+     "id": "exact:begin_checkout",
+     "kind": "exact",
+     "event_names": [
+      "begin_checkout"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.012684500000005983,
+    "ended": 0.012782700000002478,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:begin_checkout#1",
+      "finding": {
+       "issue_type": "missing_parameter",
+       "event_name": "begin_checkout",
+       "param_name": "currency",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "Required parameter `currency` is missing in 2 of 14 `begin_checkout` events.",
+       "event_ids": [
+        "evt_0032",
+        "evt_0070"
+       ],
+       "suggested_fix": "Send `currency` (string) with every `begin_checkout` event.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 19,
+    "node": "worker",
+    "task": {
+     "id": "exact:add_to_cart",
+     "kind": "exact",
+     "event_names": [
+      "add_to_cart"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.013279699999998229,
+    "ended": 0.013530799999998067,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:add_to_cart#1",
+      "finding": {
+       "issue_type": "wrong_type",
+       "event_name": "add_to_cart",
+       "param_name": "quantity",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "`quantity` should be integer but \"1\" was sent in 2 of 11 `add_to_cart` events.",
+       "event_ids": [
+        "evt_0052",
+        "evt_0085"
+       ],
+       "suggested_fix": "Convert `quantity` to integer before sending it.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "exact:add_to_cart#2",
+      "finding": {
+       "issue_type": "missing_parameter",
+       "event_name": "add_to_cart",
+       "param_name": "item_id",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "Required parameter `item_id` is missing in 2 of 11 `add_to_cart` events.",
+       "event_ids": [
+        "evt_0134",
+        "evt_0206"
+       ],
+       "suggested_fix": "Send `item_id` (string) with every `add_to_cart` event.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 20,
+    "node": "worker",
+    "task": {
+     "id": "exact:video_start",
+     "kind": "exact",
+     "event_names": [
+      "video_start"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.013737000000006105,
+    "ended": 0.013776800000002254,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "exact:video_start#1",
+      "finding": {
+       "issue_type": "undocumented_event",
+       "event_name": "video_start",
+       "param_name": null,
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "`video_start` was collected but is not in the plan in 1 of 1 `video_start` events.",
+       "event_ids": [
+        "evt_0104"
+       ],
+       "suggested_fix": "Add `video_start` to the plan or remove the tag.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 21,
+    "node": "worker",
+    "task": {
+     "id": "naming:1",
+     "kind": "naming",
+     "event_names": [
+      "view_item_list",
+      "share",
+      "consent_update",
+      "generate_lead",
+      "view_item",
+      "newsletter_signup",
+      "action_b",
+      "search",
+      "sign_up",
+      "login"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.013921600000003309,
+    "ended": 1.1641393999999963,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "naming:1#1",
+      "finding": {
+       "issue_type": "unclear_naming",
+       "event_name": "generate_lead",
+       "param_name": "misc",
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "Parameter misc is completely vague and does not indicate what specific information it measures.",
+       "event_ids": [],
+       "suggested_fix": "Rename the parameter to something descriptive like form_location or lead_source.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "naming:1#2",
+      "finding": {
+       "issue_type": "unclear_naming",
+       "event_name": "action_b",
+       "param_name": null,
+       "related_event": null,
+       "severity": "high",
+       "evidence": "Event name action_b is non-descriptive and obscures what user interaction it measures.",
+       "event_ids": [],
+       "suggested_fix": "Rename the event to remove_from_cart to clearly describe the cart action being performed.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 22,
+    "node": "worker",
+    "task": {
+     "id": "naming:2",
+     "kind": "naming",
+     "event_names": [
+      "file_download",
+      "registration_complete",
+      "purchase",
+      "order_refunded",
+      "page_view",
+      "add_payment_info",
+      "refund",
+      "begin_checkout",
+      "add_to_cart"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.016139000000009673,
+    "ended": 1.603537799999998,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "naming:2#1",
+      "finding": {
+       "issue_type": "unclear_naming",
+       "event_name": "add_payment_info",
+       "param_name": "pt",
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "Parameter name 'pt' is an ambiguous abbreviation that fails to clearly indicate what it measures.",
+       "event_ids": [],
+       "suggested_fix": "Rename the parameter to 'payment_type' to clearly describe the payment method being measured.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 23,
+    "node": "worker",
+    "task": {
+     "id": "values:1",
+     "kind": "values",
+     "event_names": [
+      "view_item_list",
+      "share",
+      "consent_update",
+      "generate_lead",
+      "view_item"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.01772250000000497,
+    "ended": 4.790166299999996,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "values:1#1",
+      "finding": {
+       "issue_type": "suspicious_value",
+       "event_name": "share",
+       "param_name": "channel",
+       "related_event": null,
+       "severity": "medium",
+       "evidence": "The channel value 'EMAIL' uses uppercase letters instead of matching the allowed lowercase tracking plan value 'email'.",
+       "event_ids": [
+        "evt_0002"
+       ],
+       "suggested_fix": "Ensure the tracking implementation sends the channel parameter in lowercase to match the defined schema.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 24,
+    "node": "worker",
+    "task": {
+     "id": "values:2",
+     "kind": "values",
+     "event_names": [
+      "newsletter_signup",
+      "action_b",
+      "search",
+      "sign_up",
+      "login"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.019448400000001698,
+    "ended": 5.6059099,
+    "throttled": 0.0,
+    "error": "TransientLLMError: Gemini error 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 25,
+    "node": "worker",
+    "task": {
+     "id": "values:3",
+     "kind": "values",
+     "event_names": [
+      "file_download",
+      "registration_complete",
+      "purchase",
+      "order_refunded",
+      "page_view"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.021215300000008597,
+    "ended": 2.852971100000005,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "values:3#1",
+      "finding": {
+       "issue_type": "suspicious_value",
+       "event_name": "page_view",
+       "param_name": "page_title",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "Event contains a template placeholder string '{{Page Title}}' instead of a real document title.",
+       "event_ids": [
+        "evt_0023",
+        "evt_0196"
+       ],
+       "suggested_fix": "Update the tag management configuration to pull the dynamic page title correctly.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "values:3#2",
+      "finding": {
+       "issue_type": "suspicious_value",
+       "event_name": "page_view",
+       "param_name": "page_path",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "Event sends the literal string 'null' instead of a valid URL path.",
+       "event_ids": [
+        "evt_0127",
+        "evt_0211"
+       ],
+       "suggested_fix": "Fix the tracking implementation to prevent passing string 'null' for missing path values.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 26,
+    "node": "worker",
+    "task": {
+     "id": "values:4",
+     "kind": "values",
+     "event_names": [
+      "add_payment_info",
+      "refund",
+      "begin_checkout",
+      "add_to_cart"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.022926600000005237,
+    "ended": 2.943424399999998,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "values:4#1",
+      "finding": {
+       "issue_type": "suspicious_value",
+       "event_name": "refund",
+       "param_name": "transaction_id",
+       "related_event": null,
+       "severity": "high",
+       "evidence": "The transaction_id parameter contains the placeholder string \"undefined\".",
+       "event_ids": [
+        "evt_0001",
+        "evt_0208"
+       ],
+       "suggested_fix": "Ensure the transaction ID is correctly populated with the real order identifier instead of \"undefined\".",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 27,
+    "node": "worker",
+    "task": {
+     "id": "duplicates",
+     "kind": "duplicates",
+     "event_names": [
+      "view_item_list",
+      "share",
+      "consent_update",
+      "generate_lead",
+      "view_item",
+      "newsletter_signup",
+      "action_b",
+      "search",
+      "sign_up",
+      "login",
+      "file_download",
+      "registration_complete",
+      "purchase",
+      "order_refunded",
+      "page_view",
+      "add_payment_info",
+      "refund",
+      "begin_checkout",
+      "add_to_cart"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 1,
+    "started": 0.024479700000000548,
+    "ended": 5.297377800000007,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [
+     {
+      "id": "duplicates#1",
+      "finding": {
+       "issue_type": "likely_duplicate",
+       "event_name": "sign_up",
+       "param_name": null,
+       "related_event": "registration_complete",
+       "severity": "high",
+       "evidence": "Both sign_up and registration_complete track account creation with identical parameters method, marketing_opt_in, and gclid.",
+       "event_ids": [],
+       "suggested_fix": "Consolidate these into a single event, preferably using the standard GA4 event name sign_up.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     },
+     {
+      "id": "duplicates#2",
+      "finding": {
+       "issue_type": "likely_duplicate",
+       "event_name": "order_refunded",
+       "param_name": null,
+       "related_event": "refund",
+       "severity": "high",
+       "evidence": "Both order_refunded and refund track returned orders using identical parameters transaction_id, value, currency, and reason.",
+       "event_ids": [],
+       "suggested_fix": "Remove one of the duplicate events and standardize on the GA4 recommended refund event name.",
+       "business_impact": null,
+       "status": "confirmed"
+      }
+     }
+    ],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 28,
+    "node": "worker",
+    "task": {
+     "id": "values:2",
+     "kind": "values",
+     "event_names": [
+      "newsletter_signup",
+      "action_b",
+      "search",
+      "sign_up",
+      "login"
+     ],
+     "candidate": null,
+     "question": ""
+    },
+    "attempt": 2,
+    "started": 8.456888000000006,
+    "ended": 9.909491400000007,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   },
+   {
+    "number": 29,
+    "node": "judge",
+    "task": null,
+    "attempt": 1,
+    "started": 9.910117600000007,
+    "ended": 12.338530700000007,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [
+     {
+      "candidate_id": "naming:1#1",
+      "reason": "Parameter misc is completely vague and does not indicate what it measures.",
+      "decision": "keep",
+      "question": ""
+     },
+     {
+      "candidate_id": "naming:1#2",
+      "reason": "Event name action_b is non-descriptive and obscures the user interaction.",
+      "decision": "keep",
+      "question": ""
+     },
+     {
+      "candidate_id": "naming:2#1",
+      "reason": "Parameter pt is an ambiguous abbreviation for payment type.",
+      "decision": "keep",
+      "question": ""
+     },
+     {
+      "candidate_id": "values:1#1",
+      "reason": "Uppercase 'EMAIL' violates the tracking plan's allowed lowercase enum values.",
+      "decision": "keep",
+      "question": ""
+     },
+     {
+      "candidate_id": "values:3#1",
+      "reason": "Template placeholder string '{{Page Title}}' is sent instead of a real title.",
+      "decision": "keep",
+      "question": ""
+     },
+     {
+      "candidate_id": "values:3#2",
+      "reason": "Literal string 'null' is sent instead of a valid page path.",
+      "decision": "keep",
+      "question": ""
+     },
+     {
+      "candidate_id": "values:4#1",
+      "reason": "Transaction ID contains the placeholder string 'undefined'.",
+      "decision": "keep",
+      "question": ""
+     },
+     {
+      "candidate_id": "duplicates#1",
+      "reason": "sign_up and registration_complete record the same user action under different names.",
+      "decision": "keep",
+      "question": ""
+     },
+     {
+      "candidate_id": "duplicates#2",
+      "reason": "order_refunded and refund record the same returned order action under different names.",
+      "decision": "keep",
+      "question": ""
+     }
+    ],
+    "impacts": {}
+   },
+   {
+    "number": 30,
+    "node": "impact",
+    "task": null,
+    "attempt": 1,
+    "started": 12.338926900000004,
+    "ended": 15.217564699999997,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {
+     "exact:share#1": "The share channel report splits email performance into separate invalid and valid rows, skewing campaign attribution.",
+     "exact:action_b#1": "Collecting action_b data without analytics storage creates a direct legal and privacy compliance risk of processing unauthorized user data.",
+     "exact:action_b#2": "E-commerce quantity metrics in performance dashboards miscalculate item volume and average order values due to string formatting.",
+     "exact:registration_complete#1": "Transmitting advertising identifiers without ad storage consent introduces legal and regulatory compliance risks regarding user tracking consent.",
+     "exact:registration_complete#2": "Registration method reports become incomplete, hindering the accurate evaluation of acquisition channel effectiveness.",
+     "exact:order_refunded#1": "Refund reason analytics group return justifications incorrectly, preventing accurate product quality trend reporting.",
+     "exact:page_view#1": "A/B testing reports lack standardized tracking integration, making experiment performance evaluation difficult for analysts.",
+     "exact:refund#1": "Financial revenue reporting miscalculates total refunds and distorts net revenue metrics due to string-encoded monetary values.",
+     "exact:begin_checkout#1": "Checkout drop-off and currency-specific revenue reports fail to aggregate properly, obscuring regional sales performance.",
+     "exact:add_to_cart#1": "Cart volume metrics become skewed in product performance reports because string quantities break numerical aggregations.",
+     "exact:add_to_cart#2": "Product performance reports lose specific item visibility for cart additions, preventing accurate merchandising analysis.",
+     "exact:video_start#1": "Video engagement dashboards fail to surface unauthorized metrics until they are officially mapped into the tracking plan.",
+     "naming:1#1": "Lead generation analysis suffers from ambiguous parameter definitions, leading to misinterpretations of user intent.",
+     "naming:1#2": "Stakeholders cannot interpret user interaction dashboards because non-descriptive event names obscure core business actions.",
+     "naming:2#1": "Payment analytics reports become uninterpretable due to cryptic abbreviations that hide specific transaction details.",
+     "values:1#1": "Share channel reports split email performance metrics into duplicate rows caused by uppercase casing discrepancies.",
+     "values:3#1": "Content and behavior flow reports group all pages under a literal template placeholder, ruining site section analysis.",
+     "values:3#2": "Page path reports aggregate traffic under a literal null value, obscuring the actual top-performing landing pages.",
+     "values:4#1": "Revenue reconciliation reports fail to match refunds with original purchases because placeholder transaction IDs are invalid.",
+     "duplicates#1": "Conversion dashboards double-count user sign-ups because duplicate registration events inflate acquisition metrics.",
+     "duplicates#2": "Refund analytics inflate total return counts by recording duplicate events across redundant tracking schemas."
+    }
+   },
+   {
+    "number": 31,
+    "node": "report",
+    "task": null,
+    "attempt": 1,
+    "started": 15.218027500000005,
+    "ended": 15.218256199999999,
+    "throttled": 0.0,
+    "error": null,
+    "tasks": [],
+    "candidates": [],
+    "ungrounded": [],
+    "opinions": [],
+    "verdicts": [],
+    "impacts": {}
+   }
+  ],
+  "merged": {}
+ }
+}

@@ -1,0 +1,249 @@
+{
+ "system": "single_llm",
+ "dataset": "test_105",
+ "repeat": 1,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 7.269732500000373,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 16147,
+   "output_tokens": 2050,
+   "seconds": 7.268739900000128
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 229,
+  "findings": [
+   {
+    "issue_type": "consent_violation",
+    "event_name": "order_completed",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event evt_0001 contains the gclid parameter while ad_storage is granted, but check events where ad_storage is denied.",
+    "event_ids": [
+     "evt_0001"
+    ],
+    "suggested_fix": "Ensure gclid is suppressed when ad_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "purchase",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Events evt_0006 and evt_0171 include the undocumented parameter user_type.",
+    "event_ids": [
+     "evt_0006",
+     "evt_0171"
+    ],
+    "suggested_fix": "Remove the unauthorized parameter user_type from purchase events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "view_item",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Events evt_0003 and evt_0015 submitted lowercase currency values like gbp and eur.",
+    "event_ids": [
+     "evt_0003",
+     "evt_0015"
+    ],
+    "suggested_fix": "Send uppercase ISO currency codes to match the allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_completed",
+    "param_name": "is_first_order",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Events evt_0024 and evt_0075 sent a string instead of a boolean for is_first_order.",
+    "event_ids": [
+     "evt_0024",
+     "evt_0075"
+    ],
+    "suggested_fix": "Change the value of is_first_order to a boolean type.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "item_name",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Events evt_0026 and evt_0094 use the placeholder item_name 'asdf asdf'.",
+    "event_ids": [
+     "evt_0026",
+     "evt_0094"
+    ],
+    "suggested_fix": "Populate item_name with the actual product name.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "step_x",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Events evt_0032 and evt_0130 are missing the required parameter value.",
+    "event_ids": [
+     "evt_0032",
+     "evt_0130"
+    ],
+    "suggested_fix": "Always include the value parameter in step_x events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "view_item",
+    "param_name": "price",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event evt_0132 reports a negative price of -1.0.",
+    "event_ids": [
+     "evt_0132"
+    ],
+    "suggested_fix": "Ensure item prices are non-negative.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "order_completed",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Events evt_0051 and evt_0143 passed the value parameter as a string.",
+    "event_ids": [
+     "evt_0051",
+     "evt_0143"
+    ],
+    "suggested_fix": "Send the value parameter as a number.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "wrong_type",
+    "event_name": "purchase",
+    "param_name": "value",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Events evt_0060 and evt_0185 passed the value parameter as a string.",
+    "event_ids": [
+     "evt_0060",
+     "evt_0185"
+    ],
+    "suggested_fix": "Send the value parameter as a number.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "newsletter_signup",
+    "param_name": "placement",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0179 used uppercase CHECKOUT for placement.",
+    "event_ids": [
+     "evt_0179"
+    ],
+    "suggested_fix": "Ensure placement values match the case-sensitive allowed values list.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Events evt_0192 and evt_0208 collected chat_opened which is not in the tracking plan.",
+    "event_ids": [
+     "evt_0192",
+     "evt_0208"
+    ],
+    "suggested_fix": "Add the chat_opened event to the tracking plan or stop collecting it.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "page_view",
+    "param_name": "page_path",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event evt_0155 recorded page_path as the string literal 'null'.",
+    "event_ids": [
+     "evt_0155"
+    ],
+    "suggested_fix": "Fix page path collection logic to prevent sending 'null'.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "action_b",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name action_b does not clearly indicate what user action it measures.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to something descriptive like remove_from_cart.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "step_x",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name step_x is opaque and fails to describe the funnel step.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to indicate the specific checkout step.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "unclear_naming",
+    "event_name": "click_2",
+    "param_name": null,
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event name click_2 lacks context on what is being clicked.",
+    "event_ids": [],
+    "suggested_fix": "Rename the event to a specific interaction name such as share_item.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "site_search",
+    "param_name": null,
+    "related_event": "search",
+    "severity": "medium",
+    "evidence": "Events site_search and search appear to track search queries redundantly.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate site_search and search into a single event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ }
+}

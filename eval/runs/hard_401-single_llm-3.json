@@ -1,0 +1,170 @@
+{
+ "system": "single_llm",
+ "dataset": "hard_401",
+ "repeat": 3,
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 2.783501200000046,
+ "seconds_throttled": 0.0,
+ "calls": [
+  {
+   "purpose": "ModelFindings",
+   "input_tokens": 19404,
+   "output_tokens": 1153,
+   "seconds": 2.7743445999999494,
+   "step": null
+  }
+ ],
+ "report": {
+  "plan_name": "Outdoor shop",
+  "events_audited": 270,
+  "findings": [
+   {
+    "issue_type": "wrong_type",
+    "event_name": "begin_checkout",
+    "param_name": "item_count",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event begin_checkout sent parameter item_count as string instead of integer.",
+    "event_ids": [
+     "evt_0154",
+     "evt_0223"
+    ],
+    "suggested_fix": "Send item_count as an integer.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "account_created",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent on account_created while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0050",
+     "evt_0168"
+    ],
+    "suggested_fix": "Omit gclid when ad_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "consent_violation",
+    "event_name": "sign_up",
+    "param_name": "gclid",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Parameter gclid was sent on sign_up while ad_storage consent was denied.",
+    "event_ids": [
+     "evt_0005"
+    ],
+    "suggested_fix": "Omit gclid when ad_storage is denied.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "order_delivered",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event order_delivered sent lowercase currency 'gbp'.",
+    "event_ids": [
+     "evt_0014"
+    ],
+    "suggested_fix": "Send currency in uppercase matching ISO 4217 standards.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "invalid_value",
+    "event_name": "sign_in",
+    "param_name": "method",
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event sign_in sent method 'EMAIL' in uppercase.",
+    "event_ids": [
+     "evt_0091"
+    ],
+    "suggested_fix": "Send method using lowercase allowed values.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "missing_parameter",
+    "event_name": "add_payment_info",
+    "param_name": "currency",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event add_payment_info is missing required parameter currency.",
+    "event_ids": [
+     "evt_0002",
+     "evt_0028",
+     "evt_0197"
+    ],
+    "suggested_fix": "Include the currency parameter in all add_payment_info events.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "suspicious_value",
+    "event_name": "generate_lead",
+    "param_name": "form_name",
+    "related_event": null,
+    "severity": "high",
+    "evidence": "Event generate_lead sent placeholder text '{{Form Name}}' for form_name.",
+    "event_ids": [
+     "evt_0025"
+    ],
+    "suggested_fix": "Replace the placeholder with the actual form name string.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_event",
+    "event_name": "chat_opened",
+    "param_name": null,
+    "related_event": null,
+    "severity": "medium",
+    "evidence": "Event chat_opened was collected but is not defined in the tracking plan.",
+    "event_ids": [
+     "evt_0063"
+    ],
+    "suggested_fix": "Remove the undocumented event or add it to the tracking plan.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "undocumented_parameter",
+    "event_name": "cart_quantity_update",
+    "param_name": "user_type",
+    "related_event": null,
+    "severity": "low",
+    "evidence": "Event cart_quantity_update included undocumented parameter user_type.",
+    "event_ids": [
+     "evt_0163",
+     "evt_0172"
+    ],
+    "suggested_fix": "Remove the undocumented user_type parameter.",
+    "business_impact": null,
+    "status": "confirmed"
+   },
+   {
+    "issue_type": "likely_duplicate",
+    "event_name": "account_created",
+    "param_name": null,
+    "related_event": "sign_up",
+    "severity": "medium",
+    "evidence": "Events account_created and sign_up capture the same user registration action.",
+    "event_ids": [],
+    "suggested_fix": "Consolidate account_created and sign_up into a single event name.",
+    "business_impact": null,
+    "status": "confirmed"
+   }
+  ],
+  "gaps": [],
+  "rejected": [],
+  "recheck_rounds": 0
+ },
+ "trace": null
+}
